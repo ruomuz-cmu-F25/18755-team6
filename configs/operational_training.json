@@ -1,0 +1,27 @@
+{
+  "period": "2025-Q2",
+  "train_dates": 18,
+  "validation_dates": 4,
+  "test_dates": 6,
+  "requests_per_episode": 150,
+  "episodes": 100000,
+  "evaluation_interval": 2000,
+  "checkpoints": true,
+  "disruptions": {
+    "random_airport_failure_probability": 0.5,
+    "targeted_airport_failure_probability": 0.5,
+    "airport_failure_fraction": [0.01, 0.05, 0.1],
+    "minimum_turnaround_minutes": 45
+  },
+  "student": {
+    "algorithm": "local_feature_q_learning",
+    "alpha": 0.02,
+    "discount": 0.95,
+    "epsilon_start": 0.3,
+    "epsilon_end": 0.03
+  },
+  "evaluation": {
+    "baselines": ["global_milp_teacher", "local_greedy", "no_rerouting", "local_rl_student"],
+    "metrics": ["served_passengers", "unserved_demand", "total_delay_minutes", "seat_utilization", "student_teacher_ratio"]
+  }
+}
