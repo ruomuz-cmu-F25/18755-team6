@@ -12,3 +12,5 @@ outputs/*
 !outputs/tables/
 !outputs/tables/.gitkeep
 src/*.egg-info/
+*.zip
+.DS_Store
