@@ -8,6 +8,9 @@ $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
 $env:PYTHONPATH = "src"
+$manifest = "data/processed/2025_q2/operational_scenarios_vertex_edge.json"
+
+& python scripts/build_operational_scenarios.py --output $manifest
 
 & python scripts/run_formal_airline_training.py `
     --episodes $Episodes `
@@ -21,7 +24,7 @@ $env:PYTHONPATH = "src"
     --observation-radius 2 `
     --teacher-probability 0.10 `
     --warm-start-episodes 1000 `
-    --manifest data/processed/2025_q2/operational_scenarios_vertex_edge.json `
+    --manifest $manifest `
     --output $Output
 
 & python scripts/plot_formal_airline_results.py --run $Output

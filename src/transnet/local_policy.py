@@ -86,7 +86,11 @@ class LocalNeighborhoodQStudent:
         observation = domain.reset() if reset else domain.current_observation()
         total_reward = 0.0
         for _ in range(max_steps):
-            if teacher_actions is not None and hasattr(domain, "environment"):
+            if teacher_actions is not None and hasattr(domain, "teacher_next_action"):
+                teacher_action = domain.teacher_next_action()
+                if teacher_action is not None:
+                    self.imitate(observation, teacher_action)
+            elif teacher_actions is not None and hasattr(domain, "environment"):
                 environment = domain.environment
                 if environment.current is not None:
                     route = teacher_actions.get(environment.current.request_id, ())
@@ -171,7 +175,11 @@ class LocalGraphQStudent:
         observation = domain.reset() if reset else domain.current_observation()
         total = 0.
         for _ in range(max_steps):
-            if teacher_actions is not None and hasattr(domain, "environment"):
+            if teacher_actions is not None and hasattr(domain, "teacher_next_action"):
+                teacher_action = domain.teacher_next_action()
+                if teacher_action is not None:
+                    self.imitate(observation, teacher_action)
+            elif teacher_actions is not None and hasattr(domain, "environment"):
                 environment = domain.environment
                 if environment.current is not None:
                     route = teacher_actions.get(environment.current.request_id, ())

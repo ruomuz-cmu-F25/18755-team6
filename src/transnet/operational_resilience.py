@@ -27,6 +27,7 @@ class Flight:
     seats: int
     tail_number: str | None = None
     cancelled: bool = False
+    delay_minutes: int = 0
 
 
 @dataclass(frozen=True)
@@ -73,7 +74,15 @@ def propagate_tail_delays(
             by_tail.setdefault(flight.tail_number, []).append(flight)
         else:
             no_tail.append(flight)
-    adjusted: list[Flight] = list(no_tail)
+    adjusted: list[Flight] = []
+    for flight in no_tail:
+        added_delay = max(0, delays.get(flight.flight_id, 0))
+        adjusted.append(replace(
+            flight,
+            scheduled_departure=flight.scheduled_departure + added_delay,
+            scheduled_arrival=flight.scheduled_arrival + added_delay,
+            delay_minutes=flight.delay_minutes + added_delay,
+        ))
     for rotations in by_tail.values():
         previous_arrival: int | None = None
         for flight in sorted(rotations, key=lambda item: item.scheduled_departure):
@@ -82,7 +91,12 @@ def propagate_tail_delays(
                 departure = max(departure, previous_arrival + minimum_turnaround)
             duration = flight.scheduled_arrival - flight.scheduled_departure
             arrival = departure + duration
-            adjusted.append(replace(flight, scheduled_departure=departure, scheduled_arrival=arrival))
+            adjusted.append(replace(
+                flight,
+                scheduled_departure=departure,
+                scheduled_arrival=arrival,
+                delay_minutes=flight.delay_minutes + departure - flight.scheduled_departure,
+            ))
             previous_arrival = arrival
     return sorted(adjusted, key=lambda item: (item.scheduled_departure, item.flight_id))
 
@@ -126,7 +140,12 @@ def recover_disrupted_schedule(
             recovered.append(replace(flight, cancelled=True))
             continue
         occupied[(flight.origin, departure // 60)] = occupied.get((flight.origin, departure // 60), 0) + 1
-        recovered.append(replace(flight, scheduled_departure=departure, scheduled_arrival=flight.scheduled_arrival + delay))
+        recovered.append(replace(
+            flight,
+            scheduled_departure=departure,
+            scheduled_arrival=flight.scheduled_arrival + delay,
+            delay_minutes=flight.delay_minutes + delay,
+        ))
     return propagate_tail_delays(recovered, minimum_turnaround=minimum_turnaround)
 
 
@@ -268,6 +287,7 @@ class SequentialFlightReroutingEnv:
         self.time = 0
         self.visited: set[str] = set()
         self.held_flights: list[str] = []
+        self.last_request_served = False
 
     def reset(self, order: list[int] | None = None) -> None:
         if order is not None:
@@ -275,6 +295,7 @@ class SequentialFlightReroutingEnv:
         self.remaining_seats = {flight_id: flight.seats for flight_id, flight in self.flights.items()}
         self.request_position = 0
         self.current = None
+        self.last_request_served = False
         self._start_next_request()
 
     def _start_next_request(self) -> None:
@@ -308,6 +329,7 @@ class SequentialFlightReroutingEnv:
             for held_flight in self.held_flights:
                 self.remaining_seats[held_flight] += self.current.passengers
             self.request_position += 1
+            self.last_request_served = False
             self._start_next_request()
             return 0.0, True, self.current is None
         options = {flight.flight_id: flight for flight in self.available_actions()}
@@ -322,8 +344,10 @@ class SequentialFlightReroutingEnv:
         if self.airport == self.current.destination:
             reward = self.current.service_value - wait_and_fly - 30 * (len(self.held_flights) - 1)
             self.request_position += 1
+            self.last_request_served = True
             self._start_next_request()
             return reward, True, self.current is None
+        self.last_request_served = False
         return -float(wait_and_fly), False, False
 
 

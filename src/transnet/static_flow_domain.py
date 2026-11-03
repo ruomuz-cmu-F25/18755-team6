@@ -58,9 +58,12 @@ class StaticFlowDomain:
         if failure_type == "random":
             indices = self.edges.sample(count, random_state=seed).index
         elif failure_type == "targeted":
-            degree = self.edges.groupby("origin").size().add(self.edges.groupby("destination").size(), fill_value=0)
-            ranked_nodes = degree.sort_values(ascending=False).index.tolist()
-            indices = self.edges[self.edges.origin.isin(ranked_nodes)].index[:count]
+            graph = nx.from_pandas_edgelist(self.edges, source="origin", target="destination", create_using=nx.DiGraph)
+            centrality = nx.edge_betweenness_centrality(graph, normalized=True)
+            indices = sorted(
+                self.edges.index,
+                key=lambda index: (-centrality.get((self.edges.at[index, "origin"], self.edges.at[index, "destination"]), 0.0), int(index)),
+            )[:count]
         else:
             raise ValueError("failure_type must be 'random' or 'targeted'.")
         self.edges.loc[indices, "available"] = False

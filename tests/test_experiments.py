@@ -16,7 +16,7 @@ def test_experiment_runner_creates_expected_artifacts(tmp_path):
         }
     ).to_csv(source, index=False)
     output = tmp_path / "outputs"
-    results = run_experiments(source, output, tmp_path / "processed", seed=2, replicates=2)
+    results = run_experiments(source, output, tmp_path / "processed", seed=2, replicates=2, minimum_route_flights=1)
     assert len(results) == 24
     assert (output / "experiment_summary.csv").exists()
     assert (output / "tables" / "experiment_summary_aggregated.csv").exists()

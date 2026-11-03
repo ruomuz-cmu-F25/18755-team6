@@ -17,7 +17,7 @@ from .metrics import airport_importance, sample_od_pairs
 def route_cost(_: str, __: str, attributes: dict[str, float]) -> float:
     return (float(attributes.get("mean_distance", 0.0)) / 1000
             + max(float(attributes.get("mean_arrival_delay", 0.0)), 0.0) / 60
-            + 1 / max(float(attributes.get("capacity", 1.0)), 1.0))
+            + 1 / max(float(attributes.get("frequency", 1.0)), 1.0))
 
 
 def teacher_path(graph: nx.DiGraph, source: str, destination: str) -> list[str] | None:

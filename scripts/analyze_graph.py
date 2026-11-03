@@ -65,7 +65,7 @@ def analyze(graph: nx.DiGraph, top: int) -> tuple[dict, pd.DataFrame, dict]:
     in_degree = np.array([d for _, d in graph.in_degree()], dtype=float)
     out_degree = np.array([d for _, d in graph.out_degree()], dtype=float)
     total_degree = np.array([d for _, d in undirected.degree()], dtype=float)
-    strength = np.array([d for _, d in graph.degree(weight="capacity")], dtype=float)
+    strength = np.array([d for _, d in graph.degree(weight="frequency")], dtype=float)
 
     weak = sorted(nx.weakly_connected_components(graph), key=len, reverse=True)
     strong = sorted(nx.strongly_connected_components(graph), key=len, reverse=True)
@@ -88,10 +88,10 @@ def analyze(graph: nx.DiGraph, top: int) -> tuple[dict, pd.DataFrame, dict]:
 
     betweenness = nx.betweenness_centrality(graph)
     closeness = nx.closeness_centrality(graph)
-    pagerank = nx.pagerank(graph, weight="capacity")
+    pagerank = nx.pagerank(graph, weight="frequency")
     core = nx.core_number(undirected)
     articulation = set(nx.articulation_points(lcc))
-    weights = np.array([d.get("capacity", 1.0) for _, _, d in graph.edges(data=True)], dtype=float)
+    weights = np.array([d.get("frequency", 1.0) for _, _, d in graph.edges(data=True)], dtype=float)
 
     nodes = pd.DataFrame({
         "node": list(graph.nodes),

@@ -31,7 +31,15 @@ def test_airport_failure_and_tail_delay_propagation():
     ]
     delayed = {flight.flight_id: flight for flight in propagate_tail_delays(flights, {"F1": 80}, minimum_turnaround=45)}
     assert delayed["F2"].scheduled_departure == 245
+    assert delayed["F1"].delay_minutes == 80
+    assert delayed["F2"].delay_minutes == 95
     assert apply_airport_failure(flights, {"B"})[0].cancelled
+
+
+def test_tail_delay_updates_a_flight_without_a_tail_number():
+    delayed = propagate_tail_delays([Flight("F1", "A", "B", 60, 120, 10)], {"F1": 30})
+    assert delayed[0].scheduled_departure == 90
+    assert delayed[0].delay_minutes == 30
 
 
 def test_independent_route_failure_cancels_only_selected_directed_route():

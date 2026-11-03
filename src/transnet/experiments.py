@@ -15,23 +15,23 @@ from .recovery import restore_nodes
 from .visualization import save_bottleneck_plot, save_disruption_plot, save_network_plot, save_recovery_plot
 
 
-def run_experiments(input_path: str | Path, output_dir: str | Path = "outputs", processed_dir: str | Path = "data/processed", seed: int = 42, replicates: int = 10) -> pd.DataFrame:
+def run_experiments(input_path: str | Path, output_dir: str | Path = "outputs", processed_dir: str | Path = "data/processed", seed: int = 42, replicates: int = 10, minimum_route_flights: int = 4) -> pd.DataFrame:
     output = Path(output_dir)
     tables = output / "tables"
     figures = output / "figures"
-    routes = load_and_aggregate_routes(input_path)
+    routes = load_and_aggregate_routes(input_path, minimum_route_flights=minimum_route_flights)
     save_routes(routes, Path(processed_dir) / "routes.csv")
     graph = build_graph(routes)
     save_graph(graph, Path(processed_dir) / "airline_graph.gpickle")
 
-    baseline_capacity = sum(data["capacity"] for _, _, data in graph.edges(data=True))
+    baseline_frequency = sum(data["frequency"] for _, _, data in graph.edges(data=True))
     od_pairs = sample_od_pairs(graph, sample_size=500, seed=seed)
     importance = airport_importance(graph)
     ranking = [row["airport"] for row in importance]
-    baseline = evaluate_graph(graph, baseline_capacity, od_pairs)
+    baseline = evaluate_graph(graph, baseline_frequency, od_pairs)
     largest_size = max((len(component) for component in nx.weakly_connected_components(graph)), default=0)
     stats = {"nodes": graph.number_of_nodes(), "edges": graph.number_of_edges(), "density": nx.density(graph),
-             "largest_weak_component_nodes": largest_size, "baseline_capacity": baseline_capacity, **baseline}
+             "largest_weak_component_nodes": largest_size, "baseline_frequency": baseline_frequency, **baseline}
     tables.mkdir(parents=True, exist_ok=True)
     pd.DataFrame([stats]).to_csv(tables / "baseline_statistics.csv", index=False)
     importance_frame = pd.DataFrame(importance)
@@ -45,24 +45,24 @@ def run_experiments(input_path: str | Path, output_dir: str | Path = "outputs", 
             replicate_seed = seed + round(intensity * 10_000) + replicate
             disrupted, removed = random_node_removal(graph, intensity, replicate_seed)
             rows.append({"phase": "disruption", "scenario": "random_failure", "strategy": "none", "intensity": intensity,
-                         "replicate": replicate, "removed_nodes": json.dumps(removed), **evaluate_graph(disrupted, baseline_capacity, od_pairs)})
+                         "replicate": replicate, "removed_nodes": json.dumps(removed), **evaluate_graph(disrupted, baseline_frequency, od_pairs)})
         targeted, targeted_removed = targeted_node_removal(graph, intensity, ranking)
         rows.append({"phase": "disruption", "scenario": "targeted_betweenness_failure", "strategy": "none", "intensity": intensity,
-                     "replicate": 0, "removed_nodes": json.dumps(targeted_removed), **evaluate_graph(targeted, baseline_capacity, od_pairs)})
+                     "replicate": 0, "removed_nodes": json.dumps(targeted_removed), **evaluate_graph(targeted, baseline_frequency, od_pairs)})
         for replicate in range(replicates):
             recovered = restore_nodes(graph, targeted, targeted_removed, "random", seed + replicate)
             rows.append({"phase": "recovery", "scenario": "targeted_betweenness_failure", "strategy": "random_repair", "intensity": intensity,
-                         "replicate": replicate, "removed_nodes": json.dumps(targeted_removed), **evaluate_graph(recovered, baseline_capacity, od_pairs)})
+                         "replicate": replicate, "removed_nodes": json.dumps(targeted_removed), **evaluate_graph(recovered, baseline_frequency, od_pairs)})
         recovered = restore_nodes(graph, targeted, targeted_removed, "centrality", seed)
         rows.append({"phase": "recovery", "scenario": "targeted_betweenness_failure", "strategy": "centrality_priority_repair", "intensity": intensity,
-                     "replicate": 0, "removed_nodes": json.dumps(targeted_removed), **evaluate_graph(recovered, baseline_capacity, od_pairs)})
+                     "replicate": 0, "removed_nodes": json.dumps(targeted_removed), **evaluate_graph(recovered, baseline_frequency, od_pairs)})
     results = pd.DataFrame(rows)
     output.mkdir(parents=True, exist_ok=True)
     results.to_csv(output / "experiment_summary.csv", index=False)
     summary = results.groupby(["phase", "scenario", "strategy", "intensity"], as_index=False).agg(
         reachability_mean=("reachability_fraction", "mean"),
         reachability_std=("reachability_fraction", "std"),
-        capacity_mean=("capacity_fraction", "mean"),
+        frequency_mean=("frequency_fraction", "mean"),
         runs=("replicate", "count"),
     )
     summary.to_csv(tables / "experiment_summary_aggregated.csv", index=False)
@@ -98,8 +98,9 @@ def main() -> None:
     parser.add_argument("--processed-dir", default="data/processed")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--replicates", type=int, default=10)
+    parser.add_argument("--minimum-route-flights", type=int, default=4)
     arguments = parser.parse_args()
-    results = run_experiments(arguments.input, arguments.output_dir, arguments.processed_dir, arguments.seed, arguments.replicates)
+    results = run_experiments(arguments.input, arguments.output_dir, arguments.processed_dir, arguments.seed, arguments.replicates, arguments.minimum_route_flights)
     print(f"Completed {len(results)} scenarios. Outputs written to {arguments.output_dir}.")
 
 

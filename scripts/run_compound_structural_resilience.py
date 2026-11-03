@@ -46,14 +46,14 @@ def main() -> None:
     parser.add_argument("--seed", default=42, type=int)
     args = parser.parse_args()
     graph = build_graph(pd.read_csv(args.routes))
-    baseline_capacity = sum(data["capacity"] for _, _, data in graph.edges(data=True))
+    baseline_frequency = sum(data["frequency"] for _, _, data in graph.edges(data=True))
     od_pairs = sample_od_pairs(graph, sample_size=500, seed=args.seed)
     rows: list[dict[str, float]] = []
     for failure_type in ("random", "targeted"):
         for level in (0.01, 0.05, 0.10):
             for replicate in range(args.replicates):
                 disrupted = compound_attack(graph, level, args.seed + replicate + round(level * 10_000), failure_type)
-                rows.append({"failure_type": failure_type, "attack_level": level, "replicate": replicate, **evaluate_graph(disrupted, baseline_capacity, od_pairs)})
+                rows.append({"failure_type": failure_type, "attack_level": level, "replicate": replicate, **evaluate_graph(disrupted, baseline_frequency, od_pairs)})
     output = args.output_dir
     tables, figures = output / "tables", output / "figures"
     tables.mkdir(parents=True, exist_ok=True)
@@ -65,7 +65,7 @@ def main() -> None:
         component_std=("largest_weak_component_fraction", "std"),
         reachability_mean=("reachability_fraction", "mean"),
         reachability_std=("reachability_fraction", "std"),
-        capacity_loss_mean=("capacity_fraction", lambda values: 1 - values.mean()),
+        frequency_loss_mean=("frequency_fraction", lambda values: 1 - values.mean()),
     )
     summary.to_csv(tables / "compound_attack_resilience_summary.csv", index=False)
 
