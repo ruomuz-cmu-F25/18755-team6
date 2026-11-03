@@ -38,17 +38,25 @@ def save_network_plot(graph: nx.DiGraph, output_path: str | Path, top_nodes: int
 
 
 def save_disruption_plot(results: pd.DataFrame, output_path: str | Path) -> None:
-    figure, axis = plt.subplots(figsize=(8, 5))
+    figure, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True)
     subset = results[results["phase"] == "disruption"]
-    summary = _mean_and_ci(subset, ["scenario", "intensity"], "reachability_fraction")
-    for scenario, group in summary.groupby("scenario"):
-        group = group.sort_values("intensity")
-        x_values = group["intensity"] * 100
-        axis.plot(x_values, group["mean"], marker="o", label=scenario.replace("_", " ").title())
-        axis.fill_between(x_values, (group["mean"] - group["ci95"]).clip(lower=0), (group["mean"] + group["ci95"]).clip(upper=1), alpha=0.16)
-    axis.set(xlabel="Airports removed (%)", ylabel="Reachability fraction", ylim=(0, 1.05), title="Failure impact on directed reachability")
-    axis.legend()
-    axis.grid(alpha=0.25)
+    metrics = (
+        ("largest_weak_component_fraction", "Largest weak component fraction", "Connected component retention"),
+        ("reachability_fraction", "Reachable OD fraction", "Directed OD reachability"),
+    )
+    for axis, (metric, ylabel, title) in zip(axes, metrics):
+        summary = _mean_and_ci(subset, ["scenario", "intensity"], metric)
+        for scenario, group in summary.groupby("scenario"):
+            group = group.sort_values("intensity")
+            x_values = group["intensity"] * 100
+            label = "Random airport failure" if scenario == "random_failure" else "Targeted central-airport failure"
+            axis.plot(x_values, group["mean"], marker="o", linewidth=2, label=label)
+            axis.fill_between(x_values, (group["mean"] - group["ci95"]).clip(lower=0),
+                              (group["mean"] + group["ci95"]).clip(upper=1), alpha=0.16)
+        axis.set(xlabel="Airports removed (%)", ylabel=ylabel, ylim=(0, 1.05), title=title)
+        axis.grid(alpha=0.25)
+    axes[0].legend(frameon=False, fontsize=9)
+    figure.suptitle("Structural resilience under airport failures", fontsize=14)
     _save(figure, output_path)
 
 

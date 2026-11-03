@@ -92,6 +92,11 @@ def apply_airport_failure(flights: Iterable[Flight], failed_airports: set[str]) 
     return [replace(flight, cancelled=flight.cancelled or flight.origin in failed_airports or flight.destination in failed_airports) for flight in flights]
 
 
+def apply_route_failure(flights: Iterable[Flight], failed_routes: set[tuple[str, str]]) -> list[Flight]:
+    """Cancel every scheduled flight on an independently failed directed route."""
+    return [replace(flight, cancelled=flight.cancelled or (flight.origin, flight.destination) in failed_routes) for flight in flights]
+
+
 def recover_disrupted_schedule(
     flights: Iterable[Flight],
     departure_slots_per_hour: int = 30,
@@ -304,7 +309,7 @@ class SequentialFlightReroutingEnv:
                 self.remaining_seats[held_flight] += self.current.passengers
             self.request_position += 1
             self._start_next_request()
-            return -self.requests[self.request_position - 1].service_value, True, self.current is None
+            return 0.0, True, self.current is None
         options = {flight.flight_id: flight for flight in self.available_actions()}
         if flight_id not in options:
             raise ValueError("Action is not locally feasible.")
@@ -315,7 +320,7 @@ class SequentialFlightReroutingEnv:
         self.airport, self.time = flight.destination, flight.scheduled_arrival
         self.visited.add(self.airport)
         if self.airport == self.current.destination:
-            reward = self.current.service_value - (self.time - self.current.earliest_departure) - 30 * (len(self.held_flights) - 1)
+            reward = self.current.service_value - wait_and_fly - 30 * (len(self.held_flights) - 1)
             self.request_position += 1
             self._start_next_request()
             return reward, True, self.current is None

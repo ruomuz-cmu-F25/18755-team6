@@ -6,9 +6,10 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
+import networkx as nx
 import pandas as pd
 
-from .operational_resilience import Flight, PassengerRequest, apply_airport_failure, propagate_tail_delays, recover_disrupted_schedule
+from .operational_resilience import Flight, PassengerRequest, apply_airport_failure, apply_route_failure, propagate_tail_delays, recover_disrupted_schedule
 
 
 def _minutes(value: object) -> int | None:
@@ -25,6 +26,7 @@ class AirlineScenario:
     failure_type: str
     failure_fraction: float
     initial_delay_minutes: int
+    failure_scope: str = "vertex"
 
 
 class BTSOperationalData:
@@ -57,13 +59,25 @@ class BTSOperationalData:
         schedule = schedule[(schedule.Cancelled.fillna(0).eq(0)) & (schedule.Diverted.fillna(0).eq(0))]
         return schedule.merge(self.capacity, left_on=["Origin", "Dest"], right_on=["ORIGIN", "DEST"], how="inner")
 
-    def build_episode(self, scenario: AirlineScenario, requests_per_episode: int = 150, airport_limit: int = 20, departure_slots_per_hour: int | None = None) -> tuple[list[Flight], list[PassengerRequest], set[str]]:
+    def build_episode(self, scenario: AirlineScenario, requests_per_episode: int = 150, airport_limit: int = 20, departure_slots_per_hour: int | None = None) -> tuple[list[Flight], list[PassengerRequest], set[object]]:
         cache_key = (scenario.date, requests_per_episode, airport_limit)
         if cache_key not in self._daily_cache:
             self._daily_cache[cache_key] = self._base_day(scenario.date, requests_per_episode, airport_limit)
         flights, requests = self._daily_cache[cache_key]
-        failed = self._failed_airports(flights, scenario)
-        flights = apply_airport_failure(flights, failed)
+        if scenario.failure_scope == "vertex":
+            failed: set[object] = self._failed_airports(flights, scenario)
+            flights = apply_airport_failure(flights, failed)
+        elif scenario.failure_scope == "edge":
+            failed = self._failed_routes(flights, scenario)
+            flights = apply_route_failure(flights, failed)
+        elif scenario.failure_scope == "compound":
+            failed_airports = self._failed_airports(flights, scenario)
+            flights = apply_airport_failure(flights, failed_airports)
+            failed_routes = self._failed_routes(flights, scenario)
+            flights = apply_route_failure(flights, failed_routes)
+            failed = set(failed_airports) | set(failed_routes)
+        else:
+            raise ValueError("failure_scope must be 'vertex', 'edge', or 'compound'.")
         rng = np.random.default_rng(scenario.seed)
         active = [flight.flight_id for flight in flights if not flight.cancelled]
         delayed = rng.choice(active, size=min(max(1, len(flights) // 100), len(active)), replace=False)
@@ -88,11 +102,28 @@ class BTSOperationalData:
 
     @staticmethod
     def _failed_airports(flights: list[Flight], scenario: AirlineScenario) -> set[str]:
-        degree: dict[str, int] = {}
-        for flight in flights:
-            degree[flight.origin] = degree.get(flight.origin, 0) + 1
-            degree[flight.destination] = degree.get(flight.destination, 0) + 1
-        count = max(1, round(len(degree) * scenario.failure_fraction))
+        graph = nx.DiGraph()
+        graph.add_edges_from((flight.origin, flight.destination) for flight in flights if not flight.cancelled)
+        airports = list(graph.nodes)
+        count = max(1, round(len(airports) * scenario.failure_fraction))
         if scenario.failure_type == "targeted":
-            return set(sorted(degree, key=degree.get, reverse=True)[:count])
-        return set(np.random.default_rng(scenario.seed).choice(list(degree), size=count, replace=False))
+            centrality = nx.betweenness_centrality(graph, normalized=True)
+            return set(sorted(centrality, key=centrality.get, reverse=True)[:count])
+        if scenario.failure_type == "random":
+            return set(np.random.default_rng(scenario.seed).choice(airports, size=count, replace=False))
+        raise ValueError("failure_type must be 'random' or 'targeted'.")
+
+    @staticmethod
+    def _failed_routes(flights: list[Flight], scenario: AirlineScenario) -> set[tuple[str, str]]:
+        graph = nx.DiGraph()
+        graph.add_edges_from((flight.origin, flight.destination) for flight in flights if not flight.cancelled)
+        routes = list(graph.edges)
+        count = max(1, round(len(routes) * scenario.failure_fraction))
+        if scenario.failure_type == "targeted":
+            centrality = nx.edge_betweenness_centrality(graph, normalized=True)
+            return set(sorted(centrality, key=centrality.get, reverse=True)[:count])
+        if scenario.failure_type == "random":
+            rng = np.random.default_rng(scenario.seed)
+            indices = rng.choice(len(routes), size=count, replace=False)
+            return {routes[int(index)] for index in indices}
+        raise ValueError("failure_type must be 'random' or 'targeted'.")

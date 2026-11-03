@@ -4,6 +4,8 @@ from transnet.operational_resilience import (
     PassengerRequest,
     SequentialFlightReroutingEnv,
     apply_airport_failure,
+    apply_route_failure,
+    enumerate_itineraries,
     propagate_tail_delays,
     recover_disrupted_schedule,
     solve_global_teacher,
@@ -32,6 +34,16 @@ def test_airport_failure_and_tail_delay_propagation():
     assert apply_airport_failure(flights, {"B"})[0].cancelled
 
 
+def test_independent_route_failure_cancels_only_selected_directed_route():
+    flights = [
+        Flight("F1", "A", "B", 60, 120, 10),
+        Flight("F2", "B", "A", 60, 120, 10),
+    ]
+    disrupted = {flight.flight_id: flight for flight in apply_route_failure(flights, {("A", "B")})}
+    assert disrupted["F1"].cancelled
+    assert not disrupted["F2"].cancelled
+
+
 def test_recovery_controller_enforces_airport_slot_capacity():
     flights = [Flight("F1", "A", "B", 60, 120, 10), Flight("F2", "A", "C", 65, 125, 10)]
     recovered = {flight.flight_id: flight for flight in recover_disrupted_schedule(flights, departure_slots_per_hour=1)}
@@ -49,3 +61,14 @@ def test_local_student_trains_on_multi_request_capacity_episode():
     student = LocalLinearQStudent(seed=7)
     student.train(environment, episodes=30)
     assert isinstance(student.evaluate(environment), float)
+
+
+def test_sequential_rewards_match_teacher_itinerary_utility():
+    flights = [Flight("F1", "A", "B", 60, 120, 2), Flight("F2", "B", "C", 170, 230, 2)]
+    request = PassengerRequest("r", "A", "C", 0)
+    environment = SequentialFlightReroutingEnv(flights, [request])
+    environment.reset()
+    first, _, _ = environment.step("F1")
+    second, _, _ = environment.step("F2")
+    expected = enumerate_itineraries(flights, request)[0].utility
+    assert first + second == expected

@@ -29,8 +29,13 @@ class AirlineDomainAdapter:
         return observation.with_feature_mask(self.feature_mask) if self.feature_mask else observation
 
     def step(self, action: str | None):
-        reward, _, done = self.environment.step(action)
-        return (None if done else self.current_observation()), reward, done, {"served": float(reward > 0)}
+        request = self.environment.current
+        if request is None:
+            raise RuntimeError("Episode is complete.")
+        reward, request_done, done = self.environment.step(action)
+        served = float(request_done and action is not None and self.environment.current is not request)
+        normalized_reward = reward / max(request.service_value, 1.0)
+        return (None if done else self.current_observation()), normalized_reward, done, {"served_passengers": served * request.passengers, "requested_passengers": float(request_done) * request.passengers, "raw_reward": reward}
 
     def apply_disruption(self, seed: int, failure_type: str, intensity: float) -> None:
         if not 0.0 < intensity <= 1.0:
