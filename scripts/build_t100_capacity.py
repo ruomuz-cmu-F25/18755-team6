@@ -8,7 +8,7 @@ def main() -> None:
     frames = []
     for path in sorted(Path('data/raw/bts_2025_q2/t100').glob('*.zip')):
         with ZipFile(path) as archive:
-            csv = next(name for name in archive.namelist() if name.endswith('.csv'))
+            csv = next(name for name in archive.namelist() if name.endswith('.csv') and name != 'Documentation.csv')
             with archive.open(csv) as handle:
                 frames.append(pd.read_csv(handle, usecols=['ORIGIN', 'DEST', 'SEATS', 'DEPARTURES_PERFORMED']))
     data = pd.concat(frames, ignore_index=True)

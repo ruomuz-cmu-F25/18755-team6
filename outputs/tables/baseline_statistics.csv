@@ -1,2 +1,2 @@
-nodes,edges,density,largest_weak_component_nodes,baseline_capacity,nodes_remaining,edges_remaining,largest_weak_component_fraction,global_efficiency,capacity_fraction,reachability_fraction
-352,6088,0.049274799274799275,352,615440.0,352,6088,1.0,0.46020622895671487,1.0,1.0
+nodes,edges,density,largest_weak_component_nodes,baseline_frequency,nodes_remaining,edges_remaining,largest_weak_component_fraction,global_efficiency,frequency_fraction,reachability_fraction
+352,6024,0.04875679875679876,352,611874.0,352,6024,1.0,0.4598757338345518,1.0,1.0
