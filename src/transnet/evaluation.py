@@ -25,8 +25,9 @@ class PolicyPerformanceMetrics:
 def static_network_resilience(edges: pd.DataFrame, baseline_edge_count: int) -> NetworkResilienceMetrics:
     active = edges[edges.available]
     graph = nx.from_pandas_edgelist(active, source="origin", target="destination", create_using=nx.DiGraph)
-    nodes = list(graph.nodes)
-    reachable = sum(nx.has_path(graph, source, target) for source in nodes for target in nodes if source != target)
+    nodes = list(dict.fromkeys([*edges.origin, *edges.destination]))
+    graph.add_nodes_from(nodes)
+    reachable = sum(len(nx.descendants(graph, source)) for source in nodes)
     denominator = max(1, len(nodes) * (len(nodes) - 1))
     components = list(nx.weakly_connected_components(graph))
     largest = max((len(component) for component in components), default=0)

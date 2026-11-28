@@ -5,6 +5,8 @@ from transnet.local_policy import LocalNeighborhoodQStudent
 from transnet.tfl_domain import TfLTubeDomain
 from transnet.freight_domain import FreightDomain
 from transnet.evaluation import static_network_resilience
+from transnet.airline_domain import AirlineDomainAdapter
+from transnet.operational_resilience import Flight, PassengerRequest, SequentialFlightReroutingEnv
 import pandas as pd
 
 
@@ -46,3 +48,53 @@ def test_network_resilience_is_reported_separately_from_policy_metrics():
     ])
     metrics = static_network_resilience(edges, baseline_edge_count=2)
     assert metrics.retained_edge_fraction == 0.5
+
+
+def test_airline_observation_exposes_delay_and_explicit_service_status():
+    environment = SequentialFlightReroutingEnv(
+        [Flight("delayed", "A", "B", 60, 120, seats=2, delay_minutes=90)],
+        [PassengerRequest("r", "A", "B", 0, passengers=2)],
+    )
+    domain = AirlineDomainAdapter(environment)
+    observation = domain.reset()
+    assert observation.local_edges[0].normalized_delay == 0.25
+    _, _, done, info = domain.step("delayed")
+    assert done
+    assert info["served_passengers"] == 2
+
+
+def test_airline_teacher_replans_from_the_student_visited_state():
+    flights = [
+        Flight("to_b", "A", "B", 60, 100, 2),
+        Flight("to_c", "A", "C", 60, 100, 2),
+        Flight("b_to_d", "B", "D", 150, 200, 2),
+        Flight("c_to_d", "C", "D", 150, 200, 2),
+    ]
+    domain = AirlineDomainAdapter(SequentialFlightReroutingEnv(flights, [PassengerRequest("r", "A", "D", 0)]))
+    domain.reset()
+    domain.step("to_c")
+    assert domain.teacher_next_action() == "c_to_d"
+
+
+def test_airline_targeted_disruption_removes_multiple_central_airports():
+    flights = [
+        Flight("ab", "A", "B", 0, 30, 2),
+        Flight("bc", "B", "C", 60, 90, 2),
+        Flight("cd", "C", "D", 120, 150, 2),
+    ]
+    domain = AirlineDomainAdapter(SequentialFlightReroutingEnv(flights, [PassengerRequest("r", "A", "D", 0)]))
+    domain.apply_disruption(seed=1, failure_type="targeted", intensity=0.5)
+    assert domain.base_flights["ab"].cancelled
+    assert domain.base_flights["cd"].cancelled
+
+
+def test_static_targeted_disruption_uses_edge_centrality_not_row_order():
+    edges = pd.DataFrame([
+        {"origin": "A", "destination": "D", "remaining_capacity_ratio": 1, "load_ratio": 0, "normalized_delay": 0, "normalized_cost": 1, "available": True},
+        {"origin": "A", "destination": "B", "remaining_capacity_ratio": 1, "load_ratio": 0, "normalized_delay": 0, "normalized_cost": 1, "available": True},
+        {"origin": "B", "destination": "C", "remaining_capacity_ratio": 1, "load_ratio": 0, "normalized_delay": 0, "normalized_cost": 1, "available": True},
+        {"origin": "C", "destination": "D", "remaining_capacity_ratio": 1, "load_ratio": 0, "normalized_delay": 0, "normalized_cost": 1, "available": True},
+    ])
+    domain = FreightDomain(edges, "A", "D")
+    domain.apply_disruption(seed=1, failure_type="targeted", intensity=0.25)
+    assert not domain.edges.loc[2, "available"]

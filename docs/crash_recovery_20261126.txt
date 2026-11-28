@@ -1,0 +1,65 @@
+CRASH RECOVERY - November 26, 2026
+
+Windows event 2004 at 23:07:10 UTC (18:07:10 Eastern) records a Python
+process committing 36,536,672,256 bytes (34.03 GiB). Total system commit was
+68,196,040,704 / 68,319,547,392 bytes. Desktop crashes followed and Windows
+restarted. The process creation time matches the isolated conditional run.
+There is no surviving Python stack establishing the exact allocation site.
+
+High-risk code: the joint teacher expanded EVERY feasible itinerary when
+independent best routes exceeded capacity. This fallback has been replaced
+with exact capacity-conflict best-bound search. Its objective, feasible routes,
+and passenger capacities are unchanged. It stops with a clear error on
+node/frontier/time limits; an incomplete answer is never called optimal.
+Different optimal ties may produce different teacher labels/service counts.
+
+Preserved: original transfer/cascade results, 192 conditional baseline cases,
+and original capacity model's episode1010 resume state. Conditional training
+has no saved checkpoint. Original source is archived under
+outputs/crash_diagnosis_20261126/source_before_fix/.
+Do not mix the changed solver's source into an old hashed protocol. Use a new
+output directory; old baseline files are retained as historical results.
+
+18 focused tests pass, including brute-force optimum comparison and a large
+route-branching regression. A real-data probe was blocked before loading data
+because current available memory was below the 600 MiB reserve. The repaired
+long experiment is NOT yet verified or restarted. Save work and close unused
+applications to free around 3 GiB before the probe. Do not run both tracks
+simultaneously. Monitoring is once per second, not a hard OS memory limit.
+
+From the project root, first run the guarded real-training-case check:
+D:/anaconda/python.exe scripts/run_memory_guarded.py --max-gb 3 --log outputs/crash_diagnosis_20261126/real_case_probe.log outputs/crash_diagnosis_20261126/real_case_probe.py
+
+Only after successful real-case checking and reviewing its memory/time, run
+one isolated full experiment with the same declared budget (not both tracks):
+D:/anaconda/python.exe scripts/run_memory_guarded.py --max-gb 3 --log outputs/conditional_recovery_memoryfix_v2/run.log scripts/run_conditional_recovery.py --output outputs/conditional_recovery_memoryfix_v2/study
+The separate study subdirectory keeps the guard's log out of protocol startup.
+No final test is requested by this command. Existing source/protocol hashes
+prevent silently resuming the old conditional output with changed code.
+
+UPDATE: subsequent real-data check completed training episodes 1 and 2
+(12.20 and 10.37 seconds). It was stopped by the system-RAM reserve while
+starting episode 3; peak private memory was 1.013 GiB. No full training began.
+
+A semantics-preserving pooled-context optimization now computes identical
+reductions once per observation instead of once per action. Numerical equality
+checks pass for pooled/linked inputs including empty children. The synthetic
+309-action reduction benchmark improved from .12881 to .00137 seconds; this
+is not a full-training speedup claim.
+
+A single background queue (run_recovery_pipeline.py) now waits for at least
+3 GiB available RAM stable for 30 seconds (up to two hours). It then runs:
+1. Full regression suite under the memory guard.
+2. The three-real-training-case probe under the memory guard.
+3. The complete 3-method x 3-seed x 1000-episode experiment, validation,
+   frozen selection, then all 2016 prescribed held-out test cases.
+Each failed check stops the pipeline; it does not proceed or silently shorten
+the declared budget. The final test cannot affect checkpoint selection.
+
+Status: outputs/conditional_recovery_memoryfix_v2/pipeline_state.json
+Phase logs and memory status: outputs/conditional_recovery_memoryfix_v2/
+New study data: outputs/conditional_recovery_memoryfix_v2/study/
+Training has NOT started while phase is waiting_for_memory. No need to launch
+a second copy when freeing RAM: the waiting queue starts automatically.
+
+NOV27 UPDATE: overnight queue timed out without starting training. Restarted after RAM improved; startup threshold is now 2.5 GiB stable for 30 seconds based on measured 1.013 GiB probe peak. Runtime 600 MiB reserve and 3 GiB process monitor unchanged. Full regression suite: 96 passed. Pipeline advanced to real_case_probe. Read pipeline_state.json for live status.

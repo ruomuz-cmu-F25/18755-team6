@@ -8,9 +8,7 @@ from .domains import LocalEdge, LocalObservation, TransportationDomain
 
 def local_action_features(observation: LocalObservation, edge: LocalEdge) -> np.ndarray:
     """Candidate edge plus permutation-invariant 1-hop neighbourhood summaries."""
-    candidates = np.vstack([candidate.features() for candidate in observation.local_edges])
-    second_hop = np.vstack([candidate.features() for candidate in observation.second_hop_edges]) if observation.second_hop_edges else np.zeros((1, 6))
-    return np.concatenate((edge.features(), candidates.mean(axis=0), candidates.max(axis=0), second_hop.mean(axis=0), second_hop.max(axis=0)))
+    return np.concatenate((edge.features(), observation.neighborhood_context))
 
 
 class LocalFeaturePolicy:
@@ -43,7 +41,10 @@ class LocalNeighborhoodQStudent:
         self.output = self.rng.normal(0.0, 0.1, hidden_size)
 
     def value(self, observation: LocalObservation, edge: LocalEdge) -> float:
-        hidden = np.maximum(0.0, local_action_features(observation, edge) @ self.hidden)
+        features = local_action_features(observation, edge)
+        if self.hidden.shape[0] != len(features):
+            raise ValueError(f"Incompatible legacy checkpoint: expected {len(features)} input features, got {self.hidden.shape[0]}. Retrain with the current schema.")
+        hidden = np.maximum(0.0, features @ self.hidden)
         return float(hidden @ self.output)
 
     def choose(self, observation: LocalObservation, epsilon: float = 0.0) -> str | None:
@@ -86,7 +87,11 @@ class LocalNeighborhoodQStudent:
         observation = domain.reset() if reset else domain.current_observation()
         total_reward = 0.0
         for _ in range(max_steps):
-            if teacher_actions is not None and hasattr(domain, "environment"):
+            if teacher_actions is not None and hasattr(domain, "teacher_next_action"):
+                teacher_action = domain.teacher_next_action()
+                if teacher_action is not None:
+                    self.imitate(observation, teacher_action)
+            elif teacher_actions is not None and hasattr(domain, "environment"):
                 environment = domain.environment
                 if environment.current is not None:
                     route = teacher_actions.get(environment.current.request_id, ())
@@ -120,16 +125,17 @@ class LocalGraphQStudent:
         self.encoder = self.rng.normal(0, .1, (6, hidden_size))
         self.message = self.rng.normal(0, .1, (hidden_size * 3, hidden_size))
         self.output = self.rng.normal(0, .1, hidden_size)
-        self._cached_observation: int | None = None
+        self._cached_observation: LocalObservation | None = None
         self._cached_context: tuple[np.ndarray, np.ndarray] | None = None
 
     def _hidden(self, observation: LocalObservation, edge: LocalEdge) -> tuple[np.ndarray, np.ndarray]:
         encode = lambda item: np.maximum(0., item.features() @ self.encoder)
-        if self._cached_observation != id(observation):
-            local = np.vstack([encode(item) for item in observation.local_edges])
-            second = np.vstack([encode(item) for item in observation.second_hop_edges]) if observation.second_hop_edges else np.zeros((1, self.encoder.shape[1]))
+        if self._cached_observation is not observation:
+            local = np.maximum(0., observation.local_feature_matrix @ self.encoder)
+            second = (np.maximum(0., observation.second_hop_feature_matrix @ self.encoder)
+                      if observation.second_hop_edges else np.zeros((1, self.encoder.shape[1])))
             self._cached_context = (local.mean(axis=0), second.mean(axis=0))
-            self._cached_observation = id(observation)
+            self._cached_observation = observation
         local_mean, second_mean = self._cached_context
         message_input = np.concatenate((encode(edge), local_mean, second_mean))
         return np.maximum(0., message_input @ self.message), message_input
@@ -152,8 +158,26 @@ class LocalGraphQStudent:
         prediction = float(hidden @ self.output)
         error = target - prediction
         old_output = self.output.copy()
-        self.output += self.alpha * weight * error * hidden
-        self.message += self.alpha * weight * error * np.outer(message_input, old_output * (hidden > 0))
+        old_message = self.message.copy()
+        gradient = old_output * (hidden > 0)
+        encoded_gradient = old_message @ gradient
+        size = self.encoder.shape[1]
+        encoder_gradient = np.zeros_like(self.encoder)
+        # Backpropagate through the candidate and both pooled contexts. The
+        # previous implementation left the encoder fixed at random weights.
+        def add_encoder_gradient(item, upstream):
+            values = item.features()
+            return np.outer(values, upstream * (values @ self.encoder > 0))
+        encoder_gradient += add_encoder_gradient(edge, encoded_gradient[:size])
+        local = observation.local_feature_matrix
+        encoder_gradient += local.T @ ((local @ self.encoder > 0) * (encoded_gradient[size:2 * size] / len(local)))
+        second = observation.second_hop_feature_matrix
+        if len(second):
+            encoder_gradient += second.T @ ((second @ self.encoder > 0) * (encoded_gradient[2 * size:] / len(second)))
+        scale = self.alpha * weight * error
+        self.output += scale * hidden
+        self.message += scale * np.outer(message_input, gradient)
+        self.encoder += scale * encoder_gradient
         self._cached_observation = None
 
     def update(self, observation: LocalObservation, action: str, reward: float, next_observation: LocalObservation | None, done: bool) -> None:
@@ -171,7 +195,11 @@ class LocalGraphQStudent:
         observation = domain.reset() if reset else domain.current_observation()
         total = 0.
         for _ in range(max_steps):
-            if teacher_actions is not None and hasattr(domain, "environment"):
+            if teacher_actions is not None and hasattr(domain, "teacher_next_action"):
+                teacher_action = domain.teacher_next_action()
+                if teacher_action is not None:
+                    self.imitate(observation, teacher_action)
+            elif teacher_actions is not None and hasattr(domain, "environment"):
                 environment = domain.environment
                 if environment.current is not None:
                     route = teacher_actions.get(environment.current.request_id, ())

@@ -20,10 +20,10 @@ def global_efficiency_approximation(graph: nx.DiGraph) -> float:
     return nx.global_efficiency(graph.to_undirected())
 
 
-def capacity_fraction(graph: nx.DiGraph, baseline_capacity: float) -> float:
-    if baseline_capacity == 0:
+def frequency_fraction(graph: nx.DiGraph, baseline_frequency: float) -> float:
+    if baseline_frequency == 0:
         return 0.0
-    return sum(data.get("capacity", 0.0) for _, _, data in graph.edges(data=True)) / baseline_capacity
+    return sum(data.get("frequency", 0.0) for _, _, data in graph.edges(data=True)) / baseline_frequency
 
 
 def sample_od_pairs(graph: nx.DiGraph, sample_size: int, seed: int) -> list[tuple[str, str]]:
@@ -45,27 +45,27 @@ def reachability_fraction(graph: nx.DiGraph, od_pairs: list[tuple[str, str]]) ->
     return reachable / len(od_pairs)
 
 
-def evaluate_graph(graph: nx.DiGraph, baseline_capacity: float, od_pairs: list[tuple[str, str]]) -> dict[str, float]:
+def evaluate_graph(graph: nx.DiGraph, baseline_frequency: float, od_pairs: list[tuple[str, str]]) -> dict[str, float]:
     return {
         "nodes_remaining": graph.number_of_nodes(),
         "edges_remaining": graph.number_of_edges(),
         "largest_weak_component_fraction": largest_weak_component_fraction(graph),
         "global_efficiency": global_efficiency_approximation(graph),
-        "capacity_fraction": capacity_fraction(graph, baseline_capacity),
+        "frequency_fraction": frequency_fraction(graph, baseline_frequency),
         "reachability_fraction": reachability_fraction(graph, od_pairs),
     }
 
 
 def airport_importance(graph: nx.DiGraph) -> list[dict[str, float | str]]:
     betweenness = nx.betweenness_centrality(graph, normalized=True)
-    pagerank = nx.pagerank(graph, weight="capacity")
+    pagerank = nx.pagerank(graph, weight="frequency")
     rows = []
     for airport in graph:
         rows.append({
             "airport": airport,
             "betweenness": betweenness[airport],
             "pagerank": pagerank[airport],
-            "in_traffic": float(graph.in_degree(airport, weight="capacity")),
-            "out_traffic": float(graph.out_degree(airport, weight="capacity")),
+            "in_traffic": float(graph.in_degree(airport, weight="frequency")),
+            "out_traffic": float(graph.out_degree(airport, weight="frequency")),
         })
     return sorted(rows, key=lambda row: row["betweenness"], reverse=True)

@@ -1,0 +1,47 @@
+TransNet final: topology transfer and network robustness
+
+Data: the existing observed BTS airline route table and the TfL Tube route
+sequences. Parallel observations are collapsed to directed topological links.
+No synthetic network is presented as a real transportation network.
+
+This new experiment is intentionally separate from existing airline timetable,
+seat-proxy, and MILP recovery results. It evaluates directed unweighted hop
+routing. TfL data does not establish observed passenger loads or capacity.
+
+The student is one shared message-passing architecture with seven dimensionless
+node features. Node and domain identifiers are not input features. It sees
+current outgoing edges and at most two hops of current link availability.
+Known intact topology supplies explicitly declared nominal routing distances
+and static degrees. Therefore "local" refers to current disruption information,
+not complete ignorance of the nominal route map.
+
+Teacher: shortest-hop feasible routing with the current global failure map.
+This is an oracle for each unit request, not an optimal batch assignment.
+Training uses imitation of teacher paths. It does not relabel imitation as RL.
+
+OD splits: deterministic SHA256 70/15/15 partition, restricted to nominally
+reachable pairs with at least two hops. Training uses only train ODs, checkpoint
+selection only validation ODs, and reporting only test ODs.
+Training attack seeds are below 1,000,000; validation uses 1,000,000-series seeds;
+test uses 2,000,000-series seeds.
+
+Frozen transfer: source-trained weights are tested without updates on the
+target. Fine tuning and short target-only controls receive the same target
+training episodes and validation set, and must be distinguished from zero shot.
+Old incompatible checkpoints are not reused in this benchmark.
+
+Robustness: original-node denominators for weak/strong components, original-edge
+denominator for retained links, and a fixed held-out OD sample for reachability.
+Do not normalize by surviving nodes or only still-reachable demands.
+Targeted attacks use baseline betweenness rankings. Random failures have
+multiple draws; targeted failures at fixed size are deterministic.
+
+Test-time one-hop and nominal-prior masking are sensitivity tests, not claims
+about retraining a separate architecture. Masks must apply to every observed
+node. Do not interpret three training seeds as three independent real networks.
+
+Run:
+  $env:PYTHONPATH="src"
+  python scripts/run_transfer_robustness.py --episodes 1000 --adapt-episodes 200 --seeds 42 43 44
+
+Outputs go to a new directory. Existing experiments are preserved.

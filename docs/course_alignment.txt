@@ -1,0 +1,58 @@
+COURSE-ALIGNED RESEARCH OBJECTIVE - TransNet
+
+Core question
+How do network topology and flow redistribution determine transportation-network
+vulnerability, and how much transport service can local recovery preserve under
+fixed capacity and information constraints?
+
+Course requirement
+Project Overview and Topic Selection Guide, pp.2-3: network analysis must remain
+the primary focus. Simulation/ML can support it. Explain real-world mechanisms
+and quantitatively assess interventions, rather than only ranking models.
+
+Lecture mapping verified from the supplied PDFs
+- Lectures4-5: degree/betweenness centrality and important nodes/edges.
+- Lecture14 p.3: S(f), critical failure point and area under the robustness curve.
+- Lecture15 pp.3-5: flow networks require more than giant-component analysis;
+  redistribution can overload remaining nodes/resources and trigger cascades.
+- Lecture16: graph representation and topology-aware capacity optimization for
+  overload cascades. This supports investigating which network information helps;
+  it does not establish superiority of the project's GNN or reproduce TANGCO.
+
+Three connected studies
+1. Structural vulnerability and topology transfer:
+   compare random/centrality-targeted node/edge failures, components, directed OD
+   reachability, hop feasibility and rerouting completion. Use airline/Tube
+   structural differences to interpret transfer and the nominal-map ablation.
+2. Flow redistribution and secondary failures:
+   fix original route-flight demand and proxy capacity. Compare redistribution
+   rules on served flow, secondary trips, cascade waves and unadmitted demand.
+   All cascade rules use global current graph information; they are not RL.
+3. Functional recovery with limited information:
+   compare local decisions against greedy/fixed routes and a global utility
+   teacher under identical timetables, seat conditions and attack scenarios.
+   Evaluate utility together with passenger service, not utility alone.
+
+Interpretation boundaries
+- Rerouting does not add nodes/edges. It can improve service without improving
+  the underlying graph's connected-component size.
+- Each study retains its own metric units: OD requests, flight flow, passengers.
+- Existing attack sweeps end at30%; any AUC must name that range. A full-network
+  collapse threshold over0-100% has not been established.
+- The current study models service retention and routing adaptation, not an
+  observed airport-repair timeline or a validated time-to-restoration curve.
+- The Tube graph has no observed operational capacity/load. Cross-topology
+  transfer is separate from the airline capacity experiment.
+- Admission prevents overload by rejecting excess flow. Report unserved demand;
+  zero secondary failures alone is not sufficient evidence of better resilience.
+- A utility-maximizing seat teacher is an upper bound on that utility, not
+  necessarily a maximum-passenger-service oracle.
+- Network heterogeneity is measured; do not call either empirical graph
+  scale-free without checking its degree distribution/model fit.
+
+Presentation emphasis
+Real network and vulnerability question, structural diagnosis, flow/cascade
+mechanism, capacity/information-constrained intervention, generalization and
+limits. RL/MLP/GNN are tools within this investigation. The most defensible
+contribution is the mechanism and matched intervention evidence, with all
+negative/tie results retained. No new training budget is required by this framing.

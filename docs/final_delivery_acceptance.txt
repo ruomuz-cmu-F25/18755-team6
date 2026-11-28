@@ -1,0 +1,168 @@
+CURRENT STATUS ADDENDUM -- 2026-11-28
+=====================================
+This dated addendum takes precedence over the historical November26 checklist
+below. It changes documentation only; it does not modify any running protocol,
+checkpoint selection, training budget, data file, or queued experiment.
+
+Completed independent airline test:
+- outputs/conditional_recovery_memoryfix_v2/study/TEST_COMPLETE.json records
+  9 trained models, 2,016 test contexts and 26,208 policy rows.
+- linked_local was selected before the independent test. Its mean declared
+  batch utility is 5.0715% above two_hop_greedy, while passenger service is
+  0.02156 percentage points lower. The strict no-service-loss criterion is
+  not met; do not describe this as overall dominance or noninferiority.
+- Matched joint-teacher comparison: linked_batch versus pooled_batch yields
+  +2.6692% utility and +3.0317 service percentage points. Mean differences are
+  positive for each of three seeds; this is descriptive, not a significance test.
+- Frozen tables, figures and empirical gates: deliverables/final_results/.
+  These do not establish completion of the newer three-domain extension.
+
+Current required scope, explicitly requested after the original checklist:
+1. Verify real freight data and a common task contract.
+2. Complete incoming frozen transfer to freight, with all declared conditions.
+3. Train freight-source models and complete reverse frozen transfer.
+4. Complete unified capacity-decision transfer across all three real topologies,
+   including all six cross-domain directions, in-domain controls, capacity
+   pressure controls and information/teacher ablations.
+5. Synthesize these results with completed overload-cascade evidence; inspect
+   final artifacts, then prepare the requested 5-6 minute presentation with
+   eight main slides and one backup.
+Real freight and unified capacity cross-domain validation are REQUIRED for this
+active goal. Their former optional status below is historical and superseded.
+
+Authoritative completion evidence:
+- Freight: outputs/freight_transfer_v1/FROZEN_COMPLETE.json,
+  FREIGHT_TRAIN_COMPLETE.json and REVERSE_COMPLETE.json, plus matching raw rows.
+- Capacity: outputs/unified_capacity_v1/TEST_COMPLETE.json and complete raw grid.
+- Synthesis: deliverables/three_domain_results/SYNTHESIS_COMPLETE.json and
+  validated artifact hashes; full raw grids, not merely existing marker files.
+- Presentation: production files in deliverables/three_domain_results/presentation/
+  followed by visual inspection against final evidence. Private layout fixtures
+  contain synthetic values and are never acceptable experimental deliverables.
+
+Status checks are read-only:
+  D:/anaconda/python.exe scripts/check_three_domain_progress.py
+Reproduction and task assumptions: docs/freight_capacity_extension.txt.
+Existing jobs and queues must remain running; never start duplicate workers.
+No reliable full-pipeline timing measurement exists yet. The current-stage
+estimate must not be represented as the full extension completion time.
+
+Detailed Milestone2 instructions now checked (user-provided November28):
+- 6-minute hard presentation limit; all members present; include prior work,
+  contributions and lessons learned. Confirmed speaking split: Ruomu slides1-4,
+  Sujie slides5-8. Individual project contribution statements remain pending.
+- Report: up to10 pages in IEEE Conference format, approximately150-word
+  abstract, at least5 prior-work references for this two-person team.
+- Report and code/documentation due December7 at11:59pm. Code archive name
+  team_6_project_code.zip; README must state parameter meanings/allowed values.
+- Complete requirements and source PDF hash: docs/milestone2_requirements.txt.
+These specific instructions override the older general guide below.
+
+Historical November26 planning record follows unchanged:
+-------------------------------------------------------
+
+FINAL DELIVERY ACCEPTANCE - TransNet (2026-11-26)
+==============================================
+
+This checklist separates the course requirements from our proposed research
+acceptance criteria. It is not an invented instructor grading rubric.
+
+Verified course requirements
+----------------------------
+Source: Project Overview and Topic Selection Guide, pages 1-3.
+- Team presentation: November 30 (user-confirmed; general course window Nov30-Dec2).
+- General guide: a 10-page final report, due December 7, covering methods,
+  complete results, discussion, and real-world implications.
+- Code and documentation due December 7, including how to run/use the code.
+- Network analysis remains primary; ML is an optional supporting method.
+- Explain where/how generative AI assisted the work; verify outputs and citations.
+- Later detailed Milestone2 format instructions take precedence if provided.
+No statement requiring a neural model to beat greedy was found in this guide.
+
+Current evidence
+----------------
+DONE: 60-model cross-topology transfer matrix, 104 contexts, fixed OD tests.
+DONE: 126-context/504-policy flow-cascade study and stable-round audit.
+DONE: 93 automated tests; these establish software checks, not model superiority.
+DONE: 48-case validation diagnosis and 24 training-only headroom checks.
+NOT DONE: three-seed independent-test recovery claim and final write-up/deck.
+
+Important checkpoint update
+---------------------------
+The frozen seed42 checkpoint selected at episode1000 was reevaluated on the
+complete 48 validation cases: utility 31207.8333 vs greedy 30126.9583 (+3.59%),
+service 0.790834 vs greedy 0.814055 (-2.322 percentage points).
+This is a quality/service trade-off, not Pareto superiority or a final-test win.
+The earlier suggestion to pause/rebuild everything should not be treated as
+proof that the existing policy has no value. Its declared utility can improve;
+service and independent-test behavior still need checking.
+
+P0 - required to make the submission defensible
+-----------------------------------------------
+[ ] Freeze one final method, metrics, data units, and strong baselines.
+    Do not treat every newly implemented model as a mandatory final contribution.
+[ ] Report topology transfer, route-load cascades, and seat/timetable recovery as
+    separate experiments with their actual information and capacity assumptions.
+    Do not claim one unified cross-domain, cascade-trained capacity RL system.
+[ ] Complete the declared test comparison for the selected recovery study with
+    three training seeds, matched cases, utility AND passenger service.
+    Freeze from validation before testing. Do not retune on released test scores.
+[ ] For a 'better method' claim, show paired gains versus strong greedy on the
+    prespecified primary objective and expose service/cost trade-offs. The
+    proposed stronger criterion is positive utility gain without service loss.
+    Three positive seeds are descriptive stability evidence, not a p-value.
+[ ] If claiming capacity coordination, show where capacity constraints actually
+    bind. The original low-load cases do not establish that effect. Synthetic
+    spare-capacity levels must be labelled and all declared levels reported.
+[ ] Prepare final figures directly from frozen CSVs/checkpoints; use matching
+    numbers and units in the slides, report and code.
+[ ] Explain why random and targeted damage differ, what physical disconnection
+    makes unrecoverable, and what is due to policy/information limitations.
+[ ] Complete a fresh-run reproduction check and submission package audit.
+
+P1 - optional improvements, not reasons to miss the deadline
+-----------------------------------------------------------
+- Action-conditioned versus pooled observations and joint versus local teacher.
+- More independent real networks and actual railway load/capacity measurements.
+- Fully coupled cascade dynamics inside the learned-agent environment.
+These must not be described as completed unless actually implemented and tested.
+
+Recommended scope before November30
+----------------------------------
+Keep the completed transfer and cascade results. Choose ONE recovery method as
+the main learned policy after validation. If the isolated conditional revision
+is not validated in time, retain it as an explicit extension instead of replacing
+finished results with untested code. Negative or tie results are reportable;
+unsupported superiority is not a deliverable.
+
+Suggested schedule (targets, not compute-time guarantees)
+-------------------------------------------------------
+Nov26: freeze final scope/metrics; decide the main recovery training track.
+Nov27: complete selected multi-seed tests and paired analyses.
+Nov28: final figures, presentation draft, and report draft.
+Nov29: reproduce frozen evaluation, check all numbers, rehearse and export slides.
+Nov30: present the completed and accurately scoped study.
+ByDec7: finalize the report and code/documentation against the latest rubric.
+
+Minimum final artifact set
+--------------------------
+- final presentation source plus exported PDF;
+- final report source, bibliography, figures and compiled PDF;
+- runnable source, explicit dependencies, configs and data preparation instructions;
+- final checkpoints with schemas and hashes; fixed train/validation/test definitions;
+- frozen result CSVs, figure-generation scripts and interpretation limits;
+- actual contributor roles and required AI-use disclosure.
+Do not bundle temp test files, interrupted models or preliminary slides as final.
+
+The project is submission-ready when P0 is complete and artifacts tell one
+consistent, reproducible, scoped story. Claiming a new routing advantage adds
+the separate requirement of empirical advantage on untouched held-out cases.
+
+Independent empirical gate (does not modify running training):
+  python scripts/check_recovery_delivery.py --run outputs/conditional_recovery_v1
+or for the original capacity study:
+  python scripts/check_recovery_delivery.py --run outputs/final_study_v2/capacity --method mlp_guided_2hop
+It reports missing results separately from unsupported superiority. The active
+conditional runner retains its launched utility-only selection rule; the
+service-preserving selection code is an unapplied proposal saved as a patch.
+Do not alter a running protocol to change selection after it has started.

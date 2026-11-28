@@ -8,11 +8,11 @@ import pandas as pd
 
 
 def build_graph(routes: pd.DataFrame) -> nx.DiGraph:
-    """Construct a directed route graph with flight count as capacity."""
+    """Construct a directed route graph with observed flight frequency as weight."""
     graph = nx.DiGraph()
     for route in routes.to_dict("records"):
         origin, destination = route.pop("ORIGIN"), route.pop("DEST")
-        graph.add_edge(origin, destination, capacity=float(route.pop("flights")), **route)
+        graph.add_edge(origin, destination, frequency=float(route.pop("flights")), **route)
     return graph
 
 

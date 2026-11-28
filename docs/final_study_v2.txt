@@ -1,0 +1,327 @@
+TransNet final study v2 - run instructions and interpretation
+===========================================================
+
+Status
+------
+The implementation and automated workflow tests are complete. Formal v2 training
+has NOT been executed as part of this code change. No improved score is claimed.
+Existing v1 results, old checkpoints, and presentation/report files are preserved.
+The old 18-input rail model is not converted by padding weights or called transfer.
+
+What the previous presentation promised
+--------------------------------------
+18755 M1 Presentation.pdf, slide 9:
+- better recovery under compound and targeted disruptions;
+- model capacity reductions on surviving routes;
+- compare separately trained 1-hop, 2-hop, and masked observations;
+- use larger daily subnetworks and matched 10%, 20%, 30% failures.
+Slide 10 additionally proposed unseen-network tests with TfL/freight.
+The present study includes airline and TfL, NOT a fabricated freight experiment.
+No separate written instructor-feedback document was found.
+
+Important fixes
+---------------
+- Existing local feature masks now affect first AND second hop.
+- Incompatible model inputs are rejected explicitly; new saved models have schemas.
+- Old operational GNN encoder now receives its correct gradient (numerically tested).
+- Compound failure sizes/rankings for both nodes and edges use the intact daily
+  network; edge percentages do not silently change after node deletion.
+- Zero operational failure fraction removes nothing; the old implementation forced
+  at least one removal even at zero.
+- Operational students and teachers share a maximum of three flight legs.
+- Residual teacher includes connection time after an already-flown first leg.
+  It uses exact single-request earliest-arrival DP rather than a MILP per action;
+  the evaluation teacher still solves the joint batch MILP.
+- BTS local clock times are aligned using CRSElapsedTime constraints. Full raw
+  input validation loaded 1,774,740 schedule rows; 36 inconsistent-offset rows
+  were excluded. A 30-airport held-out daily input contained 6,926 flights and
+  50 requests. These are input checks, not partial experimental results.
+  Component offsets are relative, not absolute dated UTC timestamps.
+- Operational training/evaluation completes the entire request batch, including
+  more than 32 actions; requested-passenger totals are checked.
+- Old formal script no longer truncates teacher demand to 30 requests.
+- Capacity features divide by nominal pre-shock seats, so seat losses are visible.
+- New operational learners can explicitly reject a request; no forced bad flight.
+- The topology baseline's unused visibility statistic no longer averages an empty list.
+Changes to training invalidate old training curves as evidence of the corrected method.
+
+Why DNN is not an alternative to RL
+----------------------------------
+RL specifies how to learn from reward; MLP/GNN specifies how to represent a policy
+or action value. Existing policies already use neural networks. V2 compares:
+  mlp_guided     pooled local MLP + Double DQN + teacher feedback
+  gnn_rl         graph network + Double DQN only (zero teacher queries)
+  gnn_bc         graph network + online imitation only (no TD loss)
+  gnn_guided     graph network + Double DQN + teacher feedback
+  gnn_1hop       separately trained one-hop guided GNN
+  gnn_no_prior   separately trained guided GNN with nominal distances AND static
+                 degrees hidden at every visible node
+V2 GNN/MLP weights are trained end to end with autograd. The topology models
+have near-matched parameter budgets (GNN 6,753; MLP 6,733), not merely equal
+hidden widths. Operational models use a separate task/family and also have
+near-matched budgets (GNN 1,896; MLP 1,891). Counts are saved per trained model. Double DQN uses replay,
+a frozen target network and online-action/target-value separation. The teacher
+labels states actually visited by the student; all tied shortest continuations
+are valid labels. The bounded replay implementation is inspired by online
+imitation/dataset aggregation; it is not a reproduction of every DAgger variant.
+
+Primary method references:
+https://arxiv.org/abs/1509.06461
+https://proceedings.mlr.press/v15/ross11a.html
+
+Run from PowerShell (this machine)
+----------------------------------
+Set-Location "C:\Users\严苏杰\Desktop\network_project"
+& "D:\anaconda\python.exe" scripts/run_final_study.py --check-only
+& "D:\anaconda\python.exe" scripts/run_final_study.py
+
+The wrapper sets PYTHONPATH and UTF-8 for its children and stops if a child fails.
+No new package is required in the checked environment. For a different environment:
+  python -m pip install -r requirements-transfer.txt
+
+Full configuration, not a short demonstration
+--------------------------------------------
+configs/final_transfer_v2.json:
+- two observed topologies; six methods, three seeds;
+- 2,000 source training episodes; 300 target adaptation/control episodes;
+- 200 fixed disjoint test ODs per network;
+- random and static-betweenness-targeted node/edge attacks;
+- fractions 0, .05, .10, .20, .30; five random draws for positive random attacks;
+- .30 never used in training;
+- full in-domain and frozen zero-shot tests for every method;
+- MLP/GNN target-only short and fine-tuned comparisons on identical exogenous
+  target scenarios. Teacher queries/gradient updates can differ and are recorded.
+- 60 trained model runs; 104 evaluation contexts; 5,512 aggregate policy rows.
+
+configs/final_capacity_v2.json:
+- airline timetable ONLY; 30-airport daily subnetworks; up to 50 DB1B-derived
+  grouped requests per batch; actual request/passenger counts saved;
+- five variants, three seeds, 2,000 training episodes each;
+- static routing, one-hop greedy and two-hop greedy baselines. The two-hop
+  baseline can inspect a feasible downstream continuation, matching the main
+  student's current-information radius;
+- validation fully crosses severity and capacity loss on one held-out validation
+  date per month (48 conditions), rather than pairing each loss with one severity;
+- independently trained MLP/GNN, guided/unguided GNN, one-hop and capacity-mask;
+- six held-out dates spanning April/May/June 2025;
+- node, edge and compound attacks; 0%, 10%, 20%, 30% failures;
+- no loss versus 50% seat loss on half of the surviving directed routes;
+- three random failure draws, deterministic targeted failure evaluated once;
+- compound attacks and .30 severity held out from training;
+- 15 trained model runs; 504 evaluation contexts; 9,576 aggregate policy rows.
+The same shocked flights and full demand are used for every policy and teacher.
+No operator is given a truncated evaluation batch. Both baseline and shocked
+conditions are required, so this tests actual capacity loss rather than metadata.
+
+These are 75 training runs followed by full evaluation. On CPU this is a long
+study; do not interpret a running log or a single completed model as a final result.
+Do not reduce the config just to manufacture a quick formal result.
+
+Resume and completion
+---------------------
+Run the SAME command to continue. Completed model runs and evaluation contexts
+are reused. An interrupted training unit restarts that unit from its fixed seed;
+this is unit-level resume, not restoration of a mid-episode optimizer state.
+Code, configs and data hashes must match; changed inputs require a NEW output:
+  & "D:\anaconda\python.exe" scripts/run_final_study.py --output outputs/final_study_v2_revision
+
+Optional separate stages, same root output:
+  & "D:\anaconda\python.exe" scripts/run_final_study.py --stage transfer
+  & "D:\anaconda\python.exe" scripts/run_final_study.py --stage capacity
+After both stages, run the default command once to verify both and write the
+combined completion marker. Do not edit code/config during a formal run.
+
+Output entry points
+-------------------
+outputs/final_study_v2/STUDY_COMPLETE.json  = both studies fully completed
+outputs/final_study_v2/transfer.log
+outputs/final_study_v2/capacity.log
+outputs/final_study_v2/transfer/COMPLETED.json
+outputs/final_study_v2/transfer/summary.csv
+outputs/final_study_v2/transfer/by_seed.csv
+outputs/final_study_v2/transfer/structural_auc.csv
+outputs/final_study_v2/transfer/figures/
+outputs/final_study_v2/capacity/COMPLETED.json
+outputs/final_study_v2/capacity/episode_results.csv
+outputs/final_study_v2/capacity/summary.csv
+outputs/final_study_v2/capacity/capacity_robustness.png
+Only a completed experiment produces its completion marker. Failures raise an
+error and preserve sealed units for later resumption rather than claiming success.
+
+Interpretation rules
+--------------------
+- Topology transfer and operational capacity recovery are DIFFERENT tasks and
+  checkpoint families. The topology architecture is shared between domains;
+  do not mix its checkpoints with the operational airline models.
+- Known nominal maps are declared priors, not remote current-failure information.
+- No-prior topology ablation masks degrees and nominal hop progress, not only
+  one-hop values. Rewards/teachers can still use privileged data in training.
+- Radius does not equal information budget: two hops expose much more of the
+  dense airline graph. Report visible-node fraction for learned topology models.
+- Baseline visibility=0 means uninstrumented, not that greedy sees zero information.
+- Capacity masks hide capacity/load values at both hops, but feasible actions
+  still reveal whether a flight has enough seats. This is a feature ablation,
+  not complete blindness to capacity.
+- T100 mean seats and DB1B grouped requests are proxies. Synthetic shocks are not
+  observed incidents. TfL currently provides topology, not real rail capacity.
+- Operational zero failure still includes the protocol's fixed 30-minute delay
+  seed. Nominal static routes use zero injected delay and zero failure.
+- Operational utility is the existing per-request objective; passenger service
+  is a different metric. A utility-maximizing teacher is NOT a service-rate upper
+  bound. Only its matched utility optimum is checked as an upper bound.
+- Operational guidance uses a residual single-request teacher, not knowledge of
+  future batch assignments; the evaluation teacher jointly optimizes the batch.
+- Summaries average repeated cases within each attack category before pooling
+  categories. Means/SD across three training seeds are descriptive; shared test
+  episodes and repeated zero-damage cases are not independent real networks.
+- Compare against two-hop greedy, static route, source/target-trained models and
+  matched-budget scratch controls. Do not claim neural superiority without it.
+- A rerouting policy improves functional service; it cannot restore physical LCC
+  unless an explicit repair/intervention changes the graph. This study does not
+  claim physical network rewiring.
+
+
+Evidence improvements added after the first code review
+------------------------------------------------------
+The default command is unchanged. After both studies finish it now audits the
+ACTUAL method/seed/context matrix, training episode budgets and checkpoints,
+then generates outputs/final_study_v2/evidence/ before publishing STUDY_COMPLETE.
+
+Important new artifacts:
+- EVIDENCE_SUMMARY.txt: actual paired comparisons and capacity-binding diagnosis.
+- claim_evidence.csv: frozen vs static/two-hop, guidance vs RL, GNN vs MLP,
+  fine tuning vs scratch, one/two hops and with/without map priors.
+- topology_paired_cases.csv: per-case wins/losses on the same ordered ODs,
+  path stretch against the same post-failure shortest paths, and hop differences
+  only on jointly served tasks. Avoid survivor-biased comparisons of route lengths.
+- failure_decomposition.png: completed, routing failure, hop-budget limitation,
+  and physical disconnection as distinct contributions.
+- learning_diagnostics.csv and learning_curves.png: validation progress, selected
+  episode and last evaluated episode. A fixed budget is not proof of convergence.
+- capacity_shock_diagnostics.csv: how often reduced seats actually lower the
+  teacher's feasible utility optimum. If never, no binding-capacity benefit is proven.
+- training_inventory.csv: all 75 checkpoint hashes and recorded learning budgets.
+- AUDIT_PASSED.json: audit completion, independent of whether any model wins.
+
+To regenerate evidence after a completed run, without training:
+  & "D:\anaconda\python.exe" scripts/analyze_final_study.py --run outputs/final_study_v2
+
+A strong final project should answer, with the paired outputs:
+1. Does frozen transfer retain useful service on a genuinely different topology?
+2. Does it beat the strong local heuristic, or mainly match an existing rule?
+3. What does teacher guidance improve under the SAME training budget?
+4. Are performance losses due to missing paths, insufficient local information,
+   route-budget limits, or inefficient learned decisions?
+5. Do capacity shocks actually bind under the chosen demand proxy?
+6. Are findings stable across the three training seeds and held-out severities?
+7. What remains unproved (independent additional networks, actual railway load,
+   real-time operations, and convergence)? State these boundaries explicitly.
+
+Do not add a deeper neural model just to claim novelty. If the evidence favors
+a simple heuristic, that is a valid network-science result; the comparative
+failure analysis and controlled generalization study remain contributions.
+
+
+Cascading failures + capacity + multi-factor rerouting
+----------------------------------------------------
+The default launcher now includes a THIRD stage, cascade, after the existing
+transfer and seat-capacity studies. The 75 neural training runs are unchanged.
+The added cascade study has 126 matched contexts and 504 policy simulations.
+The main STUDY_COMPLETE marker requires all three stages and their audits.
+
+Mechanism:
+1. Start with the full observed airline route graph and fixed route OD flows.
+   Monthly route flight count is the flight-equivalent traffic proxy.
+2. Initial node, edge, or compound random/targeted failures remove routes.
+3. Disrupted flows seek alternative paths; existing valid assignments stay put.
+4. Recalculate loads. All overloaded routes become unavailable synchronously.
+5. Reroute again after the new failures. Stop only at a stable allocation.
+   Capacity and original-demand denominators are never reset between rounds.
+
+Capacity is C_e=(1+alpha)*L_e_baseline with alpha=.2,.5,1.0. This is a
+sensitivity model of spare capacity, NOT observed airport throughput or seats.
+Traffic is indivisible per original route OD in this model. It is not an exact
+reproduction of the node-betweenness Motter-Lai model and not an airline crash
+model. Overload represents temporary route unavailability.
+
+All policies share the initial disruption and descending-volume OD order:
+- static: preserve surviving original assignments; do not reroute broken ones;
+- shortest: reroute by distance without checking residual capacity; can cascade;
+- capacity_only: shortest admissible path respecting residual capacity;
+- multi_factor: residual-capacity admission plus a weighted local edge cost:
+  .55*normalized_distance + .15*normalized_positive_delay
+  + .25*projected_utilization^2 + .05*hop_count_contribution.
+All paths have at most three route hops. Weights are declared assumptions,
+not weights calibrated to incidents or selected using held-out outcomes.
+Distance represents a travel-cost proxy, not measured financial recovery cost.
+Capacity-aware methods can refuse flow to avoid overload; always compare their
+unadmitted flow with service and failures, rather than claiming fewer trips
+alone means better recovery. Costs averaged across served traffic are descriptive
+and must not be used as matched-task path-quality claims.
+
+Outputs:
+outputs/final_study_v2/cascade/results.csv
+outputs/final_study_v2/cascade/round_history.csv
+outputs/final_study_v2/cascade/cascade_robustness.png
+outputs/final_study_v2/cascade/COMPLETED.json
+outputs/final_study_v2/evidence/cascade_comparison.csv
+outputs/final_study_v2/evidence/cascade_paired_cases.csv
+
+Run cascade alone (same complete declared cascade matrix):
+  & "D:\anaconda\python.exe" scripts/run_final_study.py --stage cascade
+Run everything:
+  & "D:\anaconda\python.exe" scripts/run_final_study.py
+
+Scope boundary: cascade heuristics have access to the current global route
+state. They are mechanism/control baselines, NOT evidence that the existing
+local neural agents have been trained on coupled cascade dynamics. Airline
+seat/timetable recovery, cross-domain local learning, and route-load cascades
+remain explicitly distinguished experimental components. Real rail capacity,
+real-time congestion queues and calibrated weather-driven joint failures are
+not claimed.
+
+Reference for redistribution-triggered overload cascades:
+Motter and Lai (2002), Cascade-based attacks on complex networks,
+Physical Review E 66, 065102. https://doi.org/10.1103/PhysRevE.66.065102
+
+
+2026-11-26 runtime repair and recommended order
+----------------------------------------------
+Completed transfer results are preserved. The observed airline two-hop greedy
+completion rate already equals the global route-completion ceiling at 10%
+attacks; a larger neural network cannot exceed that ceiling on the same tasks.
+Use this as a baseline finding, not a reason to select models on test results.
+
+The capacity runtime bottleneck was repeated normalization/pooling of more
+than 15,000 second-hop entries for each of 309 candidates. Observations now cache
+immutable normalized features and context statistics, with equivalent-feature
+and gradient tests. On the first real 50-request scenario, warmed selection of
+all candidates took about 0.01 seconds and the complete training batch about
+4.8 seconds. This is a timing diagnosis, not a formal score or runtime guarantee.
+
+The default stage order is now transfer -> cascade -> capacity, so completed
+migration is reused and the full 504-policy cascade comparison finishes before
+the longer 15-model operational study. Episode counts and test matrices remain
+unchanged. Capacity training now prints and saves progress every 10 episodes,
+and resumes weights plus the exact policy exploration RNG from the last saved
+10-episode state. There are two rotating restart checkpoints per active model.
+Wrapper process status/return codes are recorded in <stage>_process.json.
+
+The interrupted pre-repair capacity directory is archived under
+outputs/final_study_v2/capacity_interrupted_before_runtime_fix_<timestamp>/.
+It contained no complete trained model; transfer outputs are not moved.
+Run the normal command after any separately running cascade stage finishes:
+  & "D:\anaconda\python.exe" scripts/run_final_study.py
+Do not start two commands against the same stage output simultaneously.
+
+Exact teacher/static-route runtime safeguards:
+- Individually optimal itineraries are computed by hop-bounded earliest-arrival
+  DP. If their combined seat usage fits, their utility sum attains an upper
+  bound on every joint assignment, so global optimality is certified exactly.
+- If combined usage conflicts, the original joint MILP is still used. Requests,
+  seat constraints and maximum legs are never truncated for speed.
+- Static nominal routes use the same individual optimum with a declared
+  fewer-leg-first tie rule, cached for repeated nominal days. They do not
+  enumerate millions of duplicate path combinations for every attack scenario.
+- The measured first full 50-request teacher batch took about 0.07 seconds and
+  attained its certified bound. Binding-capacity cases can still cost more.

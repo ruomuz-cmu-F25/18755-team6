@@ -1,0 +1,37 @@
+{
+  "episodes": 2000,
+  "requests": 50,
+  "airport_limit": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "variants": [
+    "mlp_guided_2hop",
+    "gnn_guided_2hop",
+    "gnn_rl_2hop",
+    "gnn_guided_1hop",
+    "gnn_capacity_masked"
+  ],
+  "test_dates": [
+    "2025-04-23",
+    "2025-04-26",
+    "2025-05-23",
+    "2025-05-26",
+    "2025-06-23",
+    "2025-06-26"
+  ],
+  "fractions": [
+    0.0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "capacity_losses": [
+    0.0,
+    0.5
+  ],
+  "affected_route_fraction": 0.5,
+  "repeats": 3
+}

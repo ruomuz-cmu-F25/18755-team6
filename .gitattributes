@@ -1,0 +1,12 @@
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Sealed experiment protocols hash exact source/data bytes.
+# Preserve these bytes across Windows and Unix checkouts.
+src/** -text
+scripts/** -text
+tests/** -text
+configs/** -text
+requirements*.txt -text
+data/raw/freight_glsn_2018/** -text
+
+# Preserve the upstream README, including Markdown hard line breaks.
+data/raw/freight_glsn_2018/README.md -whitespace

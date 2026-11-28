@@ -1,0 +1,64 @@
+MILESTONE 2 REQUIREMENTS -- source checked 2026-11-28
+Source: Desktop/Milestone 2 Description-2.pdf (3 pages).
+Source SHA256: c4c380cfb0d83593354c531643139b523b401c6f0310fbd80fb0ab8273d8b08b
+
+Presentation (100 points)
+- Course presentation dates: November30 and December2, 2026. Team date is
+  November30 per the user. Hard time limit: 6 minutes for every group.
+- Every team member must present. User-confirmed speaking split: Ruomu first
+  half (slides1-4); Sujie second half (slides5-8); slide9 is backup.
+- Required content: goal/problem/tasks; brief prior work; approach with tasks
+  and assumptions; results interpreted in real-world context and tied to the
+  motivation; limitations/possible solutions; conclusion/impact/future work;
+  contributions and lessons learned.
+- Point allocation: overview/prior work15, approach25, results50, conclusion
+  and future work10. Presentation should emphasize results and interpretation.
+- The slide count is our presentation design, not an instructor requirement.
+- Individual project contributions remain unconfirmed. Speaking assignments
+  must not be substituted for statements about who performed project work.
+
+Report (150 points), due December7, 2026 at 11:59pm
+- UP TO 10 pages; IEEE Conference paper template and citation style.
+- Title/authors; about150-word abstract; introduction/motivation; previous
+  work; approach/problem formulation/assumptions/methodology; results and
+  real-world significance/limitations; conclusion/future work; contributions
+  and lessons learned.
+- Minimum prior-work references: 3 for solo, 5 for two-person teams, 7 for
+  three-person teams. Our two-person team therefore needs at least5.
+- Previous work should form 2-3 coherent paragraphs, not a list of references.
+- Points: abstract/intro15, prior work15, approach40, results50, conclusion/
+  future work15, contributions/lessons5, writing/overall quality10.
+
+Code/documentation (50 points), same December7 deadline
+- Comment algorithms, data structures and dependencies at source-code level.
+- Separate README must explain how to compile/use the software, including
+  parameter meanings and allowable values.
+- Required archive name: team_[#]_project_code.zip; this repository identifies
+  team6, so the expected name is team_6_project_code.zip.
+
+Research scope
+The instructor asks how network analysis supports understanding real phenomena,
+not merely network measures/plots. Tie structural damage to transport function,
+capacity competition, rerouting and overload. ML is evaluated as a recovery
+method within that network problem; the PDF does not require beating greedy.
+Current freight/capacity experiments keep their full declared protocols.
+
+Verified brief presentation references
+- R. Albert, H. Jeong and A.-L. Barabasi, Error and attack tolerance of complex
+  networks, Nature406,378-382 (2000), doi:10.1038/35019019.
+  https://www.nature.com/articles/35019019
+- A. E. Motter and Y.-C. Lai, Cascade-based attacks on complex networks,
+  Physical Review E66,065102 (2002), doi:10.1103/PhysRevE.66.065102.
+  https://arxiv.org/abs/cond-mat/0301086
+These motivate different parts of the project; our simulations are not claimed
+to be exact reproductions of either paper. Additional related work is needed
+for the five-reference final-report minimum.
+
+User-confirmed presentation emphasis (November28):
+- Main talk emphasizes completed generalization results and real-world decision
+  support. Slide7 covers airline/Tube/freight applications, not ablation charts.
+- Existing ablation tables remain available for questions and the full record;
+  no additional ablation study is added. Running experiment protocols unchanged.
+- Eight main slides: goal; networks/prior work; structural damage; overload
+  cascades; shared local recovery method; frozen transfer results; transport
+  applications; findings/lessons/future work. Slide9 is backup.

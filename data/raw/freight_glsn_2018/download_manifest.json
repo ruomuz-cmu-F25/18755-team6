@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/Network-Maritime-Complexity/GLSN-efficiency-vulnerability",
+  "commit": "721a98d2c430e805ced991d31c81d8df600049a2",
+  "retrieved_utc": "2026-11-28T19:50:49.655544+00:00",
+  "dataset": "Author-published derived GLSN 2018 network; NOT UNCTAD Trade-and-Transport",
+  "citation": "Xu, M., Zhu, Y., Deng, W., Shen, Y., and Li, T. (2023). Assessing the efficiency and vulnerability of global liner shipping network. Global Networks. https://doi.org/10.1111/glob.12445",
+  "scope": "Port/link derived network. Original Alphaliner service records are not included. No observed spare capacity, load, delay or rerouting outcomes are implied.",
+  "files": [
+    {
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/Network-Maritime-Complexity/GLSN-efficiency-vulnerability/721a98d2c430e805ced991d31c81d8df600049a2/README.md",
+      "local_name": "README.md",
+      "bytes": 6236,
+      "sha256": "53b0805c12018710cb240468f8ab805785ea2e3996cd74d060a7633725c25963"
+    },
+    {
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/Network-Maritime-Complexity/GLSN-efficiency-vulnerability/721a98d2c430e805ced991d31c81d8df600049a2/LICENSE",
+      "local_name": "LICENSE",
+      "bytes": 1084,
+      "sha256": "25edd6d6059fe8027b07d494eefbb984c4cf9b86b7215ce358a3a76b242daec6"
+    },
+    {
+      "source_path": "data/Edge 2018_with great circle distance (GC) and weight.xlsx",
+      "url": "https://raw.githubusercontent.com/Network-Maritime-Complexity/GLSN-efficiency-vulnerability/721a98d2c430e805ced991d31c81d8df600049a2/data/Edge%202018_with%20great%20circle%20distance%20%28GC%29%20and%20weight.xlsx",
+      "local_name": "Edge 2018_with great circle distance (GC) and weight.xlsx",
+      "bytes": 1018504,
+      "sha256": "a0fabfabe8f05d0ef8eadbf7192bd53525d09bf5964ca83c8aaca2c181f345e8"
+    },
+    {
+      "source_path": "data/port 2018.xlsx",
+      "url": "https://raw.githubusercontent.com/Network-Maritime-Complexity/GLSN-efficiency-vulnerability/721a98d2c430e805ced991d31c81d8df600049a2/data/port%202018.xlsx",
+      "local_name": "port 2018.xlsx",
+      "bytes": 34675,
+      "sha256": "40c3c55fa9a60fe8a2bf0f1080161aaac79c8c0e36b6064d33699c9deb46538c"
+    }
+  ]
+}

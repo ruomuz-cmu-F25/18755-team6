@@ -8,13 +8,9 @@ fixed seat capacities, and the stated passenger-utility objective.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from itertools import count
-from math import inf
 from typing import Iterable
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse import lil_matrix
 
 
 @dataclass(frozen=True)
@@ -27,6 +23,8 @@ class Flight:
     seats: int
     tail_number: str | None = None
     cancelled: bool = False
+    delay_minutes: int = 0
+    nominal_seats: int | None = None
 
 
 @dataclass(frozen=True)
@@ -73,7 +71,15 @@ def propagate_tail_delays(
             by_tail.setdefault(flight.tail_number, []).append(flight)
         else:
             no_tail.append(flight)
-    adjusted: list[Flight] = list(no_tail)
+    adjusted: list[Flight] = []
+    for flight in no_tail:
+        added_delay = max(0, delays.get(flight.flight_id, 0))
+        adjusted.append(replace(
+            flight,
+            scheduled_departure=flight.scheduled_departure + added_delay,
+            scheduled_arrival=flight.scheduled_arrival + added_delay,
+            delay_minutes=flight.delay_minutes + added_delay,
+        ))
     for rotations in by_tail.values():
         previous_arrival: int | None = None
         for flight in sorted(rotations, key=lambda item: item.scheduled_departure):
@@ -82,7 +88,12 @@ def propagate_tail_delays(
                 departure = max(departure, previous_arrival + minimum_turnaround)
             duration = flight.scheduled_arrival - flight.scheduled_departure
             arrival = departure + duration
-            adjusted.append(replace(flight, scheduled_departure=departure, scheduled_arrival=arrival))
+            adjusted.append(replace(
+                flight,
+                scheduled_departure=departure,
+                scheduled_arrival=arrival,
+                delay_minutes=flight.delay_minutes + departure - flight.scheduled_departure,
+            ))
             previous_arrival = arrival
     return sorted(adjusted, key=lambda item: (item.scheduled_departure, item.flight_id))
 
@@ -90,6 +101,11 @@ def propagate_tail_delays(
 def apply_airport_failure(flights: Iterable[Flight], failed_airports: set[str]) -> list[Flight]:
     """Cancel timetable flights that depart from or arrive at a failed airport."""
     return [replace(flight, cancelled=flight.cancelled or flight.origin in failed_airports or flight.destination in failed_airports) for flight in flights]
+
+
+def apply_route_failure(flights: Iterable[Flight], failed_routes: set[tuple[str, str]]) -> list[Flight]:
+    """Cancel every scheduled flight on an independently failed directed route."""
+    return [replace(flight, cancelled=flight.cancelled or (flight.origin, flight.destination) in failed_routes) for flight in flights]
 
 
 def recover_disrupted_schedule(
@@ -121,7 +137,12 @@ def recover_disrupted_schedule(
             recovered.append(replace(flight, cancelled=True))
             continue
         occupied[(flight.origin, departure // 60)] = occupied.get((flight.origin, departure // 60), 0) + 1
-        recovered.append(replace(flight, scheduled_departure=departure, scheduled_arrival=flight.scheduled_arrival + delay))
+        recovered.append(replace(
+            flight,
+            scheduled_departure=departure,
+            scheduled_arrival=flight.scheduled_arrival + delay,
+            delay_minutes=flight.delay_minutes + delay,
+        ))
     return propagate_tail_delays(recovered, minimum_turnaround=minimum_turnaround)
 
 
@@ -158,6 +179,32 @@ def enumerate_itineraries(
     return candidates
 
 
+def best_individual_itinerary(outgoing, request, minimum_connection=40, max_legs=3, allow_unprofitable=False):
+    """Exact earliest-arrival DP for one request, including per-leg penalties.
+
+    Waiting is allowed. A cyclic route is dominated by waiting at its repeated
+    airport, so the best route across all leg counts is loop-free.
+    """
+    states = {request.origin: (request.earliest_departure, ())}
+    best = None
+    for leg in range(1, max_legs + 1):
+        following = {}
+        for airport, (arrival, path) in states.items():
+            earliest = arrival + (minimum_connection if path else 0)
+            for flight in outgoing.get(airport, ()):
+                if flight.cancelled or flight.seats < request.passengers or flight.scheduled_departure < earliest:
+                    continue
+                extended = path + (flight.flight_id,)
+                if flight.destination == request.destination:
+                    utility = request.service_value - (flight.scheduled_arrival - request.earliest_departure) - 30 * (leg - 1)
+                    if (utility > 0 or allow_unprofitable) and (best is None or utility > best.utility):
+                        best = Itinerary(request.request_id, extended, flight.scheduled_arrival, utility)
+                elif flight.destination not in following or flight.scheduled_arrival < following[flight.destination][0]:
+                    following[flight.destination] = (flight.scheduled_arrival, extended)
+        states = following
+    return best
+
+
 def solve_global_teacher(
     flights: Iterable[Flight],
     requests: Iterable[PassengerRequest],
@@ -168,37 +215,27 @@ def solve_global_teacher(
     timetable = list(flights)
     demand = list(requests)
     flight_by_id = {flight.flight_id: flight for flight in timetable}
-    candidates = [itinerary for request in demand for itinerary in enumerate_itineraries(timetable, request, minimum_connection, max_legs)]
-    assignments = {request.request_id: None for request in demand}
-    if not candidates:
-        return TeacherSolution(assignments, 0.0, True, "No feasible itineraries.")
-    request_index = {request.request_id: index for index, request in enumerate(demand)}
-    flight_index = {flight_id: index for index, flight_id in enumerate(flight_by_id)}
-    request_by_id = {request.request_id: request for request in demand}
-    rows = len(demand) + len(flight_by_id)
-    matrix = lil_matrix((rows, len(candidates)), dtype=float)
-    upper = np.full(rows, inf)
-    upper[:len(demand)] = 1
-    for column, itinerary in enumerate(candidates):
-        matrix[request_index[itinerary.request_id], column] = 1
-        passenger_count = request_by_id[itinerary.request_id].passengers
-        for flight_id in itinerary.flight_ids:
-            matrix[len(demand) + flight_index[flight_id], column] = passenger_count
-    for flight_id, index in flight_index.items():
-        upper[len(demand) + index] = flight_by_id[flight_id].seats
-    result = milp(
-        c=-np.array([itinerary.utility for itinerary in candidates]),
-        integrality=np.ones(len(candidates)),
-        bounds=Bounds(0, 1),
-        constraints=LinearConstraint(matrix.tocsr(), -inf, upper),
-        options={"disp": False},
-    )
-    if not result.success:
-        raise RuntimeError(f"Teacher optimization failed: {result.message}")
-    for itinerary, chosen in zip(candidates, result.x):
-        if chosen > 0.5:
-            assignments[itinerary.request_id] = itinerary
-    return TeacherSolution(assignments, -float(result.fun), result.status == 0, str(result.message))
+    outgoing = {}
+    for flight in timetable:
+        outgoing.setdefault(flight.origin, []).append(flight)
+    independent = {request.request_id: best_individual_itinerary(outgoing, request, minimum_connection, max_legs)
+                   for request in demand}
+    used = {flight_id: 0 for flight_id in flight_by_id}
+    for request in demand:
+        itinerary = independent[request.request_id]
+        if itinerary is not None:
+            for flight_id in itinerary.flight_ids:
+                used[flight_id] += request.passengers
+    if all(used[flight_id] <= flight.seats for flight_id, flight in flight_by_id.items()):
+        # Sum of individual optima is an upper bound on any joint assignment.
+        # If that assignment fits capacity, the bound is attained exactly.
+        objective = sum(path.utility for path in independent.values() if path is not None)
+        return TeacherSolution(independent, float(objective), True,
+                               "Jointly feasible individual optima certify the exact global bound.")
+    # Avoid materializing millions of paths when the capacity shortcut fails.
+    from .capacity_teacher_bounded import solve_capacity_conflicts
+    return solve_capacity_conflicts(timetable, demand, minimum_connection, max_legs)
+
 
 
 class OperationalReroutingEnv:
@@ -252,8 +289,12 @@ class SequentialFlightReroutingEnv:
     the destination. Future requests and non-local flight options are hidden.
     """
 
-    def __init__(self, flights: Iterable[Flight], requests: Iterable[PassengerRequest], minimum_connection: int = 40) -> None:
+    def __init__(self, flights: Iterable[Flight], requests: Iterable[PassengerRequest], minimum_connection: int = 40, max_legs: int = 3) -> None:
+        self.max_legs = max_legs
         self.flights = {flight.flight_id: flight for flight in flights}
+        self.outgoing = {}
+        for flight in self.flights.values():
+            self.outgoing.setdefault(flight.origin, []).append(flight)
         self.requests = list(requests)
         self.minimum_connection = minimum_connection
         self.remaining_seats: dict[str, int] = {}
@@ -263,13 +304,18 @@ class SequentialFlightReroutingEnv:
         self.time = 0
         self.visited: set[str] = set()
         self.held_flights: list[str] = []
+        self.last_request_served = False
 
     def reset(self, order: list[int] | None = None) -> None:
+        self.outgoing = {}
+        for flight in self.flights.values():
+            self.outgoing.setdefault(flight.origin, []).append(flight)
         if order is not None:
             self.requests = [self.requests[index] for index in order]
         self.remaining_seats = {flight_id: flight.seats for flight_id, flight in self.flights.items()}
         self.request_position = 0
         self.current = None
+        self.last_request_served = False
         self._start_next_request()
 
     def _start_next_request(self) -> None:
@@ -283,13 +329,13 @@ class SequentialFlightReroutingEnv:
         self.held_flights = []
 
     def available_actions(self) -> list[Flight]:
-        if self.current is None:
+        if self.current is None or len(self.held_flights) >= self.max_legs:
             return []
         earliest = self.time if not self.held_flights else self.time + self.minimum_connection
         return sorted(
             [
-                flight for flight in self.flights.values()
-                if not flight.cancelled and flight.origin == self.airport and flight.scheduled_departure >= earliest
+                flight for flight in self.outgoing.get(self.airport, ())
+                if not flight.cancelled and flight.scheduled_departure >= earliest
                 and flight.destination not in self.visited and self.remaining_seats[flight.flight_id] >= self.current.passengers
             ],
             key=lambda flight: (flight.scheduled_departure, flight.flight_id),
@@ -303,8 +349,9 @@ class SequentialFlightReroutingEnv:
             for held_flight in self.held_flights:
                 self.remaining_seats[held_flight] += self.current.passengers
             self.request_position += 1
+            self.last_request_served = False
             self._start_next_request()
-            return -self.requests[self.request_position - 1].service_value, True, self.current is None
+            return 0.0, True, self.current is None
         options = {flight.flight_id: flight for flight in self.available_actions()}
         if flight_id not in options:
             raise ValueError("Action is not locally feasible.")
@@ -315,10 +362,12 @@ class SequentialFlightReroutingEnv:
         self.airport, self.time = flight.destination, flight.scheduled_arrival
         self.visited.add(self.airport)
         if self.airport == self.current.destination:
-            reward = self.current.service_value - (self.time - self.current.earliest_departure) - 30 * (len(self.held_flights) - 1)
+            reward = self.current.service_value - wait_and_fly - 30 * (len(self.held_flights) - 1)
             self.request_position += 1
+            self.last_request_served = True
             self._start_next_request()
             return reward, True, self.current is None
+        self.last_request_served = False
         return -float(wait_and_fly), False, False
 
 

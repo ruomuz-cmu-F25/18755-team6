@@ -12,3 +12,10 @@ outputs/*
 !outputs/tables/
 !outputs/tables/.gitkeep
 src/*.egg-info/
+
+# Local runs and authoring/build intermediates are not source releases.
+/tmp/
+/.codex-build/
+/.chart-data-*/
+/deliverables/
+/outputs/

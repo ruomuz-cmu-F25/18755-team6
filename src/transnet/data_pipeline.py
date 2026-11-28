@@ -7,7 +7,7 @@ import pandas as pd
 
 
 REQUIRED_COLUMNS = ("ORIGIN", "DEST")
-OPTIONAL_COLUMNS = ("ARR_DELAY", "DEP_DELAY", "DISTANCE", "CANCELLED")
+OPTIONAL_COLUMNS = ("ARR_DELAY", "DEP_DELAY", "DISTANCE", "CANCELLED", "DIVERTED")
 FIELD_ALIASES = {
     "ORIGIN": ("ORIGIN", "Origin"),
     "DEST": ("DEST", "Dest"),
@@ -15,11 +15,18 @@ FIELD_ALIASES = {
     "DEP_DELAY": ("DEP_DELAY", "DepDelay"),
     "DISTANCE": ("DISTANCE", "Distance"),
     "CANCELLED": ("CANCELLED", "Cancelled"),
+    "DIVERTED": ("DIVERTED", "Diverted"),
 }
 
 
-def load_and_aggregate_routes(input_path: str | Path) -> pd.DataFrame:
-    """Load a BTS CSV and aggregate usable flights into directed route records."""
+def load_and_aggregate_routes(
+    input_path: str | Path,
+    minimum_route_flights: int = 4,
+    delay_outlier_minutes: int = 300,
+) -> pd.DataFrame:
+    """Aggregate operated routes with cancellation rates and robust delay means."""
+    if minimum_route_flights < 1:
+        raise ValueError("minimum_route_flights must be positive.")
     source = Path(input_path)
     if source.suffix.lower() == ".zip":
         with ZipFile(source) as archive:
@@ -47,15 +54,29 @@ def load_and_aggregate_routes(input_path: str | Path) -> pd.DataFrame:
     cleaned = cleaned.dropna(subset=["ORIGIN", "DEST"])
     cleaned = cleaned[(cleaned["ORIGIN"] != "") & (cleaned["DEST"] != "")]
     cleaned = cleaned[cleaned["ORIGIN"] != cleaned["DEST"]]
-    if "CANCELLED" in cleaned:
-        cleaned = cleaned[cleaned["CANCELLED"].fillna(0).eq(0)]
+    cancelled = cleaned["CANCELLED"] if "CANCELLED" in cleaned else pd.Series(0, index=cleaned.index)
+    diverted = cleaned["DIVERTED"] if "DIVERTED" in cleaned else pd.Series(0, index=cleaned.index)
+    cleaned["CANCELLED"] = pd.to_numeric(cancelled, errors="coerce").fillna(0)
+    cleaned["DIVERTED"] = pd.to_numeric(diverted, errors="coerce").fillna(0)
+    route_quality = cleaned.groupby(["ORIGIN", "DEST"], as_index=False).agg(
+        scheduled_flights=("ORIGIN", "size"),
+        cancellation_rate=("CANCELLED", "mean"),
+        diversion_rate=("DIVERTED", "mean"),
+    )
+    operated = cleaned[cleaned["CANCELLED"].eq(0) & cleaned["DIVERTED"].eq(0)].copy()
+    for delay_column in ("ARR_DELAY", "DEP_DELAY"):
+        if delay_column in operated:
+            values = pd.to_numeric(operated[delay_column], errors="coerce")
+            operated[delay_column] = values.mask(values > delay_outlier_minutes)
 
     aggregations: dict[str, tuple[str, str]] = {"flights": ("ORIGIN", "size")}
     for source, target in (("ARR_DELAY", "mean_arrival_delay"), ("DEP_DELAY", "mean_departure_delay"), ("DISTANCE", "mean_distance")):
         if source in cleaned:
             aggregations[target] = (source, "mean")
 
-    routes = cleaned.groupby(["ORIGIN", "DEST"], as_index=False).agg(**aggregations)
+    routes = operated.groupby(["ORIGIN", "DEST"], as_index=False).agg(**aggregations)
+    routes = routes.merge(route_quality, on=["ORIGIN", "DEST"], how="left")
+    routes = routes[routes["flights"] >= minimum_route_flights]
     return routes.sort_values(["flights", "ORIGIN", "DEST"], ascending=[False, True, True]).reset_index(drop=True)
 
 

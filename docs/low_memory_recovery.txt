@@ -1,0 +1,60 @@
+LOW-MEMORY DATA LOADING AND RECOVERY - November 27, 2026
+
+Preferred launch/resume command from the project root:
+  D:/anaconda/python.exe scripts/run_recovery_pipeline.py
+Do not launch a second copy while pipeline.lock belongs to a live controller.
+The controller automatically resumes after resource pauses; no 2-hour timeout.
+
+Live experiment log (the older full_study.log is historical):
+  outputs/conditional_recovery_memoryfix_v2/full_study_low_memory.log
+Live memory and worker PID:
+  outputs/conditional_recovery_memoryfix_v2/full_study_low_memory.log.status.json
+Controller state:
+  outputs/conditional_recovery_memoryfix_v2/pipeline_state.json
+Verification:
+  outputs/memory_optimization_20261127/VERIFIED.json
+
+Verified changes
+- Real quarterly data: 1,774,740 rows split into 91 lossless daily disk frames.
+  Every daily frame round-trips exactly with original row order/index/dtypes.
+- At most two base days remain cached. The quarter table is not held in a
+  warm training worker. Disk cache checksums and raw-data/loader hashes checked.
+- Three actual training cases produce exactly the original utility, service,
+  passenger counts and teacher-query counts.
+- Same-case monitored peak private memory: 1,158,721,536 -> 316,579,840 bytes
+  (1.079 -> .295 GiB; 72.68% reduction). This is a probe result, not a guarantee
+  that no later case can use more memory. Live monitoring stays active.
+- 103 regression checks plus one end-to-end pause test passed (104 total).
+
+Recovery behavior
+- A complete checkpoint includes weights, policy RNG, history and plan identity.
+- Sustained low available RAM requests a pause at a complete resume.json boundary.
+- Critical memory pressure or an overdue pause uses emergency termination;
+  the last atomic checkpoint remains usable (up to 10 episodes plus interrupted validation may replay).
+- The controller waits for memory, then resumes the same original 1000-episode
+  budgets, skips completed training and reuses verified startup checks.
+- Startup RAM is based on measured warm-worker peak plus .9 GiB reserve, with
+  a 1.25 GiB minimum. Repeated pauses without progress increase the startup bar.
+- Existing 600 MiB system reserve, emergency 256 MiB reserve and 3 GiB monitored
+  private-memory ceiling remain. Sampling is once per second, not a hard OS cap.
+- Solver errors, changed source/data, corrupted cache, or private-memory ceiling
+  violations stop as errors; they are not silently retried as resource pauses.
+
+Original experimental source/protocol/checkpoints were retained. The adapter
+records its own hashes in study/runtime_adapter.json rather than rewriting
+protocol.json. Scenario generation, features, rewards, teacher, model-selection
+rule, RNG, train/validation/test split and budgets are unchanged.
+
+Scope: this update improves resource use and recovery, not scientific model scores.
+
+CONTINUITY PRIORITY UPDATE
+The active worker was not stopped/restarted. Future monitor starts use Windows
+commit headroom to distinguish paging pressure from real allocation exhaustion.
+Low available RAM alone does not request a pause if commit headroom is ample.
+The 3 GiB worker ceiling is retained. Critical commit reserve is 256 MiB; low
+RAM plus commit headroom below 1 GiB requests a checkpoint pause. If commit
+metrics are unavailable, the previous RAM guard remains the fallback.
+This policy is installed on disk; the already-running monitor retains its
+loaded policy until its next natural restart. Six policy tests and the guard
+checkpoint integration test pass. No extra full test/probe rerun is required
+for the unchanged learning/data code.
