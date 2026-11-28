@@ -51,3 +51,41 @@ Run `python -m transnet.capacity_demand_analysis` after creating those files. It
 `src/transnet/operational_resilience.py` provides the validated core for the next phase: airport failures cancel time-stamped flights, tail-number rotations propagate delays, and `solve_global_teacher` exactly solves a finite-horizon, seat-constrained passenger-itinerary assignment with a mixed-integer optimizer. The exact teacher guarantee applies only to the documented timetable, itinerary set, capacities, and utility function. The full method and its data limits are in `docs/operational_resilience_approach.md`.
 
 Run `python scripts/train_operational_prototype.py` to execute the controlled multi-request training check. Its JSON output is explicitly synthetic and is not an airline result.
+
+## Cross-network generalization (airline, TfL, freight)
+
+All networks share one edge-table schema (`src/transnet/edge_tables.py`) and one environment (`src/transnet/static_flow_domain.py`), so a single local student can be trained on some networks and tested on others. The student never sees node IDs or a domain label, only six per-edge features: remaining capacity, load, delay, cost, availability, and progress toward the destination.
+
+Build the edge tables (after the 2025 Q2 BTS steps above):
+
+```powershell
+python scripts/build_t100_capacity.py      # T-100 seats and passengers per route
+python scripts/build_airline_edges.py      # data/processed/airline/airline_edges.csv
+python scripts/build_tfl_domain.py         # data/processed/tfl/tube_edges.csv (NUMBAT + timetables)
+python scripts/build_freight_edges.py <bilateral_lanes.csv> --origin-col ... --destination-col ... --cost-col ... --volume-col ...
+```
+
+| Network | Capacity | Load | Cost | Delay |
+| --- | --- | --- | --- | --- |
+| Airline (345 airports, 6,453 routes) | T-100 seats | T-100 passengers | scheduled block time | mean positive arrival delay |
+| TfL Underground (270 stations, 727 links) | NUMBAT trains x max passengers per train | NUMBAT AM-peak link load | timetable run time | none (congestion only) |
+| Freight (waiting for bilateral UNCTAD data) | given column or max lane volume | traded volume | freight rate | given column or none |
+
+Cost and delay are divided by the median shortest-path trip cost of each network, so one typical trip costs about 1 everywhere.
+
+**Environment.** Each episode routes 10 requests through one disrupted network. Each traversal adds load. An edge at full capacity cannot be used. Congestion adds BPR-style delay (`cost x 0.15 x load^4`). During an episode, edges fail and recover at random (`dynamic_rate`), and loads receive small shocks. With `info_delay = k`, the student observes the network as it was k steps earlier; choosing an edge that has since failed wastes the step.
+
+**Teacher and guidance.** The teacher plans on the full current state: its cost-to-go for each action comes from Dijkstra over all usable edges. Guidance options are `none` (pure Q-learning), `margin` (hinge imitation of the teacher's best action), and `soft` (cross-entropy distillation toward the softmax of the teacher's cost-to-go). The student acts alone at test time.
+
+**Metrics.** Service rate, mean cost and delay of served requests, mean load of traversed edges (congestion), and recovery ratio (service under disruption divided by service without disruption). They combine into `objective = service - 0.25 x (cost + delay + congestion)`; see `OBJECTIVE_WEIGHTS` in `src/transnet/generalization.py`.
+
+Run:
+
+```powershell
+python scripts/run_generalization.py   # every single-network train set plus all networks combined; tests on all available networks
+python scripts/run_ablation.py         # guidance {none, margin, soft} x information {local, two_hop, no_congestion_info, stale}
+```
+
+Results are written to `outputs/generalization/` and `outputs/ablation/` (`results.csv`, `summary.csv`, a figure, and one `.npz` student per run). Freight is included automatically once `data/processed/freight/freight_edges.csv` exists.
+
+`scripts/train_unified_local_policy.py` and `scripts/train_formal_static_domain.py` are earlier single-network runners and still work, but the two scripts above replace them.

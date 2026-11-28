@@ -25,12 +25,12 @@ class LocalEdge:
 
     def features(self) -> np.ndarray:
         return np.array([
-            np.clip(self.remaining_capacity_ratio, 0, 1),
-            np.clip(self.load_ratio, 0, 1),
+            min(max(self.remaining_capacity_ratio, 0.0), 1.0),
+            min(max(self.load_ratio, 0.0), 1.0),
             max(0.0, self.normalized_delay),
             max(0.0, self.normalized_cost),
             float(self.available),
-            np.clip(self.destination_progress, -1, 1),
+            min(max(self.destination_progress, -1.0), 1.0),
         ], dtype=float)
 
 
@@ -45,12 +45,14 @@ class LocalObservation:
 
     def with_feature_mask(self, feature_indices: tuple[int, ...]) -> "LocalObservation":
         """Return a controlled partial-information view without changing actions."""
-        masked_edges = []
-        for edge in self.local_edges:
-            values = edge.features()
-            values[list(feature_indices)] = 0.0
-            masked_edges.append(LocalEdge(edge.edge_id, edge.destination, *values[:4], bool(values[4]), values[5], edge.action_kind))
-        return LocalObservation(self.current_node, self.destination_node, tuple(masked_edges), self.observation_radius, feature_indices, self.second_hop_edges)
+        def mask(edges: tuple[LocalEdge, ...]) -> tuple[LocalEdge, ...]:
+            masked = []
+            for edge in edges:
+                values = edge.features()
+                values[list(feature_indices)] = 0.0
+                masked.append(LocalEdge(edge.edge_id, edge.destination, *values[:4], bool(values[4]), values[5], edge.action_kind))
+            return tuple(masked)
+        return LocalObservation(self.current_node, self.destination_node, mask(self.local_edges), self.observation_radius, feature_indices, mask(self.second_hop_edges))
 
 
 class TransportationDomain(Protocol):

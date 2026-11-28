@@ -10,11 +10,12 @@ def main() -> None:
         with ZipFile(path) as archive:
             csv = next(name for name in archive.namelist() if name.endswith('.csv') and name != 'Documentation.csv')
             with archive.open(csv) as handle:
-                frames.append(pd.read_csv(handle, usecols=['ORIGIN', 'DEST', 'SEATS', 'DEPARTURES_PERFORMED']))
+                frames.append(pd.read_csv(handle, usecols=['ORIGIN', 'DEST', 'SEATS', 'PASSENGERS', 'DEPARTURES_PERFORMED']))
     data = pd.concat(frames, ignore_index=True)
     data['SEATS'] = pd.to_numeric(data['SEATS'], errors='coerce').fillna(0)
+    data['PASSENGERS'] = pd.to_numeric(data['PASSENGERS'], errors='coerce').fillna(0)
     data['DEPARTURES_PERFORMED'] = pd.to_numeric(data['DEPARTURES_PERFORMED'], errors='coerce').fillna(0)
-    capacity = data.groupby(['ORIGIN', 'DEST'], as_index=False).agg(seats=('SEATS', 'sum'), departures_performed=('DEPARTURES_PERFORMED', 'sum'))
+    capacity = data.groupby(['ORIGIN', 'DEST'], as_index=False).agg(seats=('SEATS', 'sum'), passengers=('PASSENGERS', 'sum'), departures_performed=('DEPARTURES_PERFORMED', 'sum'))
     capacity = capacity[capacity['departures_performed'] > 0]
     capacity['mean_seats_per_flight'] = capacity['seats'] / capacity['departures_performed']
     output = Path('data/processed/2025_q2/t100_route_capacity.csv')

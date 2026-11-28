@@ -124,58 +124,88 @@ class LocalGraphQStudent:
         self.encoder = self.rng.normal(0, .1, (6, hidden_size))
         self.message = self.rng.normal(0, .1, (hidden_size * 3, hidden_size))
         self.output = self.rng.normal(0, .1, hidden_size)
-        self._cached_observation: int | None = None
-        self._cached_context: tuple[np.ndarray, np.ndarray] | None = None
+        self._cached_observation: LocalObservation | None = None
 
-    def _hidden(self, observation: LocalObservation, edge: LocalEdge) -> tuple[np.ndarray, np.ndarray]:
-        encode = lambda item: np.maximum(0., item.features() @ self.encoder)
-        if self._cached_observation != id(observation):
-            local = np.vstack([encode(item) for item in observation.local_edges])
-            second = np.vstack([encode(item) for item in observation.second_hop_edges]) if observation.second_hop_edges else np.zeros((1, self.encoder.shape[1]))
-            self._cached_context = (local.mean(axis=0), second.mean(axis=0))
-            self._cached_observation = id(observation)
-        local_mean, second_mean = self._cached_context
-        message_input = np.concatenate((encode(edge), local_mean, second_mean))
-        return np.maximum(0., message_input @ self.message), message_input
+    def _inputs(self, observation: LocalObservation) -> np.ndarray:
+        """Per-candidate message inputs [own edge, 1-hop mean, 2-hop mean].
+
+        The encoder is fixed (only message/output layers learn), so inputs are
+        cached per observation and stay valid across updates.
+        """
+        if self._cached_observation is not observation:
+            hidden_size = self.encoder.shape[1]
+            encode = lambda items: np.maximum(0., np.array([item.features() for item in items]).reshape(-1, 6) @ self.encoder)
+            local = encode(observation.local_edges)
+            second = encode(observation.second_hop_edges) if observation.second_hop_edges else np.zeros((1, hidden_size))
+            context = np.concatenate((local.mean(axis=0), second.mean(axis=0)))
+            self._cached_inputs = np.hstack((local, np.tile(context, (len(local), 1))))
+            self._cached_index = {edge.edge_id: index for index, edge in enumerate(observation.local_edges)}
+            self._cached_observation = observation
+        return self._cached_inputs
+
+    def values(self, observation: LocalObservation) -> np.ndarray:
+        if not observation.local_edges:
+            return np.zeros(0)
+        return np.maximum(0., self._inputs(observation) @ self.message) @ self.output
 
     def value(self, observation: LocalObservation, edge: LocalEdge) -> float:
-        hidden, _ = self._hidden(observation, edge)
-        return float(hidden @ self.output)
+        values = self.values(observation)
+        return float(values[self._cached_index[edge.edge_id]])
 
     def choose(self, observation: LocalObservation, epsilon: float = 0.) -> str | None:
         if not observation.local_edges:
             return None
         if self.rng.random() < epsilon:
             return str(self.rng.choice([edge.edge_id for edge in observation.local_edges]))
-        values = np.array([self.value(observation, edge) for edge in observation.local_edges])
+        values = self.values(observation)
         return observation.local_edges[int(self.rng.choice(np.flatnonzero(values == values.max())))].edge_id
 
     def _learn(self, observation: LocalObservation, action: str, target: float, weight: float = 1.) -> None:
-        edge = next(candidate for candidate in observation.local_edges if candidate.edge_id == action)
-        hidden, message_input = self._hidden(observation, edge)
-        prediction = float(hidden @ self.output)
-        error = target - prediction
+        message_input = self._inputs(observation)[self._cached_index[action]]
+        hidden = np.maximum(0., message_input @ self.message)
+        error = target - float(hidden @ self.output)
         old_output = self.output.copy()
         self.output += self.alpha * weight * error * hidden
         self.message += self.alpha * weight * error * np.outer(message_input, old_output * (hidden > 0))
-        self._cached_observation = None
 
     def update(self, observation: LocalObservation, action: str, reward: float, next_observation: LocalObservation | None, done: bool) -> None:
-        future = 0. if done or next_observation is None else max((self.value(next_observation, edge) for edge in next_observation.local_edges), default=0.)
+        future = 0. if done or next_observation is None or not next_observation.local_edges else float(self.values(next_observation).max())
         self._learn(observation, action, reward + self.discount * future)
 
     def imitate(self, observation: LocalObservation, teacher_action: str, weight: float = .2) -> None:
-        selected = next((edge for edge in observation.local_edges if edge.edge_id == teacher_action), None)
-        if selected is None:
+        if teacher_action not in {edge.edge_id for edge in observation.local_edges}:
             return
-        margin_target = 1. + max((self.value(observation, edge) for edge in observation.local_edges if edge.edge_id != teacher_action), default=0.)
-        self._learn(observation, teacher_action, margin_target, weight)
+        values = self.values(observation)
+        others = np.delete(values, self._cached_index[teacher_action])
+        self._learn(observation, teacher_action, 1. + (others.max() if len(others) else 0.), weight)
 
-    def train_episode(self, domain: TransportationDomain, epsilon: float = .1, max_steps: int = 32, reset: bool = True, teacher_actions: dict[str, tuple[str, ...]] | None = None) -> float:
+    def distill(self, observation: LocalObservation, teacher_probs: dict[str, float], weight: float = .2, temperature: float = .1) -> None:
+        """Soft-target distillation: one cross-entropy step from softmax(Q/T) toward the teacher distribution."""
+        if not teacher_probs or not observation.local_edges:
+            return
+        values = self.values(observation)
+        student = np.exp((values - values.max()) / temperature)
+        student /= student.sum()
+        teacher = np.array([teacher_probs.get(edge.edge_id, 0.) for edge in observation.local_edges])
+        for edge, value, gradient in zip(observation.local_edges, values, (student - teacher) / temperature):
+            self._learn(observation, edge.edge_id, value - gradient, weight)
+
+    def guide(self, domain: TransportationDomain, observation: LocalObservation, guidance: str | None) -> None:
+        """Apply teacher guidance from a domain that exposes a full-information teacher."""
+        if guidance == "soft" and hasattr(domain, "teacher_action_distribution"):
+            self.distill(observation, domain.teacher_action_distribution())
+        elif guidance == "margin" and hasattr(domain, "teacher_next_action"):
+            teacher_action = domain.teacher_next_action()
+            if teacher_action is not None:
+                self.imitate(observation, teacher_action)
+
+    def train_episode(self, domain: TransportationDomain, epsilon: float = .1, max_steps: int = 32, reset: bool = True, teacher_actions: dict[str, tuple[str, ...]] | None = None, guidance: str | None = None) -> float:
         observation = domain.reset() if reset else domain.current_observation()
         total = 0.
         for _ in range(max_steps):
-            if teacher_actions is not None and hasattr(domain, "teacher_next_action"):
+            if guidance is not None:
+                self.guide(domain, observation, guidance)
+            elif teacher_actions is not None and hasattr(domain, "teacher_next_action"):
                 teacher_action = domain.teacher_next_action()
                 if teacher_action is not None:
                     self.imitate(observation, teacher_action)
@@ -186,8 +216,8 @@ class LocalGraphQStudent:
                     leg = len(environment.held_flights)
                     if leg < len(route): self.imitate(observation, route[leg])
             action = self.choose(observation, epsilon)
-            next_observation, reward, done, _ = domain.step(action)
-            if action is not None: self.update(observation, action, reward, next_observation, done)
+            next_observation, reward, done, info = domain.step(action)
+            if action is not None: self.update(observation, action, reward, next_observation, done or bool(info.get("request_done")))
             total += reward
             if done or next_observation is None: break
             observation = next_observation

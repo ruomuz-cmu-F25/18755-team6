@@ -35,7 +35,7 @@ class AirlineDomainAdapter:
         reward, request_done, done = self.environment.step(action)
         served = float(self.environment.last_request_served)
         normalized_reward = reward / max(request.service_value, 1.0)
-        return (None if done else self.current_observation()), normalized_reward, done, {"served_passengers": served * request.passengers, "requested_passengers": float(request_done) * request.passengers, "raw_reward": reward}
+        return (None if done else self.current_observation()), normalized_reward, done, {"served_passengers": served * request.passengers, "requested_passengers": float(request_done) * request.passengers, "raw_reward": reward, "request_done": float(request_done)}
 
     def apply_disruption(self, seed: int, failure_type: str, intensity: float) -> None:
         if not 0.0 < intensity <= 1.0:
