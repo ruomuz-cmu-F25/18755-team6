@@ -1,0 +1,51 @@
+{
+  "config": {
+    "episodes": 2000,
+    "adapt_episodes": 300,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "test_pairs": 200,
+    "random_repeats": 5,
+    "methods": [
+      "mlp_guided",
+      "gnn_bc",
+      "gnn_rl",
+      "gnn_guided",
+      "gnn_1hop",
+      "gnn_no_prior"
+    ],
+    "fractions": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "validation_pairs": 48
+  },
+  "code_sha256": {
+    "src\\transnet\\robust_learning.py": "ca4698759e31cd8b12d19af2f7615c9d87e24eb75378d340512d1f24b184a956",
+    "src\\transnet\\topology_transfer.py": "df4d3bdfdc5ec33cbd71d8fc8dbaf444238520ecf976e0d76b369957ae8f0819",
+    "scripts\\run_complete_transfer.py": "4468112acc41bb36ce342b2d90afb77b64b025ac2c4f60944de143532a568157"
+  },
+  "data_sha256": {
+    "airline": "d8f6b9b84e3a3d59e885a0d2b5a68c9a62f52f20f9bd17b6afbc7332a4870b4a",
+    "rail": "ffc0842f21211830a50a78ab453f846030ba3f1f8858342a3eedfb92e0f14914"
+  },
+  "environment": {
+    "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 18:49:14) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.4",
+    "networkx": "3.6.1",
+    "pandas": "3.0.2",
+    "scipy": "1.15.3"
+  },
+  "claims": "Topology routing only. RL is Double DQN; BC is online teacher imitation. No rail capacity claim.",
+  "information": "Static nominal topology prior; current failures within trained radius only.",
+  "targeted": "Baseline betweenness ranking, not adaptive reranking.",
+  "split": "Disjoint OD train/validation/test; separate random-attack seed bands.",
+  "fairness": "Same scenario stream and episode budget; updates and teacher queries are recorded, not assumed equal."
+}

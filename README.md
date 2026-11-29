@@ -164,3 +164,16 @@ Capacity training now checkpoints weights and exploration state every 10 episode
 and records progress/exit status. Stage order is transfer -> cascade -> capacity.
 Completed transfer results are reused; the interrupted pre-fix capacity folder
 was preserved separately because it contained no completed model.
+
+
+## Completed results and presentation
+
+The final three-domain results are available in
+[deliverables/three_domain_results/START_HERE.txt](deliverables/three_domain_results/START_HERE.txt).
+Open the latest [presentation (v3)](deliverables/three_domain_results/presentation/transnet_proposal_applications_v3.pptx)
+or its [PDF](deliverables/three_domain_results/presentation/transnet_proposal_applications_v3.pdf).
+The release includes full result tables, figures, independent airline test results,
+source evaluation records, speaker notes and an exact-byte release manifest.
+The main finding is frozen topology routing transfer across airline, Tube and
+freight graphs. A new-airline A1/A2 test and connected sea-rail-sea planning
+are application extensions, not completed experiments.

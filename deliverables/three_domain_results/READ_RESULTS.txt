@@ -1,0 +1,21 @@
+Three-domain extension: completed matrices
+
+Topology: original air/rail transfer plus incoming freight and freight-source reverse transfer. Freight is the author-published 2018 liner-service connectivity projection, not nonstop voyage adjacency.
+
+Unified capacity: identical local six-feature NEXT_HOP/REJECT reservation task and common 30-input MLP schema with candidate-specific visible continuations. All capacities, background loads and delays are explicitly simulated normalized flow units on separate real topologies. All six transfer directions use source-only selection and frozen target evaluation. No claim of observed rail/freight operational recovery.
+
+Read both served flow and cost/delay. Error bars show variation across three training seeds, not a confidence interval over all possible disruptions. Baseline random replicates are balanced within each attack condition.
+
+Course connection: structural components and OD reachability measure topology; capacity reservation measures maintained function under resource constraints. Completed airline cascade analysis measures flow redistribution/overload separately. These are complementary experiments, not one validated end-to-end cross-domain capacity-cascade RL system.
+
+Do not claim that the learned method beats the heuristic unless the matched completed tables support it. A completed experimental matrix is not proof of superiority. AUC, if reported, covers attack fractions 0 through 0.30, not an observed full critical threshold.
+
+Matched main-method differences at 10% attacks and 50% initial remaining capacity:
+ source network  service_delta_pp  service_delta_seed_std  utility_delta  minimum_seed_service_delta_pp
+freight airline         -0.989583                0.970554      -0.009981                      -2.109375
+   rail airline        -28.593750                0.000000      -0.281052                     -28.593750
+airline freight        -30.312500               39.719706      -0.301209                     -76.171875
+   rail freight        -76.171875                0.000000      -0.742125                     -76.171875
+airline    rail         -2.734375                1.408418      -0.024507                      -3.906250
+freight    rail         -1.041667                0.451055      -0.008924                      -1.562500
+Positive/negative differences must both be reported. Seed consistency does not establish statistical significance.

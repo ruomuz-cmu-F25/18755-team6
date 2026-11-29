@@ -10,3 +10,8 @@ data/raw/freight_glsn_2018/** -text
 
 # Preserve the upstream README, including Markdown hard line breaks.
 data/raw/freight_glsn_2018/README.md -whitespace
+
+# Released evidence keeps exact sealed bytes on every platform.
+outputs/** -text
+deliverables/** -text
+data/processed/2025_q2/operational_date_split.json -text

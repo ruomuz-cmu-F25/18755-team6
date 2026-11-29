@@ -15,7 +15,9 @@ def inspect_process(pid,expected_script):
     if not pid:return {"state":"not recorded"}
     try:
         process=psutil.Process(pid)
-        if not any(expected_script in part.replace("\\","/") for part in process.cmdline()):
+        expected_scripts = ([expected_script, "run_unified_capacity_runtime.py"]
+                            if expected_script == "run_unified_capacity.py" else [expected_script])
+        if not any(name in part.replace("\\", "/") for part in process.cmdline() for name in expected_scripts):
             return {"state":"PID belongs to another command"}
         return dict(state="live" if process.is_running() else "not live",pid=pid,
             elapsed_seconds=time.time()-process.create_time(),

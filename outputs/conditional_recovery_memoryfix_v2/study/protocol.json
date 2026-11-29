@@ -1,0 +1,67 @@
+{
+  "config": {
+    "episodes": 1000,
+    "requests": 50,
+    "airport_limit": 30,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "test_dates": [
+      "2025-04-23",
+      "2025-04-26",
+      "2025-05-23",
+      "2025-05-26",
+      "2025-06-23",
+      "2025-06-26"
+    ],
+    "fractions": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "capacity_losses": [
+      0.0,
+      0.5
+    ],
+    "affected_route_fraction": 0.5,
+    "repeats": 3,
+    "methods": [
+      "pooled_batch",
+      "linked_batch",
+      "linked_local"
+    ],
+    "spare_fractions": [
+      1.0,
+      0.5,
+      0.2,
+      0.1
+    ]
+  },
+  "data_sha256": {
+    "data\\processed\\2025_q2\\t100_route_capacity.csv": "b192cab354725e265832f7a2a1fa06582637a9a04048f94d24855dbb130700a7",
+    "data\\processed\\2025_q2\\operational_date_split.json": "4c8fdfecde01797faea6a3cb3e7384b524c80b9b9140b3f936b44135b1ca3c63",
+    "data\\raw\\bts_2025_q2\\ontime\\On_Time_Reporting_Carrier_On_Time_Performance_2025_4.zip": "f3718431e988e2afd53a1714dfca37f67355b6fc06b02eb506bffa39300d608c",
+    "data\\raw\\bts_2025_q2\\ontime\\On_Time_Reporting_Carrier_On_Time_Performance_2025_5.zip": "17c3419d7169b313b2bc8ddd3fd57e1e2d4d959c35f2da17f6a5610d4bac7d63",
+    "data\\raw\\bts_2025_q2\\ontime\\On_Time_Reporting_Carrier_On_Time_Performance_2025_6.zip": "087b75e4e059516ca1181e58955d062f341933adb2706e5b2404ed10c9ecbdc6",
+    "data\\raw\\bts_2025_q2\\db1b\\Origin_and_Destination_Survey_DB1BMarket_2025_2.zip": "e137271888e48ff2b6eb404d0f2ea532b3266aba64362249b42d05858ad87db2"
+  },
+  "code_sha256": {
+    "src\\transnet\\conditional_recovery.py": "cbffaed8ed125e54f5abbcd0aac951b3da9c8fd4576302f43a82520149adadd9",
+    "scripts\\run_conditional_recovery.py": "6ac5e5c774b3e82f93a7eb160c7ce2e39700558ac3a8cc008364ad4f2d76bf18",
+    "scripts\\run_complete_capacity.py": "2d524a64721518f0771b847da589237ed169e0625b38b4e63216d4de7f22a8ca",
+    "src\\transnet\\airline_experiments.py": "3a66f816cf982745b1357beb8589960d72282a75bbbb8f7fc9d8961eba6f517d",
+    "src\\transnet\\airline_domain.py": "71fcc8e5aa1b12f0ba8d5173cd0c60e1a6a4e68deb3bf9bc94738a85be670bc0",
+    "src\\transnet\\capacity_study.py": "06858322684fce9d63235862f75e32d2917426644768d0922cbf4913d738f9fb",
+    "src\\transnet\\operational_resilience.py": "eae75aaf3be0ebcd8484a5f90041535ed9c26d3ece9eb825dcdddd47943cf21e",
+    "src\\transnet\\schedule_clock.py": "e1ab4a4472da170e734cb165a6a73b9f247978adcc4d130c16115820a2ac5490",
+    "src\\transnet\\capacity_teacher_bounded.py": "65aef63bc7b45038db3e6be5b02a07039c863254ab1165b0aa7055e441fbefd9"
+  },
+  "selection": "Validation utility only. Frozen selection precedes final testing.",
+  "capacity": "Prespecified synthetic allocatable-seat fractions, not observed background occupancy. All levels retained in reporting.",
+  "features": "Nine edge/context quantities; first-action and its own successor relations. IDs never enter numerical features.",
+  "teacher": "Residual joint batch teacher at request boundaries; local-teacher ablation is separate.",
+  "comparison": "Identical scenario plans, episode budgets and parameter counts for three isolated variants; old 2000-episode models are not called matched-budget controls."
+}

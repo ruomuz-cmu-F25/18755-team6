@@ -39,7 +39,7 @@ def main():
     for attempt in range(1,4):
         command=[sys.executable,"-u","scripts/run_memory_guarded.py","--max-gb","2","--min-free-mb","400",
             "--pause-request","outputs/unified_capacity_pause.json","--log","outputs/unified_capacity_v1.log",
-            "--","scripts/run_unified_capacity.py","--stage","all"]
+            "--","scripts/run_unified_capacity_runtime.py","--stage","all"]
         child=subprocess.Popen(command,cwd=ROOT,env=env)
         save(state,dict(phase="unified_capacity",attempt=attempt,guardian_pid=child.pid,controller_pid=os.getpid(),updated=time.time()))
         result=child.wait()

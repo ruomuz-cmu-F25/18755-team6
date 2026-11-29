@@ -1,0 +1,19 @@
+{
+  "selected_method": "linked_local",
+  "validation_mean_utility": {
+    "linked_batch": 31673.255208333332,
+    "linked_local": 31692.078125,
+    "pooled_batch": 31047.684027777777
+  },
+  "checkpoints": {
+    "pooled_batch_42": "9f544655bdc5885c915dfe2d0f1192b5cf5a6af334cd3028d775c48e4fe85ac7",
+    "pooled_batch_43": "02009f7d13bf36d9a352e69f04d7895b7446f06dbf67150c31cd2df731d25851",
+    "pooled_batch_44": "9db34620d9182eda0765226c80a4708aad9740228b3eaa71b072c1729e77defa",
+    "linked_batch_42": "cbaa684f75db7e4b3f45975b691bea5e37b4cb9099cb204489e808c4c258ad19",
+    "linked_batch_43": "04201ebde3929cb25117c9fb9202d1fd7015c8efd230d2e89ca14bbbdeba5aa3",
+    "linked_batch_44": "0249f2bd476cc32dd98b4e5e1244eb4cd93e59ead3f53c431794e68849dc1803",
+    "linked_local_42": "0aaa647851e4ed90a968159b76d0cd13fe4ed25c8e08dd0b313156ad60cca73a",
+    "linked_local_43": "c02924632ec6a687a315a571a4e7694219881ce213f6a451c22634eb294cd435",
+    "linked_local_44": "7b027935d8273df098f86a2c3ea15e72d1ccc01d5cae9e4498faa13368c34446"
+  }
+}

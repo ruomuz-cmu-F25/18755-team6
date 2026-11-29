@@ -1,0 +1,199 @@
+{
+  "config": {
+    "episodes": 2000,
+    "adapt_episodes": 300,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "test_pairs": 200,
+    "random_repeats": 5,
+    "methods": [
+      "mlp_guided",
+      "gnn_bc",
+      "gnn_rl",
+      "gnn_guided",
+      "gnn_1hop",
+      "gnn_no_prior"
+    ],
+    "fractions": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "validation_pairs": 48
+  },
+  "source_protocol_sha256": "c6df005bf02bf67001fde0c871d8257fa5944975c1a17dc5af2872a454754835",
+  "source_checkpoints": {
+    "airline/mlp_guided/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_mlp_guided_42\\best.pt",
+      "sha256": "38a1c9247c0eeea3f495b5c8f40b789d1e93d46169d461c129f400dfeeb2514a"
+    },
+    "airline/mlp_guided/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_mlp_guided_43\\best.pt",
+      "sha256": "4f1d2a0305b09e824be02a3514c2f7f69c22e9cba1599ba24a305e79c0f18baa"
+    },
+    "airline/mlp_guided/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_mlp_guided_44\\best.pt",
+      "sha256": "6782cd554741e61dcb615fc883813d2c0b493e8bc2ec313ca45ecd30c7bead45"
+    },
+    "airline/gnn_bc/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_bc_42\\best.pt",
+      "sha256": "d548598c99cf830557a023942aa123bc32073f282d7a584591f4eff6d356cfdd"
+    },
+    "airline/gnn_bc/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_bc_43\\best.pt",
+      "sha256": "f183554e051c38533f0c7ef8a5b3d45a8ae2ab5ffbf0fbb327aadf682d55f100"
+    },
+    "airline/gnn_bc/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_bc_44\\best.pt",
+      "sha256": "e1d6b627477c042aae99d32da8b722d06893abff455326ec51ccc6900e673c9f"
+    },
+    "airline/gnn_rl/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_rl_42\\best.pt",
+      "sha256": "c24f10a012cff60b41cf0c466389c03b16843488aea9557e79aebbbce770b4b0"
+    },
+    "airline/gnn_rl/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_rl_43\\best.pt",
+      "sha256": "a0f3ca054fd1e821370d78acf8797e80fb7cd200d66e4c82002857eb982b9f54"
+    },
+    "airline/gnn_rl/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_rl_44\\best.pt",
+      "sha256": "065beeaa03eebe0975aa93a994946eecacbd74ca6c9fc54115f4ed510ba0ae0b"
+    },
+    "airline/gnn_guided/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_guided_42\\best.pt",
+      "sha256": "0f306e9fe3c8107623eaf595ad39d5f461d6fc3778fff6ab66fe8bba965dcefd"
+    },
+    "airline/gnn_guided/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_guided_43\\best.pt",
+      "sha256": "603d1ce6c479c046c8d8453336e92b38b1d0cb785291b688d7dcf180c69b3287"
+    },
+    "airline/gnn_guided/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_guided_44\\best.pt",
+      "sha256": "d445ca33fad77d7f80dd168ac9a074d8b55ba45f92c4e1f203f2930042e2072a"
+    },
+    "airline/gnn_1hop/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_1hop_42\\best.pt",
+      "sha256": "548ef6729527b6f51d3724ed1de8811c449ccc7e88364d92593aba7f182b2b01"
+    },
+    "airline/gnn_1hop/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_1hop_43\\best.pt",
+      "sha256": "ee430ec6c841fff88bab8db1aba8a4ec282060c6d674814c5854d2f424c980b7"
+    },
+    "airline/gnn_1hop/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_1hop_44\\best.pt",
+      "sha256": "8991d2e87bf983ab9ec09482020c899959bd8bd9e9d207bc9a8981f07ab8e646"
+    },
+    "airline/gnn_no_prior/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_no_prior_42\\best.pt",
+      "sha256": "40ac733f0ffb184f315f386bcefc91d232926cf19e78b56a30bc7f6d84ab37ec"
+    },
+    "airline/gnn_no_prior/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_no_prior_43\\best.pt",
+      "sha256": "5f0818177a9dfcc4f52b42c7bb32ec6235dfa8e72cb0ea827fc78d8fdef68733"
+    },
+    "airline/gnn_no_prior/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\airline_gnn_no_prior_44\\best.pt",
+      "sha256": "70fcdd8df65c399132b855aa316a450985663ce970fa150ac8748907cceb2374"
+    },
+    "rail/mlp_guided/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_mlp_guided_42\\best.pt",
+      "sha256": "325a0ed18640746d1d9c794c719ba7330577fb039941e2884b09fca482e124e9"
+    },
+    "rail/mlp_guided/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_mlp_guided_43\\best.pt",
+      "sha256": "25a8b571373a997f0102d9fa7d823459365d71b904d5abbdef4da9126de51b44"
+    },
+    "rail/mlp_guided/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_mlp_guided_44\\best.pt",
+      "sha256": "e39971b23dc23ca13a2ccb46d08bc7da109e2f6e12a266d50c4b96c3f0c818c9"
+    },
+    "rail/gnn_bc/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_bc_42\\best.pt",
+      "sha256": "2c183d4556d857cc0c055fbed684d225faa5b94447d948961603de1ca1ddd105"
+    },
+    "rail/gnn_bc/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_bc_43\\best.pt",
+      "sha256": "3eba2c0dd160081ca83641ef11a106ed6e556d9987aa2b03ffec5bd9c47ec268"
+    },
+    "rail/gnn_bc/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_bc_44\\best.pt",
+      "sha256": "91b8bbacc4fc25bd58ad61c19ad7608aaa6d0f71b85d274fd57886f32e44dd97"
+    },
+    "rail/gnn_rl/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_rl_42\\best.pt",
+      "sha256": "d1b3157148923a0aa1a9466165d672968695b5052e8160b23b69cfcdc72c3293"
+    },
+    "rail/gnn_rl/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_rl_43\\best.pt",
+      "sha256": "b88ab78d511fdd33999bf9c859c65e01c517c9a59f2b0a7ea376c13fa647c46d"
+    },
+    "rail/gnn_rl/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_rl_44\\best.pt",
+      "sha256": "8ef8b4bd9fe50e3d607304e3974399e8692d570408f285d55ac88a6138272357"
+    },
+    "rail/gnn_guided/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_guided_42\\best.pt",
+      "sha256": "f68142c840964694c3d1105e295bcd7d9bafc28a930d8ca50c98965894e1c7ab"
+    },
+    "rail/gnn_guided/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_guided_43\\best.pt",
+      "sha256": "b6886262c197d7a8eef3e2f0b6cbde26b25115e90418f65d7db6059850e6fbdf"
+    },
+    "rail/gnn_guided/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_guided_44\\best.pt",
+      "sha256": "40e7dde7f4c681542dc2574cc715653aecdb539dffb0f69d25dbb744b4a99096"
+    },
+    "rail/gnn_1hop/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_1hop_42\\best.pt",
+      "sha256": "5bdc93f7f6d18ab87a4f59a33c59e79bc6096b0f5c28b170ebda44e8c609e343"
+    },
+    "rail/gnn_1hop/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_1hop_43\\best.pt",
+      "sha256": "2ea02c351e47b6c0194003c9fcff6ec96931535ad3afdb78e28754a1e89bea3f"
+    },
+    "rail/gnn_1hop/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_1hop_44\\best.pt",
+      "sha256": "b021e7fd77795908f7cf88fc298a7fe3c2f0c0b6cb69939ff6bbcdd7efae1f7c"
+    },
+    "rail/gnn_no_prior/42": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_no_prior_42\\best.pt",
+      "sha256": "e7b42c4d989ce20c92bea78871b7bc6fea65574bdec313a79d6a7d7a07441fea"
+    },
+    "rail/gnn_no_prior/43": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_no_prior_43\\best.pt",
+      "sha256": "c37eb7e7a4064653151ba55da159f25caae2549dfe1acf4fcea8e7a6a1f04c55"
+    },
+    "rail/gnn_no_prior/44": {
+      "path": "C:\\Users\\\u4e25\u82cf\u6770\\Desktop\\network_project\\outputs\\final_study_v2\\transfer\\models\\rail_gnn_no_prior_44\\best.pt",
+      "sha256": "cc471390e7d792809377e26a297ecc2b94096afe692e9df66cd3e94a565d08bc"
+    }
+  },
+  "code_sha256": {
+    "scripts\\run_freight_transfer.py": "830338097af3728f1dd6d837c32b849040bed720f589277acedb554183c9c863",
+    "src\\transnet\\freight_transfer.py": "081737ac95422edd6bc3f3686881e6e565276426d3fe50f279c185614e282de7",
+    "src\\transnet\\robust_learning.py": "ca4698759e31cd8b12d19af2f7615c9d87e24eb75378d340512d1f24b184a956",
+    "src\\transnet\\topology_transfer.py": "df4d3bdfdc5ec33cbd71d8fc8dbaf444238520ecf976e0d76b369957ae8f0819"
+  },
+  "data_sha256": {
+    "airline": "d8f6b9b84e3a3d59e885a0d2b5a68c9a62f52f20f9bd17b6afbc7332a4870b4a",
+    "rail": "ffc0842f21211830a50a78ab453f846030ba3f1f8858342a3eedfb92e0f14914",
+    "freight": "a0fabfabe8f05d0ef8eadbf7192bd53525d09bf5964ca83c8aaca2c181f345e8"
+  },
+  "freight_metadata_sha256": "40c3c55fa9a60fe8a2bf0f1080161aaac79c8c0e36b6064d33699c9deb46538c",
+  "freight_source_manifest_sha256": "08c895edbfd9b3a6a8e9db44f74bcc94affd9fd2f2ab1d506a8164606d694276",
+  "task": "Shared v2 topology/hop routing only; no empirical capacity or immediate-voyage claim",
+  "failures": "Freight edge attack removes both arcs of one author-defined undirected link; air/rail retain sealed directed-arc protocol. Targeted baseline betweenness, no reranking.",
+  "splits": "Identical source-only checkpoint selection, hashed disjoint OD splits; test pairs seed 2000001, attack seeds 2000100+repeat. No target fitting during frozen evaluation.",
+  "runtime": "One CPU thread; graph observation LRU <=24 entries; clear after each OD. No feature or architecture change.",
+  "environment": {
+    "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 18:49:14) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  }
+}

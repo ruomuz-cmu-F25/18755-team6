@@ -91,3 +91,12 @@ No target outcome labels or target updates enter source checkpoint selection.
 Freight links mean shared liner service, not necessarily direct sailing legs.
 Common capacities/background loads/delays are normalized simulations on real
 observed topology; the separate timetable task has different units and metrics.
+
+Windows checkpoint file-lock recovery:
+For an existing sealed capacity run, use the storage-only retry adapter:
+  python scripts/run_unified_capacity_runtime.py --stage all
+Do not run this manually while a capacity controller is live. The resumed queue
+already uses this adapter. Original experiment code and protocol identities
+remain unchanged; a separate runtime manifest pins the adapter implementation.
+The adapter retries PermissionError during atomic replacement. Persistent errors
+still stop with the old checkpoint intact; incomplete writes are not accepted.

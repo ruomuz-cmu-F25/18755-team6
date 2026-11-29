@@ -1,0 +1,25 @@
+{
+  "finished_unix": 1795964606.314837,
+  "topology_units": 9204,
+  "capacity_units": 18720,
+  "cascade_units": 504,
+  "output_sha256": {
+    "acceptance.json": "0d00d627801a0c7c096c4edadd84022b177c8b0029d6d34b3f7ec9ab668afefc",
+    "airline_cascade_robustness.png": "bdfd861cb7d13447bb7646905d083af11a3f5c73f21056ca80173495693eaf7f",
+    "airline_cascade_summary.csv": "42999a8f9f2a56e4c27c8484a583348bb5202de2bb1546721d3c71eaf80e35d5",
+    "capacity_ablation_10pct_50capacity.png": "7f12e863a31191c3d5f72fc234706aebcd078b4ecb87bf3785696447b6f333c4",
+    "capacity_binding_controls.csv": "56c1218ba108b44b982f09599ed761d80c7507b68f332923248245b9cc47bc4c",
+    "capacity_greedy_comparison.csv": "c6cd2b88cef045828bf1ffa5afb8587a3626ec22feb2987e0ee3fe2812f63a13",
+    "capacity_greedy_comparison_by_seed.csv": "ab95de7c12733b29aeb04cc7969a94c46906c29cd8ba0c757cbf2d0375856e31",
+    "capacity_transfer_10pct.png": "b1fd66beb5b2f3aaf06de1492ac19fe624e4618c3f646576102fa6e1af71695a",
+    "READ_RESULTS.txt": "ea5907db059a1d9f34b52db1012b3722214b93161b176ab6e2643a3e702fa0a5",
+    "source_sha256.json": "26600a0ddb3b536b98da209ee9245abfd884d308fe1334ce3eb7a1f0e489e745",
+    "structural_auc_0_to_30pct.csv": "95d2c1036d63d92fc75a72fa1ce507c6f1fae868324876ce3f755a87be53c8d1",
+    "structural_components_vs_reachability.png": "1cdaba100904d5c863da28a29f664140085bc017bdf5164e20c5dca41c5889b2",
+    "structural_resilience.csv": "b09701b0f153402d52e808908931b9401337119410095dddbf2c44d60253c1a4",
+    "three_domain_transfer_matrices.png": "e7f9624ce1289851ee3f9ecee5b4af36e12f73500ca017b1196e64a99dac4824",
+    "topology_generalization.csv": "a71cc4b1eb184c671ac4887a6066361a6e3b5e654afc148cc167ba0fa22b6b91",
+    "topology_transfer.png": "25558396fef3c3e03cfdc33d7bdd97a5b524687217154167194701a1e15c8ea0",
+    "unified_capacity_generalization.csv": "e344ad8a543c570cdc5378cc941e83c58cc47d837e21662256b77eb09f08ea09"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "transnet-unified-capacity-reservation-v2",
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "train_batches": 40,
+    "train_requests": 64,
+    "test_requests": 64,
+    "demand_pool": 16,
+    "validation_every": 4,
+    "methods": [
+      "guided_two_hop",
+      "rl_two_hop",
+      "guided_one_hop",
+      "guided_local_progress"
+    ],
+    "fractions": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "pressures": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "random_repeats": 5,
+    "alpha": 0.001,
+    "discount": 1.0,
+    "hidden_size": 24,
+    "teacher_weight": 0.2
+  },
+  "code_sha256": {
+    "scripts\\run_unified_capacity.py": "8c1d3dc36368b2c8fecb83b3a0e1ce537facd973e3772b6f383d44dd8f7d94ed",
+    "src\\transnet\\unified_capacity_domain.py": "f53069f84522d72d7490591a7fa1a13c35ac9091fb5aa9ba943d4a8c7a8fdee5",
+    "src\\transnet\\unified_capacity_study.py": "5214cfc6ce2dd682b0c43faea5a422a585576fef0883ca881f6480b275793b45",
+    "src\\transnet\\capacity_student.py": "3095daa7381433c9f184674500f6d8a6a64cf52fb957c6eb266cce508e2be4f0",
+    "src\\transnet\\domains.py": "f65f42e29c102a2ed04d1c92318e5fe23cdf25adb4103a126c7ea360b66827bf",
+    "src\\transnet\\decision_contract.py": "c11a803d1933ad5916ea40cc185a0282d1e181e7eb37f145c58aab35ec070581",
+    "src\\transnet\\topology_transfer.py": "df4d3bdfdc5ec33cbd71d8fc8dbaf444238520ecf976e0d76b369957ae8f0819",
+    "src\\transnet\\freight_transfer.py": "081737ac95422edd6bc3f3686881e6e565276426d3fe50f279c185614e282de7"
+  },
+  "data_sha256": {
+    "airline": "d8f6b9b84e3a3d59e885a0d2b5a68c9a62f52f20f9bd17b6afbc7332a4870b4a",
+    "rail": "ffc0842f21211830a50a78ab453f846030ba3f1f8858342a3eedfb92e0f14914",
+    "freight": "a0fabfabe8f05d0ef8eadbf7192bd53525d09bf5964ca83c8aaca2c181f345e8"
+  },
+  "profile_sha256": {
+    "airline": "51ba72f99b013d8004c401cb35465332fa5c35b8fc1f303ffa14831e5dd9487d",
+    "rail": "417b7b5025efe9e5f6b49c216215c42e08110fa4666b5c50489c9ca19c600afa",
+    "freight": "005c038493dd09c528b55b1769af73f587239e67c9e93a8f69a59c9eab2179b1"
+  },
+  "environment": {
+    "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 18:49:14) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  },
+  "task": "Sequential unit-flow route reservations; success commits capacity, rejected plans rollback; earlier served flows retain resources.",
+  "learning": "Online semi-gradient neural Q learning; 24-unit ReLU MLP with biases (769 parameters), source-teacher cross-entropy weight .2 for guided variants. Discount 1 on finite visited-node routes. Terminal success reward 1-.02*(committed cost+delay), rejection -1, intermediate 0. Batch utility equals (sum rewards+request count)/(2*request count). No replay/target network in this shared task. Source-only validation utility selects each checkpoint.",
+  "capacity": "ALL DOMAINS SIMULATED NORMALIZED FLOW UNITS. Proxy ranks -> 2..8 units. Air flight frequency, freight published weight, rail degree. Background occupancy binomial thinning; pressure=.25/.5/1 means expected remaining proportion. Not observed spare seats/TEU.",
+  "freight": "Shared undirected published service-connectivity resource, not a physical consecutive voyage. Both directions share capacity. Other domains use directed route resources.",
+  "cost_delay": "Nominal cost normalized by own domain p95 (air distance/freight great-circle distance/rail unit link); delay=.4*background_ratio+Uniform(0,.2), explicitly simulated.",
+  "information": "Same six edge features plus pooled first-hop context and candidate-specific visible successor context (30 inputs), explicit REJECT. No raw IDs/domain label as input. Nominal destination distances known. Hard masks apply to both hops. Local-progress ablation replaces nominal progress with BFS on currently visible ego edges, retaining destination identity when locally visible.",
+  "isolation": "Separate hashed OD train/validation/test. All checkpoint selection uses source validation only; target normalization uses nominal covariates, no outcomes. Frozen weights throughout test.",
+  "controls": "Identical batches and failure realizations for all methods/seeds. Sequential full-residual shortest-cost teacher is NOT global batch optimum. Matched unbounded-capacity teacher diagnoses resource effects.",
+  "evaluation": "Repeated flows over 16 held-out OD corridors per 64-unit batch; 30% attack is unseen in training. Report service/cost/delay and capacity consumption separately."
+}

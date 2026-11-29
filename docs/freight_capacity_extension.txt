@@ -131,3 +131,16 @@ Final evidence and presentation:
   D:/anaconda/python.exe scripts/check_three_domain_progress.py
 The private layout fixture under .codex-build/three_domain_presentation/fixture
 contains synthetic values and is not an experimental result or final deck.
+
+Storage recovery, 2026-11-29:
+The capacity run stopped after23 completed models on a Windows PermissionError
+replacing resume.pkl. The complete temporary checkpoint for rail local-progress
+seed44 batch29 was validated against its batch28 predecessor and original
+protocol, backed up and atomically recovered. All completed model files were
+preserved. The original algorithm/data/config source hashes remain unchanged.
+scripts/run_unified_capacity_runtime.py installs separately pinned storage-only
+replacement retries. outputs/unified_capacity_v1/storage_runtime_adapter.json
+records the adapter/helper hashes; final synthesis includes those sources.
+Five storage retry/byte-preservation tests and three existing capacity study
+checks (including exact resume) passed with the adapter installed.
+The queue and presentation watcher were restarted; no new experiment was added.

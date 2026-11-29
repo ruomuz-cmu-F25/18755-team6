@@ -1,0 +1,7 @@
+{
+  "scope": "Atomic checkpoint/JSON replacement retries only; algorithm and original protocol unchanged",
+  "code_sha256": {
+    "scripts\\run_unified_capacity_runtime.py": "f8d41cedd8ad416a814e70f9c2b69e41b6bbf1d70c202f076a127f59b6503091",
+    "src\\transnet\\atomic_storage.py": "91533c9503fddc13045f96690eb049d2a747c01d648614b9916407d13f138873"
+  }
+}

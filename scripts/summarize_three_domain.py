@@ -125,6 +125,15 @@ def main():
     fig.suptitle("10% attacks: diagonal in-domain; off-diagonal frozen transfer",fontsize=11)
     fig.tight_layout();fig.savefig(out/"three_domain_transfer_matrices.png",dpi=180);plt.close(fig)
     files=[old/"protocol.json",topology/"protocol.json",capacity/"protocol.json",topology/"policy_results.csv",capacity/"policy_results.csv",old/"policy_results.csv",Path(__file__),ROOT/"src/transnet/extension_delivery.py",cascade/"protocol.json",cascade/"results.csv",cascade/"summary.csv",cascade/"cascade_robustness.png"]
+    storage_adapter=capacity/"storage_runtime_adapter.json"
+    if storage_adapter.exists():
+        adapter_record=json.loads(storage_adapter.read_text())
+        files.append(storage_adapter)
+        for name,expected in adapter_record["code_sha256"].items():
+            source=ROOT/name
+            if hashlib.sha256(source.read_bytes()).hexdigest()!=expected:
+                raise ValueError("Capacity storage adapter changed: "+name)
+            files.append(source)
     manifest={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     (out/"source_sha256.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     text="""Three-domain extension: completed matrices
