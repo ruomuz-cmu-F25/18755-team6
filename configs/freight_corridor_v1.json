@@ -1,0 +1,174 @@
+{
+  "schema": "transnet-shanghai-hamburg-corridor-v1",
+  "requests_per_case": 64,
+  "scenario_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "disruptions": [
+    "normal",
+    "suez_closed",
+    "rail_closed",
+    "suez_and_rail_closed"
+  ],
+  "sea_price_multipliers": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "remaining_capacity_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "delivery_deadlines_days": [
+    50,
+    70
+  ],
+  "scenario_variation": 0.1,
+  "cost_scale_usd": 8000.0,
+  "delay_value_usd_per_day": 50.0,
+  "model_sources": [
+    "airline",
+    "freight"
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "method": "guided_two_hop",
+  "input_status": "All per-leg prices, durations, capacities and perturbations below are SIMULATED assumptions, not carrier quotations, measured operations or calibrated market estimates.",
+  "rail_status": "Pakistan-Iran-Turkiye corridor is conditional. July 2026 government release discusses revival; no through rail availability is asserted. rail_closed explicitly tests unavailability.",
+  "scope": "Small corridor case study with three prespecified routes, not a full world multimodal dataset. Frozen policy benchmarks use unchanged numeric inputs and weights. Transit deadline is externally audited; existing local policies have no new deadline input.",
+  "sources": [
+    {
+      "title": "CMA CGM AS1, January 2026 brochure",
+      "url": "https://www.cma-cgm.com/assets/public/documents/AS1_2.pdf",
+      "supports": "Published Shanghai-Karachi maritime connectivity, not a present booking guarantee"
+    },
+    {
+      "title": "Government of Pakistan, July 31 2026 rail cooperation",
+      "url": "https://pid.gov.pk/site/press_detail/33420",
+      "supports": "ITI corridor revival discussions; conditional rail leg"
+    },
+    {
+      "title": "Port of Hamburg North Europe-Turkey",
+      "url": "https://www.hafen-hamburg.de/de/services/north-europe-turkey/",
+      "supports": "Published Turkey-Hamburg sea service, not an end-to-end container contract"
+    },
+    {
+      "title": "UNCTAD Review of Maritime Transport 2024 overview",
+      "url": "https://unctad.org/system/files/official-document/rmt2024overview_en.pdf",
+      "supports": "Red Sea rerouting motivation; NOT calibration of these numerical inputs"
+    }
+  ],
+  "legs": [
+    [
+      "Shanghai_port",
+      "Singapore_port",
+      "sea",
+      500,
+      7,
+      64
+    ],
+    [
+      "Singapore_port",
+      "Suez_gateway",
+      "sea",
+      1300,
+      16,
+      48
+    ],
+    [
+      "Suez_gateway",
+      "Hamburg_port",
+      "sea",
+      1400,
+      10,
+      48
+    ],
+    [
+      "Singapore_port",
+      "Cape_of_Good_Hope",
+      "sea",
+      2000,
+      25,
+      32
+    ],
+    [
+      "Cape_of_Good_Hope",
+      "Hamburg_port",
+      "sea",
+      1500,
+      17,
+      32
+    ],
+    [
+      "Singapore_port",
+      "Karachi_port",
+      "sea",
+      1200,
+      18,
+      16
+    ],
+    [
+      "Karachi_port",
+      "Karachi_rail",
+      "transfer",
+      300,
+      2,
+      16
+    ],
+    [
+      "Karachi_rail",
+      "Istanbul_rail_via_Iran",
+      "rail",
+      2000,
+      18,
+      16
+    ],
+    [
+      "Istanbul_rail_via_Iran",
+      "Istanbul_port",
+      "transfer",
+      300,
+      2,
+      16
+    ],
+    [
+      "Istanbul_port",
+      "Hamburg_port",
+      "sea",
+      1000,
+      14,
+      16
+    ]
+  ],
+  "routes": {
+    "suez": [
+      "Shanghai_port",
+      "Singapore_port",
+      "Suez_gateway",
+      "Hamburg_port"
+    ],
+    "cape": [
+      "Shanghai_port",
+      "Singapore_port",
+      "Cape_of_Good_Hope",
+      "Hamburg_port"
+    ],
+    "hybrid": [
+      "Shanghai_port",
+      "Singapore_port",
+      "Karachi_port",
+      "Karachi_rail",
+      "Istanbul_rail_via_Iran",
+      "Istanbul_port",
+      "Hamburg_port"
+    ]
+  }
+}

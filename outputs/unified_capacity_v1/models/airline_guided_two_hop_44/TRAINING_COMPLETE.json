@@ -1,0 +1,14 @@
+{
+  "contract": {
+    "protocol_sha256": "4a79ddb1d9675592f56ee6a17b8bad50fd827ab1fb58cb26aede7731d1c93e96",
+    "method": "guided_two_hop",
+    "source": "airline",
+    "seed": 44
+  },
+  "requests": 2560,
+  "updates": 3125,
+  "teacher_queries": 3125,
+  "best_validation_utility": 0.0,
+  "scenario_sha256": "3cd8302796c088844c6dc85660952387aecf6e2cc44d1972e52c555d50cccd66",
+  "selected_weight_fingerprint": "4431145859c79da6bb3a6a6221d8f1cf1d5848f7861101676c466c76203c842f"
+}

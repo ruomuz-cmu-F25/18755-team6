@@ -1,0 +1,277 @@
+% !TEX program = pdflatex
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\begin{document}
+\title{TransNet: Learning Robust Local Decisions Across Transportation Networks}
+\author{\IEEEauthorblockN{Ruomu Zhao}
+\IEEEauthorblockA{18-755, Team 6\\Carnegie Mellon University\\Mountain View, CA, USA}
+\and
+\IEEEauthorblockN{Sujie Yan}
+\IEEEauthorblockA{18-755, Team 6\\Carnegie Mellon University\\Pittsburgh, PA, USA}}
+\maketitle
+\begin{abstract}
+Transportation disruptions reduce connectivity and the capacity available for recovery. We study whether a local routing policy can learn reusable decisions from a globally informed teacher and transfer across transport networks without retraining. We evaluate U.S. airline, London Tube and global liner-shipping graphs using structural attacks, frozen topology transfer and a separate simulated-capacity task. At 10\% attacks, an airline-trained policy completes 32.6\% of Tube requests, compared with 33.0\% for a Tube-trained policy and 19.9\% for fixed routes. Airline-to-freight and freight-to-airline transfer complete 84.8\% and 56.7\%. All nine source--target tests include training-seed variation and a matched two-hop heuristic, which equals or exceeds the learner. Separate airline studies show the value of capacity admission during cascades and a 5.1\% timetable-utility gain with nearly unchanged passenger service. A controlled freight corridor explores multimodal alternatives under assumed operating conditions. Results support topology-level reuse; reliable capacity transfer and measured multimodal planning remain open tasks.
+\end{abstract}
+\begin{IEEEkeywords}
+network resilience, transportation networks, transfer learning, teacher-guided reinforcement learning, local routing
+\end{IEEEkeywords}
+
+\section{Introduction and Motivation}
+Airport closures, unavailable rail sections, and interrupted shipping services create a common planning problem: which alternative connection should carry a passenger or shipment when its original route becomes unavailable? A route can remain connected in a graph yet lack spare capacity, and rerouting flow can overload connections that survived the initial disruption. Effective recovery therefore concerns retained transport function as well as network connectivity.
+
+Our proposal asks whether different transportation systems share decision-making patterns that a learned policy can reuse. A local decision maker may know nearby connections and a nominal map but lack a complete, current view of remote failures. During training, an algorithmic teacher can access the full disrupted graph. A student learns from both this guidance and the consequences of its own actions, then operates from a restricted local observation. This teacher--student formulation connects the course topics of centrality, connectivity, shortest paths, and network robustness to a concrete recovery task.
+
+Our earlier milestone emphasized airline resilience and preliminary recovery policies. The final project addresses the original generalization objective by adding Tube and freight graphs and evaluating all six cross-network directions. We ask: (1) how do random and targeted failures change connectivity and reachable trips; (2) can a source-trained local policy retain useful routing performance on another network without target updates; and (3) what changes when requests compete for capacity or flow redistribution triggers additional failures?
+
+We contribute a common local decision representation, a completed three-domain transfer evaluation, and matched comparisons that distinguish topology routing from resource-constrained service. The main result is empirical reuse of frozen local topology policies across passenger and freight graphs. Separate capacity, cascade, and airline-timetable studies connect this result to operational decisions. These studies share a resilience motivation but have different states, units, objectives, and policy checkpoints. Deployment would require a coupled environment and validated operating data.
+
+\section{Previous Work}
+Albert \emph{et al.}~\cite{albert2000} established the contrast between random failure tolerance and vulnerability to targeted removal in heterogeneous networks. Guimer\`a \emph{et al.}~\cite{guimera2005} showed why centrality and community structure matter in air transportation. Motter and Lai~\cite{motter2002} demonstrated that redistributing load can create overload cascades after an initial failure. These studies motivate our structural and flow experiments. We extend the interpretation from surviving components to reachable origin--destination (OD) pairs and maintained transport service. Our cascade uses edge flows to represent transport load; Motter and Lai study node loads.
+
+Transportation recovery also has a substantial optimization literature. Clausen \emph{et al.}~\cite{clausen2010} review disruption management for aircraft, crews, and passengers; our airline task covers only a narrower passenger-rerouting problem with capacity proxies. Xu \emph{et al.}~\cite{xu2024} analyze efficiency and vulnerability in liner-shipping networks and provide the port-connectivity data used here. We use their service-link interpretation throughout. Our contribution relative to these network-specific studies is a shared local decision interface and explicit frozen transfer between different transport graphs.
+
+The learning approach combines action-value learning~\cite{watkins1992q} with privileged expert guidance. Distillation~\cite{hinton2015distilling} and learning by cheating~\cite{chen2019} motivate training a restricted student from a better-informed teacher. Querying expert labels on student-visited source states follows the motivation of interactive imitation learning~\cite{ross2011}, using a combined temporal-difference and imitation loss. We evaluate this implementation empirically; the DAgger guarantee requires its own algorithm and assumptions. Graph message passing~\cite{gilmer2017neural} motivates parameter sharing across neighborhoods, while learned graph decision rules~\cite{khalil2017} suggest a route toward reuse across problem instances. We compare message-passing students with a pooled multilayer perceptron (MLP); the main transfer tables report the guided MLP. Both model types are evaluated under the same observation rules.
+
+\section{Data and Network Representation}
+\subsection{Three Separate Observed Topologies}
+Table~\ref{tab:data} lists the exact graphs used in the final experiments. The airline graph uses a saved BTS route aggregation, with one airport per node and one directed origin--destination route per edge~\cite{bts_ontime}. London Tube stations and station-to-station sections are reconstructed from TfL metadata~\cite{tfl}. The freight graph is the author-published 2018 global liner-shipping network accompanying~\cite{xu2024,glsnrepo}. The originally proposed UNCTAD extraction could not be downloaded in our environment, so the final study uses the published liner-shipping dataset.
+
+\begin{table}[t]
+\caption{Final observed topology snapshots. Freight has 14,052 undirected resources represented by reciprocal directed arcs.}
+\label{tab:data}\centering\small
+\begin{tabular}{lrrl}\toprule
+Network & Nodes & Edges/arcs & Edge meaning\\\midrule
+Airline & 352 & 6,088 & Directed airport route\\
+Tube & 272 & 624 & Directed station section\\
+Freight & 887 & 28,104 & Shared liner service\\\bottomrule
+\end{tabular}
+\end{table}
+
+The freight data contain 14,052 distinct reciprocal links. A link means that two ports share a liner service. Those ports may be separated by intermediate stops. For topology routing we retain reciprocal arcs. For capacity experiments the two directions share one resource, so using one direction consumes capacity available to the other. This prevents treating the same published freight resource as two independent capacities.
+
+The three observed domains remain separate graphs. A supplementary controlled corridor, described below, adds explicit port--rail transfers without merging the original datasets. Airline flight frequency, freight service-link weight, and Tube endpoint degree support different nominal attributes, but none measures common real-time spare capacity. Input hashes identify the final snapshots, which use different filtering from the preliminary milestone graphs. In particular, all final airline results here use 6,088 routes.
+
+\subsection{Operational Airline Data}
+A separate airline recovery experiment uses 2025-Q2 BTS flight-level timetables, T-100 mean seats per departure as a capacity proxy, and DB1B aggregate market information for passenger requests~\cite{bts_ontime,bts_t100,bts_db1b}. Daily schedules retain time-feasible connections and shared seat consumption. The date split contains 54 training, three validation, and six test dates. Demand is simulated from aggregate market data, and T-100 provides average seats per departure. Real booking records and live available-seat counts would be needed for operational use. These operational inputs and metrics are kept separate from normalized flow units in the common-capacity task.
+
+\section{Problem Formulation and Approach}
+\subsection{Disruptions and Resilience Measures}
+For a nominal graph $G=(V,E)$, a scenario produces a disrupted graph $G'$. A node failure removes a node and all incident edges; an edge failure removes a selected connection. Random attacks sample uniformly. Targeted attacks use descending node or edge betweenness computed on the intact graph and hold that ranking fixed for the scenario. They represent the loss of structurally important elements. Mapping these attacks to a specific weather or geopolitical event requires a separate disruption model. For freight, one edge attack removes both arcs of the corresponding undirected service link.
+
+We measure the largest weakly connected component relative to the \emph{original} node count,
+\begin{equation}
+L(G')=\frac{|\operatorname{LWCC}(G')|}{|V|},
+\end{equation}
+and directed reachability over a fixed held-out set $\mathcal P$ of OD pairs,
+\begin{equation}
+A(G')=\frac{1}{|\mathcal P|}\sum_{(s,t)\in\mathcal P}\mathbf{1}\{s\leadsto t\text{ in }G'\}.
+\end{equation}
+A removed endpoint counts as an unreachable pair. This denominator measures retained original transport opportunity. Computing reachability only among surviving endpoints would answer a different question.
+
+\subsection{Local Topology Routing}
+For a request from $s$ to $t$, the policy chooses an available outgoing neighbor at its current node. Revisiting nodes is forbidden and a route has at most 64 steps. Success means reaching $t$; missing endpoints, a dead end, or the step limit produces failure. The service rate is the fraction of all original requests completed, including requests whose endpoints fail.
+
+The two-hop observation contains only locally visible live connections. Seven identity-free node quantities encode whether a node is the current node or destination, nominal destination progress, normalized intact in/out-degree, the locally observed surviving outgoing fraction, and whether outgoing edges were scanned. The nominal target map is allowed, including precomputed hop distances and degrees. Remote \emph{current} failures are hidden. Frozen transfer therefore assumes access to the nominal target map.
+
+For each candidate next node, the main MLP concatenates the current-node features, candidate-node features, and the mean and maximum features of that candidate's visible successors. This gives 28 inputs and preserves which downstream choices belong to each first action. Two hidden layers of width 68 yield 6,733 parameters. A two-step message-passing alternative has 6,753 parameters. Models use destination-relative features and share parameters across nodes. Airport, station, port and domain identifiers are excluded from the numerical inputs.
+
+\subsection{Teacher-Guided Reinforcement Learning}
+The topology teacher uses reverse breadth-first search on the full disrupted graph, excluding previously visited nodes forbidden to the student. If several next hops have equally short feasible continuations, its label distribution assigns equal mass to them. The teacher computes these labels directly from the graph.
+
+The student uses Double DQN. The online network selects the next action while a frozen target network evaluates it:
+\begin{equation}
+y=r+\gamma Q_{\bar\theta}\!\left(o',\arg\max_b Q_\theta(o',b)\right),\quad \gamma=0.95.
+\end{equation}
+A smooth-$L_1$ temporal-difference loss is combined with cross-entropy on available teacher labels,
+\begin{equation}
+\mathcal L=\ell_{\rm Huber}\!\left(Q_\theta(o,a)-y\right)
+-\sum_b \pi_T(b\mid G',o)\log\pi_\theta(b\mid o).
+\end{equation}
+Here $\pi_\theta$ is the softmax of action scores. Teacher labels are queried on source-training states visited by the learner, and unavailable labels contribute no imitation term. Training uses a replay buffer of 2,048 transitions, mini-batches of eight, Adam with learning rate $5\times10^{-4}$, gradient clipping at five, and a target update every 100 optimizer steps.
+
+The base reward is $+1$ at success, $-1$ at failure, and $-0.01$ at an intermediate move. Nominal-distance potential shaping is added using zero terminal potential, avoiding an artificial reward for early failure after apparent progress. Every source policy trains for 2,000 episodes; exploration decreases from 0.35 to a floor of 0.05. Source-validation service selects the checkpoint. The reported method combines RL and imitation; separating their contributions would require a matched learning ablation.
+
+
+\subsection{Connection to Recovery Methods and Information Access}
+Earlier airline recovery methods assign feasible itineraries using schedule, resource and demand information~\cite{clausen2010}. Our earlier milestone used this full-information view as a recovery reference. Here we ask how much useful route selection can be retained when the deployed policy sees only nearby live connections. The teacher supplies globally informed labels during source training. The student learns a shared next-hop score, and the local rule applies a fixed score to the same permitted runtime information.
+
+\begin{table}[t]
+\caption{Information access in topology and common-capacity routing. All methods know the current request and visited nodes. Teacher labels are available to the student only during source training.}
+\label{tab:access}\centering\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{.19\columnwidth}>{\raggedright\arraybackslash}p{.70\columnwidth}}\toprule
+Method & Available information\\\midrule
+Topology teacher & Full current disrupted graph; BFS continuation labels.\\
+Topology student & Two-hop live connections and nominal target-map features; frozen source weights at test.\\
+Two-hop rule & Same permitted two-hop connections and nominal map; fixed scoring, no training.\\
+Capacity teacher & Full residual graph, capacities, cost and delay for the current request; Dijkstra reference.\\
+Capacity student/rule & Same permitted two-hop residual resources and nominal progress; learned or fixed scoring.\\\bottomrule
+\end{tabular}
+\end{table}
+
+The topology rule checks each candidate's available successors and chooses the best nominal-distance continuation, with deterministic tie-breaking. It uses a subset of the student's permitted local features and has no additional remote failure information. Fixed original routes provide a no-adaptation baseline. The two-hop rule is the matched strong local comparison. In the separate timetable task, the joint teacher additionally sees the remaining request batch; the student sees the current request and remaining request count, together with two-hop feasible flights.
+
+\subsection{Frozen Cross-Network Evaluation}
+Let $\theta_A$ denote a source-selected policy. Frozen transfer evaluates
+\begin{equation}
+S_{A\to B}=\frac{1}{|\mathcal P_B|}\sum_{(s,t)\in\mathcal P_B}
+\mathbf{1}\{\pi_{\theta_A}\text{ reaches }t\text{ on }G'_B\}
+\end{equation}
+without changing $\theta_A$. We test all six off-diagonal directions between the three networks. Diagonal entries use held-out ODs in the training network. The diagonal tests reuse the observed network with held-out ODs. Testing airline A1 on an entirely unseen airline A2 remains future work.
+
+OD pairs are deterministically split into disjoint 70\% training, 15\% validation, and 15\% test sets after restricting nominal OD distance to at least two hops. Topology tests use 200 held-out pairs per target. Source-validation checkpoint selection and target test outcomes remain separate. Models can use the same target nominal covariates as the rules, but receive neither target outcome labels nor target weight updates.
+
+\subsection{Common Simulated-Capacity Task}
+A second experiment adds sequential competition for normalized flow resources. Capacities $C_e\in\{2,\ldots,8\}$ are generated from ranks of airline frequency, published freight weight, or Tube endpoint degree. Background occupancy leaves an expected proportion $\rho\in\{0.25,0.5,1\}$ initially available. Individual resources vary around this expectation. Delay and normalized costs are simulated, and capacity is expressed in normalized flow units.
+
+A batch contains 64 unit requests sampled from 16 held-out OD corridors. Choosing an edge tentatively reserves one unit. A successful plan commits its reservations for later requests; rejecting an unfinished plan releases only its own reservations. Reservations represent pre-trip planning; no cargo moves before a route is committed. Feasibility, masks, and capacity consumption apply at both observed hops.
+
+Each candidate has six quantities: remaining-capacity ratio, load ratio, delay, cost, availability, and nominal destination progress. First-hop summaries and candidate-specific successor summaries give 30 inputs to a 24-hidden-unit ReLU Q-network with 769 parameters. This student is trained separately from the topology model. It uses online semi-gradient Q-learning with $\gamma=1$ and teacher cross-entropy weight 0.2. The teacher runs shortest-cost-plus-delay Dijkstra on the feasible residual graph for one request at a time.
+
+Terminal reward is $1-0.02(c+d)$ for a committed route with normalized cost $c$ and delay $d$, and $-1$ for rejection. Intermediate reward is zero. Each source trains for 40 batches, or 2,560 requests, per method and seed. Source-validation utility selects the checkpoint. Four declared variants distinguish two-hop guidance, RL without guidance, one-hop guidance, and local progress without the nominal distance prior. The main capacity matrix reports the fixed guided two-hop variant and retains all seeds.
+
+\subsection{Controlled Multimodal Freight Case}
+We add a small Shanghai--Hamburg corridor experiment with nine aggregate nodes and ten directed legs, including two port--rail transfers and virtual Suez/Cape gateways. Prespecified paths are all-sea via Suez, all-sea around the Cape of Good Hope, and sea--rail--sea via Karachi and Istanbul, with the rail section crossing Iran. This topology is motivated by published connections; its leg prices, durations, and capacities are prespecified simulation inputs.
+
+The complete grid crosses four availability states (normal, Suez closed, rail closed, both closed), sea-price multipliers 1, 2, and 3, remaining-capacity shares 0.25, 0.5, and 1, delivery deadlines 50 and 70 days, and five seeded perturbations. Each case has 64 requests. Six guided two-hop common-capacity source policies (airline/freight, three seeds each) retain their original weights and numeric features. Six baselines include fixed Suez, Cape-only, hybrid-only, two-hop routing, global cost/extra-delay routing, and a complete-route deadline reference. Total duration is audited externally; existing local policies do not gain a new deadline feature. The new study has 360 cases, 4,320 policy units and 276,480 shipment evaluations, with no additional training.
+
+\subsection{Separate Airline Flow and Timetable Studies}
+The airline flow study starts with demand equal to baseline route flight counts and link capacity $C_e=(1+\alpha)F_e^0$, where $\alpha\in\{0.2,0.5,1\}$. It tests node, edge, and compound failures. Compound node and edge sets are chosen on the original graph, then removed together. Existing feasible assignments remain fixed; disrupted flows seek a new path in descending-flow order. Four globally informed heuristics use fixed paths, shortest rerouting, capacity admission, or admission with distance, delay, utilization, and connection factors. Overloaded edges fail synchronously and trigger another round. Flow accounting retains the original demand, including failed endpoints and unadmitted traffic. These globally informed rules provide a separate flow-cascade analysis.
+
+The separate timetable experiment enforces flight availability, seat-proxy capacity, connection times, and up to three legs. Its student uses nine candidate/context quantities and linked successor summaries, yielding 45 inputs and a 41-hidden-unit MLP. Guided variants use either a joint residual-batch reference or the single-request local teacher. The full-information reference solves time-feasible itinerary assignment using dynamic programming and capacity-conflict branch-and-bound; the earlier milestone described the assignment as an integer optimization problem. The final reference is exact for the declared timetable and objective.
+
+For a completed itinerary, utility is service value minus travel minutes and a 30-unit connection penalty. The sequential environment accounts for its own action costs, including costs incurred before abandonment. We compare accumulated declared batch reward and passenger-weighted service on identical scenarios. Utility uses the declared reward units. Source validation fixes the primary method, linked inputs with local-teacher guidance, before independent testing.
+
+\section{Experimental Protocol}
+Topology attacks cover node/edge removal, random/targeted selection, and fractions $0,0.05,0.10,0.20,0.30$. Training uses fractions up to 0.20. Random tests have five realizations per condition; targeted tests use the fixed nominal ranking. Three training seeds are 42, 43, and 44. The merged topology result has 9,204 policy-evaluation records in 156 disruption contexts, including additional declared controls. The normalized-capacity study contains 36 trained models and 18,720 policy records in 468 contexts. The cascade study has 126 contexts and 504 policy simulations. Records share requests, disruptions and model weights, so they are statistically dependent.
+
+A displayed 10\% topology or common-capacity service rate first averages random repetitions within a scope/type/seed condition, then averages the four node/edge $\times$ random/targeted conditions equally, and finally averages seeds. Otherwise, five random realizations and one targeted realization would unintentionally give random failures five times the weight. Standard deviations describe variation across three trained seeds after condition averaging. This descriptive uncertainty is conditional on the fixed graph and evaluation grid; it does not cover arbitrary real disruptions. A zero seed SD means the three averaged scores coincide.
+
+Baselines include fixed original routes, nominal-progress greedy routing, a two-hop local rule, and a full-information teacher appropriate to each task. The fixed-route baseline keeps the intact graph's selected path and fails if that path is broken. It is a useful no-adaptation comparison, but the two-hop rule is the stronger local comparator. We report both to distinguish useful recovery from superiority over a well-designed heuristic. Models and baselines receive matched requests and failure realizations.
+
+The timetable experiment trains three variants with three seeds, each for 1,000 episodes and 50 requests per scenario on a 30-airport setting. Independent tests cross six dates, four failure fractions, two capacity-loss levels, four allocatable-seat fractions, and the declared disruption/repeat cases. A 50\% capacity shock applies to half the available routes when enabled; spare-seat fractions are $1,0.5,0.2,0.1$. The final test contains 2,016 contexts and 26,208 policy records. The final summary retains all prescribed pressure levels.
+
+\section{Results and Interpretation}
+\subsection{Structural Damage Reduces Transport Opportunity}
+Table~\ref{tab:structural} and Fig.~\ref{fig:structure} show that targeted removals disproportionately harm OD reachability. At 10\% node removal, airline OD reachability falls from 79.0\% under random failures to 15.0\% under targeted failures. Tube falls from 39.9\% to 11.0\%. These results connect centrality to transport function: losing transfer points can disconnect many trips before a routing policy is applied.
+
+\begin{table}[t]\caption{Structural resilience at 10\% node removal (\%). LCC uses original nodes; OD uses all fixed sampled pairs. Random OD averages five realizations.}\label{tab:structural}\centering\small
+\input{tables/structural.tex}
+\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{structural_curves.pdf}
+\caption{Node-failure resilience on the three final graph snapshots. OD reachability and largest-component size measure different aspects of retained transport opportunity. Freight's shared-service projection is denser than a physical station-section graph.}
+\label{fig:structure}\end{figure*}
+
+Freight retains 76.0\% targeted OD reachability and 85.12\% of original nodes in its largest weak component. This is partly a property of the shared-service projection: ports on the same service form many links. This projection differs from the physical station-section graph used for Tube. Component size, directed OD reachability and available capacity describe different parts of transport resilience, so we report service alongside structure.
+
+\subsection{Main Result: Frozen Topology Generalization}
+Table~\ref{tab:main} gives the representative comparisons used in the presentation, and Table~\ref{tab:matrix} reports all nine source--target evaluations, including the three same-network tests. Airline-to-Tube transfer achieves 32.58\%, only 0.46 percentage points below the 33.04\% Tube-trained counterpart and above fixed routes at 19.90\%. Airline-to-freight achieves 84.80\%, compared with 85.48\% for freight-trained learning and 40.85\% for fixed routes. Freight-to-airline achieves 56.73\%, compared with 56.83\% for airline-trained learning and 44.78\% for fixed routes.
+
+\begin{table}[t]\caption{Main topology-transfer result at 10\% attacks: service in \%. Frozen values show mean $\pm$ seed SD. Target-trained policies use held-out target ODs; fixed routes do not adapt.}\label{tab:main}\centering\footnotesize
+\input{tables/main_transfer.tex}
+\end{table}
+\begin{table}[t]\caption{All nine topology tests at 10\% attacks. Service is mean $\pm$ training-seed SD (\%), $n=3$. Diagonal tests hold out ODs; six cross-network tests freeze source weights. The rule uses matched requests, disruptions and permitted local inputs. Gap is learner minus rule, in percentage points.}\label{tab:matrix}\centering\footnotesize
+\input{tables/topology_matrix.tex}
+\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{topology_curves.pdf}
+\caption{Topology service over the full declared attack range. Each point balances node/edge and random/targeted conditions. Shading shows $\pm$ one training-seed SD, conditional on the tested graph and failures. Source-trained MLPs are evaluated without target updates. Same-target comparisons are meaningful; differences across targets also reflect graph structure and request difficulty.}
+\label{fig:transfer}\end{figure*}
+
+The same airline source policy family supports both Tube and freight recovery without target retraining. Reverse freight-to-Tube transfer reaches 31.87\% versus 19.90\% fixed-route service; Tube-to-freight reaches 85.17\% versus 40.85\%. All six displayed transfers improve on their matched fixed-route baseline. These tests address the proposal's cross-network reuse objective by changing both the training domain and the target graph.
+
+The strong two-hop rule remains as good as or better than the main learner at this setting: 56.83\% on airline, 33.83\% on Tube, and 85.48\% on freight. The learner transfers useful routing behavior, while the two-hop rule remains the stronger or equal method in these comparisons. Comparisons to target-trained learning and to fixed routes answer different questions: the first measures retained performance after changing the training domain, while the second measures the benefit of adapting a route after failure. A close mean score provides descriptive evidence of retained performance. Establishing statistical equivalence would require a prespecified margin and a suitable uncertainty analysis.
+
+Figure~\ref{fig:transfer} shows the full tested attack range. Target-network structure matters: the dense freight projection offers more alternative paths, whereas sparse Tube sections produce a harder local recovery task. These differences make a high freight percentage an inappropriate standalone ranking of model quality across domains. The empirical scope is three observed graphs and the tested synthetic failures, with nominal target-map information available.
+
+
+\subsection{Capacity Competition Produces a Different Transfer Problem}
+At 10\% attacks and 50\% expected initial remaining capacity, Table~\ref{tab:capacity} shows uneven performance. Freight-to-airline service is 27.60\%, within 0.99 percentage points of the 28.59\% two-hop rule. Freight-to-Tube achieves 2.86\%, compared with the rule's 3.91\%. Other directions have substantially larger gaps. The main method exceeds two-hop mean service in zero of six transfer directions at this setting.
+
+\begin{table}[t]\caption{Separate common-capacity task: guided two-hop service (\%) at 10\% attacks and 50\% expected remaining simulated capacity. All three seeds retained.}\label{tab:capacity}\centering\small
+\input{tables/capacity_matrix.tex}
+\end{table}
+\begin{table}[t]\caption{Matched capacity-binding control under the same setting. Limited and unbounded values are global sequential-teacher service (\%).}\label{tab:binding}\centering\small
+\input{tables/capacity_controls.tex}
+\end{table}
+
+The seed-level records are important for interpretation. Airline-to-freight service is 69.38\%, 68.20\%, and 0\%, giving a 45.86\% mean. Airline source learning also has a zero-service seed on its own held-out airline task. Rail-source policies are zero even on held-out rail. Consequently, these low target scores do not isolate domain shift: source-learning reliability is itself a problem. All failed seeds remain in the summary. Route-level diagnostics are needed to identify their causes.
+
+Table~\ref{tab:binding} confirms that capacity competition changes achievable service. Removing capacity limits increases sequential-teacher service by 24.53 points on airline, 44.61 on Tube, and 12.58 on freight. These comparisons hold requests and failures fixed and balance conditions before averaging. Failed endpoints and missing paths remain, explaining why unbounded service need not reach 100\%. The sequential teacher optimizes one request at a time and can leave capacity poorly allocated for later requests. Useful topology transfer therefore does not automatically imply reliable transfer of scarce-resource coordination.
+
+\subsection{Rerouting Can Amplify or Contain Overload Cascades}
+In the separate airline cascade experiment at 10\% random compound damage and $\alpha=0.2$, fixed paths retain 76.14\% of original flow, unconstrained shortest rerouting retains 2.60\%, capacity admission retains 76.86\%, and multi-factor admission retains 76.86\% after rounding (Table~\ref{tab:cascade}). Routing displaced flow onto short surviving paths can concentrate load and trigger further edge failures. Admission controls overload by accepting only flow that fits the remaining capacity.
+
+\begin{table}[t]\caption{Airline cascade outcome at 10\% compound damage and headroom $\alpha=0.2$: original flow served (\%). These are globally informed heuristic policies.}\label{tab:cascade}\centering\small
+\input{tables/cascade.tex}
+\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{cascade_curves.pdf}
+\caption{Separate airline cascade service curves for compound failures at headroom 0.2. Traffic that cannot be admitted and demand with failed endpoints remain in the original-flow denominator. The policy effect depends on damage type and severity.}
+\label{fig:cascade}\end{figure*}
+
+Under targeted compound damage, all four rules retain about 10.74\% at this setting, with about 89.24\% of original demand associated with inaccessible endpoints. Changing paths cannot serve demand whose endpoints have failed. The almost identical capacity-only and multi-factor results also show that additional scoring factors do not necessarily improve service. The result depends on the disruption and headroom settings. Learned cascade control remains a separate research task.
+
+\subsection{Independent Airline Timetable Recovery}
+Table~\ref{tab:operational} provides separate operational evidence. The validation-selected linked/local-teacher method obtains mean utility 31,588.4 versus 30,063.7 for two-hop routing, a 5.07\% relative gain. Passenger service is 81.6766\% versus 81.6981\%, a difference of approximately $-0.02$ percentage points. The method improves declared utility while serving almost the same passenger fraction.
+
+\begin{table}[t]\caption{Independent airline timetable results. Utility is mean accumulated declared batch reward; $\pm$ denotes seed SD. Service is passenger-weighted within scenario, then averaged across test contexts.}\label{tab:operational}\centering\footnotesize
+\input{tables/operational.tex}
+\end{table}
+
+With the same joint-teacher setup, linked inputs also yield 2.67\% higher utility and 3.03 percentage points higher service than pooled inputs. This matched comparison suggests that preserving which continuation belongs to which first action matters, even when visible information is unchanged. The timetable task is airline-specific, uses separate parameters, and evaluates time and seat feasibility. Cross-domain timetable transfer remains untested. Mean and seed variation are descriptive; no significance claim follows from three training seeds alone.
+
+\subsection{Supplementary Freight Corridor: Conditional Multimodal Value}
+The corridor case turns the presentation's application example into a controlled simulation. Table~\ref{tab:corridor} shows Suez closure, full assumed capacity, price multiplier 2, and a 70-day deadline, averaging five repeats. A Cape-only strategy delivers 32 of 64 requests (50\%); hybrid-only delivers 16 (25\%). The two-hop rule and full-route reference combine the branches to deliver 48 (75\%). Frozen freight policies remain at 50\% across all three seeds. The additional branch creates capacity value in this constructed network, but the learned policies do not automatically exploit it and do not outperform the strong rule.
+
+\begin{table}[t]\caption{Controlled corridor at Suez closure, price multiplier 2 and 70-day deadline. All prices, durations and capacities are assumptions. Rail use is mean shipments per 64-request batch.}\label{tab:corridor}\centering\small
+\input{tables/corridor.tex}
+\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{corridor_case.pdf}
+\caption{Supplementary corridor experiment. Left: assumed input route costs. Right: actual policy outcomes in the declared controlled simulation, at full assumed capacity, Suez closure, price multiplier 2 and 70-day deadline. All seeds and the full scenario grid are retained in the released records.}
+\label{fig:corridor}\end{figure*}
+
+Unperturbed assumed Cape cost is $4000m$ dollars and hybrid cost is $2700m+2600$, where $m$ multiplies sea-leg prices only. Thus the hybrid is more expensive at $m=1$, equal at $m=2$, and 10.83\% cheaper in assumed route cost at $m=3$ (\$10,700 versus \$12,000). This cost difference follows directly from the assumed inputs; real quotes would change the crossover. Nominal assumed durations are 49 and 61 days, respectively, with nonnegative extra delays. Under the five declared repeats neither disrupted alternative meets 50 days, whereas both meet 70 days. Rail closure removes the hybrid path and its added capacity. The available benefit depends on rates, access, time and resources.
+
+We report delivered and on-time service, route use, and cost together. Mean cost conditional on delivery can compare different served mixes, so the release also includes request-matched cost differences and matched counts. Frozen local policies retain source feature meanings; the global deadline reference has additional journey-time information. The case evaluates conditional multimodal choices under stated assumptions. Real end-to-end service, deadline-aware learning and commercial savings require further validation.
+
+\section{Real-World Significance and Limitations}
+\subsection{Decision-Support Applications}
+The intended impact is to support recovery planning when transport connections change. Airline recovery personnel can compare feasible passenger rebooking options under cancellation, time, and seat constraints. Tube planners can examine which trips remain reachable after station or section closures and identify alternative connections. Freight planners can compare alternative service connectivity after port or service loss. Frozen transfer tests whether a local decision rule remains useful after the graph changes. Operational recommendations would require verified schedules and resource availability.
+
+The controlled Shanghai--Hamburg case gives a concrete use scenario: compare an all-sea Cape detour with a possible sea--rail--sea corridor through Karachi and Istanbul. A January 2026 carrier brochure lists Shanghai and Karachi~\cite{as1}, and Hamburg-port information lists Turkey connections~\cite{hamburg}. Official descriptions of ITI railway revival~\cite{iti} motivate treating rail availability as an explicit scenario condition. Through-service availability still needs confirmation. Terminal access, gauge changes, customs and transfer schedules would need operational validation.
+
+The case includes assumed port--rail transfer edges; larger measured multimodal networks remain future work. A place may contain several mode-specific terminals, joined by handling links with their own time, price and capacity. This representation would let a planner compare complete journeys using actual quotes and deadlines. The present sensitivity results measure choices under simulated conditions.
+
+\subsection{Scope and Possible Solutions}
+Three limitations guide the next steps. First, our evidence consists of a small number of observed networks, synthetic attacks, fixed observation rules, and three seeds. An unseen second airline network is a different test from new airline dates or ODs. Multi-network source training with whole-network holdouts would test whether the learned representation extends beyond the particular topology snapshots. It would also allow stress tests across scale and centrality patterns without tuning on target outcomes.
+
+Second, the main guided learner has not clearly surpassed the strong two-hop heuristic, and common-capacity source learning is unreliable in some runs. Source-validation diagnostics and more effective learning on source-only data are necessary before attributing every low target score to transfer. Candidate extensions include learning corrections to a heuristic score, ranking feasible candidate itineraries, and incorporating demand forecasts or a finite planning horizon to value scarce resources across requests. Each extension would need the same matched comparison with the local rule.
+
+Third, common capacities and delays are simulated, freight links are a service projection, and the flow cascade has simplified global allocation rules. Measured spare capacity, actual terminal transfers, schedules, quoted rates, and validated operating constraints are needed for deployment. The current work measures rerouting and retained function. Physical repair times and real-world cost reductions would require additional models and observations. A future coupled environment could train recovery decisions while overloads evolve, but the present learning and cascade studies remain complementary experiments.
+
+\section{Conclusion and Future Work}
+Our final project moves from an airline resilience case study to the proposal's central question of cross-network generalization. Teacher-guided local topology policies transfer across airline, Tube, and freight graphs without target retraining, remain close to target-trained learning in representative directions, and recover more requests than fixed original routes. Targeted centrality-based losses sharply reduce reachable trips, while the separate cascade experiment shows how capacity-aware admission can contain redistribution-driven overload. The controlled corridor adds conditional multimodal capacity gains, which the frozen students do not fully capture. The matched two-hop heuristic equals or exceeds the topology learner across all nine tests at 10\% attacks. The learning result therefore supports cross-network reuse, with stronger local performance still an open goal.
+
+The practical contribution is a reproducible framework for evaluating recovery across graph structures. Future priorities are unseen same-type networks, reliable demand-aware capacity decisions, and larger multimodal planning with measured operating data beyond the controlled corridor case. These extensions would turn mixed-mode journey comparisons into a testable recovery task.
+
+\section{Contributions and Lessons Learned}
+Ruomu Zhao led data processing, network construction, disruption generation, structural resilience analysis, and visualization. Sujie Yan led the recovery environment, teacher--student reinforcement-learning implementation, training/evaluation pipelines, and cross-network transfer evaluation. Both members contributed to experiment design, interpretation, visualization, and presentation/report preparation. 
+
+We learned to distinguish graph connectivity from transport function: a surviving component can still provide little directed OD reachability or usable capacity. We also learned that transfer requires a consistent feature and action contract, with complete masking at both observation hops and explicit knowledge of the nominal map. A larger neural model does not guarantee a better recovery policy. Finally, matched denominators, balanced random repetitions, source-only checkpoint selection, and retained failed seeds are essential for interpreting results. 
+
+\subsection*{Reproducibility and AI Assistance}
+The code archive, \texttt{team\_6\_project\_code.zip}, includes source, parameter documentation, result records, and report-asset scripts. The archive includes the small checkpoints needed to reproduce the reported checks and freight case. Large original datasets and full training artifacts require separate preparation. AI assisted coding, analysis, and drafting; authors are responsible for verifying the final work.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

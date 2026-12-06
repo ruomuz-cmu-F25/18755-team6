@@ -1,0 +1,5 @@
+{
+  "episodes": 1000,
+  "plan_sha256": "53509f0c2e337146453fa3b47e57806384d98395d26182708ac9f901be1d9557",
+  "teacher_queries": 50000
+}

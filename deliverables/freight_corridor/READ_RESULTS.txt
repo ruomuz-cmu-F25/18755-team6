@@ -1,0 +1,31 @@
+CONTROLLED FREIGHT CORRIDOR CASE -- COMPLETE
+360 contexts, 12 policies each, 64 requests each = 276480 shipment evaluations.
+No new training. Nine-node aggregate graph, ten legs, two port/rail transfers.
+
+Every price, transit duration, capacity and perturbation is a scenario assumption.
+Locations and published corridor descriptions motivate the topology. This is NOT
+an observed shipment, current quote or operational monetary-saving validation.
+Rail is conditional on Pakistan-Iran-Turkiye connectivity, terminal access and transfers.
+
+Suez closure, full simulated capacity, 70-day deadline: Cape-only serves 32/64=50%;
+hybrid-only 16/64=25%; two-hop and full-route rules combine routes for 48/64=75%.
+Frozen freight students serve 50%, retaining all three seeds. This is added assumed
+route capacity, not an RL advantage. A rail closure removes the hybrid capacity gain.
+
+Unperturbed assumed costs: Cape=4000*m, hybrid=2700*m+2600 USD. Hybrid costs 5300
+versus 4000 at m=1; both equal 8000 at m=2; hybrid costs 10700 versus 12000 at m=3.
+The 10.83% difference at m=3 is an ASSUMED input cost difference, not real savings.
+Assumed nominal durations are 49 and 61 days, plus nonnegative seeded extra delay
+up to 10% per leg. These are not measured operational transit times.
+For five declared repeats, 50 days admits neither disrupted option; 70 admits both.
+
+Frozen local models retain their six quantities, feature meanings and weights.
+Normalized delay remains extra delay, rather than total journey time. Existing
+local policies do not receive a new deadline input. Timeliness is audited externally.
+The complete-route deadline reference has global path-time and feasibility knowledge.
+Scenario parameters were fixed before evaluating policy outcomes.
+
+Report service, on-time service and route use alongside costs. Conditional cost
+means may compare different delivered mixes. paired_cape_comparison.csv matches
+only requests delivered by both methods and records that matched sample count.
+All closure/normal/price/capacity/deadline/seed conditions remain in raw outputs.

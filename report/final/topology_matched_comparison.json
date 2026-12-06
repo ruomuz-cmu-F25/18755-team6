@@ -1,0 +1,74 @@
+[
+  {
+    "source": "airline",
+    "target": "airline",
+    "service_percent": 56.825,
+    "training_seed_sd_pp": 0.0,
+    "two_hop_percent": 56.825,
+    "learner_minus_rule_pp": 0.0
+  },
+  {
+    "source": "airline",
+    "target": "rail",
+    "service_percent": 32.58333333333333,
+    "training_seed_sd_pp": 1.54137384606504,
+    "two_hop_percent": 33.825,
+    "learner_minus_rule_pp": -1.2416666666666687
+  },
+  {
+    "source": "airline",
+    "target": "freight",
+    "service_percent": 84.8,
+    "training_seed_sd_pp": 1.06272056534161,
+    "two_hop_percent": 85.475,
+    "learner_minus_rule_pp": -0.6750000000000034
+  },
+  {
+    "source": "rail",
+    "target": "airline",
+    "service_percent": 56.825,
+    "training_seed_sd_pp": 0.0,
+    "two_hop_percent": 56.825,
+    "learner_minus_rule_pp": 0.0
+  },
+  {
+    "source": "rail",
+    "target": "rail",
+    "service_percent": 33.04166666666666,
+    "training_seed_sd_pp": 0.3165569985537,
+    "two_hop_percent": 33.825,
+    "learner_minus_rule_pp": -0.7833333333333414
+  },
+  {
+    "source": "rail",
+    "target": "freight",
+    "service_percent": 85.16666666666667,
+    "training_seed_sd_pp": 0.16645820296199001,
+    "two_hop_percent": 85.475,
+    "learner_minus_rule_pp": -0.3083333333333327
+  },
+  {
+    "source": "freight",
+    "target": "airline",
+    "service_percent": 56.733333333333334,
+    "training_seed_sd_pp": 0.10103629710817999,
+    "two_hop_percent": 56.825,
+    "learner_minus_rule_pp": -0.09166666666666767
+  },
+  {
+    "source": "freight",
+    "target": "rail",
+    "service_percent": 31.86666666666666,
+    "training_seed_sd_pp": 0.75097159289372,
+    "two_hop_percent": 33.825,
+    "learner_minus_rule_pp": -1.9583333333333397
+  },
+  {
+    "source": "freight",
+    "target": "freight",
+    "service_percent": 85.475,
+    "training_seed_sd_pp": 0.0,
+    "two_hop_percent": 85.475,
+    "learner_minus_rule_pp": 0.0
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "cases": 360,
+  "policies": 12,
+  "policy_units": 4320,
+  "shipment_evaluations": 276480,
+  "elapsed_seconds": 26.515108585357666,
+  "no_training": true,
+  "sha256": {
+    "protocol.json": "3bd1627461eee9468c3f0eef660211fc9f0ce15a6faf6e69af9197cb1f839021",
+    "policy_results.csv": "cb42b4bec35856812e5e549f6b2c6fd5079822fa5ea2ebcad0e34d6bd28810a7",
+    "summary.csv": "7090cf25fecea405a1584696411e6c0a208a2b5505ef7255ad7b8b3948dd9a47",
+    "paired_cape_comparison.csv": "45dfff7b775fd49178a824394a6f9d4b789f5755dc42027149c7ddae1fec7344",
+    "assumed_route_totals.csv": "fec0117102278ba8abf7c0845783a979eb2f803ee0f092cfe287eab9e4c6215f"
+  }
+}

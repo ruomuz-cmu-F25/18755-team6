@@ -1,0 +1,14 @@
+{
+  "contract": {
+    "protocol_sha256": "4a79ddb1d9675592f56ee6a17b8bad50fd827ab1fb58cb26aede7731d1c93e96",
+    "method": "guided_two_hop",
+    "source": "freight",
+    "seed": 42
+  },
+  "requests": 2560,
+  "updates": 19785,
+  "teacher_queries": 19785,
+  "best_validation_utility": 0.7145282164177457,
+  "scenario_sha256": "8dcc8ebe570513b772d8bbf07caaa99c82a677de1cbd50af35c1be47db845602",
+  "selected_weight_fingerprint": "df4e20d4da47f63879e33e811b145a28c7658cdaa7b41590fe8e248d52215a1b"
+}

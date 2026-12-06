@@ -1,0 +1,755 @@
+domain,line_id,origin,destination,origin_name,destination_name,remaining_capacity_ratio,load_ratio,normalized_delay,normalized_cost,available
+tfl_tube,bakerloo,940GZZLUHAW,940GZZLUKEN,Harrow & Wealdstone Underground Station,Kenton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUKEN,940GZZLUSKT,Kenton Underground Station,South Kenton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUSKT,940GZZLUNWY,South Kenton Underground Station,North Wembley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUNWY,940GZZLUWYC,North Wembley Underground Station,Wembley Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWYC,940GZZLUSGP,Wembley Central Underground Station,Stonebridge Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUSGP,940GZZLUHSN,Stonebridge Park Underground Station,Harlesden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUHSN,940GZZLUWJN,Harlesden Underground Station,Willesden Junction Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWJN,940GZZLUKSL,Willesden Junction Underground Station,Kensal Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUKSL,940GZZLUQPS,Kensal Green Underground Station,Queen's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUQPS,940GZZLUKPK,Queen's Park Underground Station,Kilburn Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUKPK,940GZZLUMVL,Kilburn Park Underground Station,Maida Vale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUMVL,940GZZLUWKA,Maida Vale Underground Station,Warwick Avenue Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWKA,940GZZLUPAC,Warwick Avenue Underground Station,Paddington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUPAC,940GZZLUERB,Paddington Underground Station,Edgware Road (Bakerloo) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUERB,940GZZLUMYB,Edgware Road (Bakerloo) Underground Station,Marylebone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUMYB,940GZZLUBST,Marylebone Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUBST,940GZZLURGP,Baker Street Underground Station,Regent's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLURGP,940GZZLUOXC,Regent's Park Underground Station,Oxford Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUOXC,940GZZLUPCC,Oxford Circus Underground Station,Piccadilly Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUPCC,940GZZLUCHX,Piccadilly Circus Underground Station,Charing Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUCHX,940GZZLUEMB,Charing Cross Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUEMB,940GZZLUWLO,Embankment Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWLO,940GZZLULBN,Waterloo Underground Station,Lambeth North Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLULBN,940GZZLUEAC,Lambeth North Underground Station,Elephant & Castle Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUEAC,940GZZLULBN,Elephant & Castle Underground Station,Lambeth North Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLULBN,940GZZLUWLO,Lambeth North Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWLO,940GZZLUEMB,Waterloo Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUEMB,940GZZLUCHX,Embankment Underground Station,Charing Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUCHX,940GZZLUPCC,Charing Cross Underground Station,Piccadilly Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUPCC,940GZZLUOXC,Piccadilly Circus Underground Station,Oxford Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUOXC,940GZZLURGP,Oxford Circus Underground Station,Regent's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLURGP,940GZZLUBST,Regent's Park Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUBST,940GZZLUMYB,Baker Street Underground Station,Marylebone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUMYB,940GZZLUERB,Marylebone Underground Station,Edgware Road (Bakerloo) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUERB,940GZZLUPAC,Edgware Road (Bakerloo) Underground Station,Paddington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUPAC,940GZZLUWKA,Paddington Underground Station,Warwick Avenue Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWKA,940GZZLUMVL,Warwick Avenue Underground Station,Maida Vale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUMVL,940GZZLUKPK,Maida Vale Underground Station,Kilburn Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUKPK,940GZZLUQPS,Kilburn Park Underground Station,Queen's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUQPS,940GZZLUKSL,Queen's Park Underground Station,Kensal Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUKSL,940GZZLUWJN,Kensal Green Underground Station,Willesden Junction Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWJN,940GZZLUHSN,Willesden Junction Underground Station,Harlesden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUHSN,940GZZLUSGP,Harlesden Underground Station,Stonebridge Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUSGP,940GZZLUWYC,Stonebridge Park Underground Station,Wembley Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUWYC,940GZZLUNWY,Wembley Central Underground Station,North Wembley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUNWY,940GZZLUSKT,North Wembley Underground Station,South Kenton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUSKT,940GZZLUKEN,South Kenton Underground Station,Kenton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,bakerloo,940GZZLUKEN,940GZZLUHAW,Kenton Underground Station,Harrow & Wealdstone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUEPG,940GZZLUTHB,Epping Underground Station,Theydon Bois Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUTHB,940GZZLUDBN,Theydon Bois Underground Station,Debden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUDBN,940GZZLULGN,Debden Underground Station,Loughton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULGN,940GZZLUBKH,Loughton Underground Station,Buckhurst Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBKH,940GZZLUWOF,Buckhurst Hill Underground Station,Woodford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWOF,940GZZLUSWF,Woodford Underground Station,South Woodford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSWF,940GZZLUSNB,South Woodford Underground Station,Snaresbrook Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSNB,940GZZLULYS,Snaresbrook Underground Station,Leytonstone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULYS,940GZZLULYN,Leytonstone Underground Station,Leyton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULYN,940GZZLUSTD,Leyton Underground Station,Stratford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSTD,940GZZLUMED,Stratford Underground Station,Mile End Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUMED,940GZZLUBLG,Mile End Underground Station,Bethnal Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBLG,940GZZLULVT,Bethnal Green Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULVT,940GZZLUBNK,Liverpool Street Underground Station,Bank Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBNK,940GZZLUSPU,Bank Underground Station,St. Paul's Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSPU,940GZZLUCHL,St. Paul's Underground Station,Chancery Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUCHL,940GZZLUHBN,Chancery Lane Underground Station,Holborn Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHBN,940GZZLUTCR,Holborn Underground Station,Tottenham Court Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUTCR,940GZZLUOXC,Tottenham Court Road Underground Station,Oxford Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUOXC,940GZZLUBND,Oxford Circus Underground Station,Bond Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBND,940GZZLUMBA,Bond Street Underground Station,Marble Arch Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUMBA,940GZZLULGT,Marble Arch Underground Station,Lancaster Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULGT,940GZZLUQWY,Lancaster Gate Underground Station,Queensway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUQWY,940GZZLUNHG,Queensway Underground Station,Notting Hill Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNHG,940GZZLUHPK,Notting Hill Gate Underground Station,Holland Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHPK,940GZZLUSBC,Holland Park Underground Station,Shepherd's Bush (Central) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSBC,940GZZLUWCY,Shepherd's Bush (Central) Underground Station,White City Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWCY,940GZZLUEAN,White City Underground Station,East Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUEAN,940GZZLUNAN,East Acton Underground Station,North Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNAN,940GZZLUHGR,North Acton Underground Station,Hanger Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHGR,940GZZLUPVL,Hanger Lane Underground Station,Perivale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUPVL,940GZZLUGFD,Perivale Underground Station,Greenford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUGFD,940GZZLUNHT,Greenford Underground Station,Northolt Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNHT,940GZZLUSRP,Northolt Underground Station,South Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSRP,940GZZLURSG,South Ruislip Underground Station,Ruislip Gardens Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLURSG,940GZZLUWRP,Ruislip Gardens Underground Station,West Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWRP,940GZZLURSG,West Ruislip Underground Station,Ruislip Gardens Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLURSG,940GZZLUSRP,Ruislip Gardens Underground Station,South Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSRP,940GZZLUNHT,South Ruislip Underground Station,Northolt Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNHT,940GZZLUGFD,Northolt Underground Station,Greenford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUGFD,940GZZLUPVL,Greenford Underground Station,Perivale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUPVL,940GZZLUHGR,Perivale Underground Station,Hanger Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHGR,940GZZLUNAN,Hanger Lane Underground Station,North Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNAN,940GZZLUEAN,North Acton Underground Station,East Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUEAN,940GZZLUWCY,East Acton Underground Station,White City Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWCY,940GZZLUSBC,White City Underground Station,Shepherd's Bush (Central) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSBC,940GZZLUHPK,Shepherd's Bush (Central) Underground Station,Holland Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHPK,940GZZLUNHG,Holland Park Underground Station,Notting Hill Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNHG,940GZZLUQWY,Notting Hill Gate Underground Station,Queensway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUQWY,940GZZLULGT,Queensway Underground Station,Lancaster Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULGT,940GZZLUMBA,Lancaster Gate Underground Station,Marble Arch Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUMBA,940GZZLUBND,Marble Arch Underground Station,Bond Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBND,940GZZLUOXC,Bond Street Underground Station,Oxford Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUOXC,940GZZLUTCR,Oxford Circus Underground Station,Tottenham Court Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUTCR,940GZZLUHBN,Tottenham Court Road Underground Station,Holborn Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHBN,940GZZLUCHL,Holborn Underground Station,Chancery Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUCHL,940GZZLUSPU,Chancery Lane Underground Station,St. Paul's Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSPU,940GZZLUBNK,St. Paul's Underground Station,Bank Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBNK,940GZZLULVT,Bank Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULVT,940GZZLUBLG,Liverpool Street Underground Station,Bethnal Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBLG,940GZZLUMED,Bethnal Green Underground Station,Mile End Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUMED,940GZZLUSTD,Mile End Underground Station,Stratford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSTD,940GZZLULYN,Stratford Underground Station,Leyton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULYN,940GZZLULYS,Leyton Underground Station,Leytonstone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULYS,940GZZLUSNB,Leytonstone Underground Station,Snaresbrook Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSNB,940GZZLUSWF,Snaresbrook Underground Station,South Woodford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUSWF,940GZZLUWOF,South Woodford Underground Station,Woodford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWOF,940GZZLUBKH,Woodford Underground Station,Buckhurst Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBKH,940GZZLULGN,Buckhurst Hill Underground Station,Loughton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULGN,940GZZLUDBN,Loughton Underground Station,Debden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUDBN,940GZZLUTHB,Debden Underground Station,Theydon Bois Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUTHB,940GZZLUEPG,Theydon Bois Underground Station,Epping Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHLT,940GZZLUFLP,Hainault Underground Station,Fairlop Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUFLP,940GZZLUBKE,Fairlop Underground Station,Barkingside Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBKE,940GZZLUNBP,Barkingside Underground Station,Newbury Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNBP,940GZZLUGTH,Newbury Park Underground Station,Gants Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUGTH,940GZZLURBG,Gants Hill Underground Station,Redbridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLURBG,940GZZLUWSD,Redbridge Underground Station,Wanstead Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWSD,940GZZLULYS,Wanstead Underground Station,Leytonstone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUHLT,940GZZLUGGH,Hainault Underground Station,Grange Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUGGH,940GZZLUCWL,Grange Hill Underground Station,Chigwell Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUCWL,940GZZLURVY,Chigwell Underground Station,Roding Valley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLURVY,940GZZLUWOF,Roding Valley Underground Station,Woodford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLULYS,940GZZLUWSD,Leytonstone Underground Station,Wanstead Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWSD,940GZZLURBG,Wanstead Underground Station,Redbridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLURBG,940GZZLUGTH,Redbridge Underground Station,Gants Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUGTH,940GZZLUNBP,Gants Hill Underground Station,Newbury Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNBP,940GZZLUBKE,Newbury Park Underground Station,Barkingside Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUBKE,940GZZLUFLP,Barkingside Underground Station,Fairlop Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUFLP,940GZZLUHLT,Fairlop Underground Station,Hainault Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWOF,940GZZLURVY,Woodford Underground Station,Roding Valley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLURVY,940GZZLUCWL,Roding Valley Underground Station,Chigwell Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUCWL,940GZZLUGGH,Chigwell Underground Station,Grange Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUGGH,940GZZLUHLT,Grange Hill Underground Station,Hainault Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUNAN,940GZZLUWTA,North Acton Underground Station,West Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWTA,940GZZLUEBY,West Acton Underground Station,Ealing Broadway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUEBY,940GZZLUWTA,Ealing Broadway Underground Station,West Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,central,940GZZLUWTA,940GZZLUNAN,West Acton Underground Station,North Acton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUERC,940GZZLUPAC,Edgware Road (Circle Line) Underground Station,Paddington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUPAC,940GZZLUBWT,Paddington Underground Station,Bayswater Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBWT,940GZZLUNHG,Bayswater Underground Station,Notting Hill Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUNHG,940GZZLUHSK,Notting Hill Gate Underground Station,High Street Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUHSK,940GZZLUGTR,High Street Kensington Underground Station,Gloucester Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUGTR,940GZZLUSKS,Gloucester Road Underground Station,South Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSKS,940GZZLUSSQ,South Kensington Underground Station,Sloane Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSSQ,940GZZLUVIC,Sloane Square Underground Station,Victoria Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUVIC,940GZZLUSJP,Victoria Underground Station,St. James's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSJP,940GZZLUWSM,St. James's Park Underground Station,Westminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUWSM,940GZZLUEMB,Westminster Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUEMB,940GZZLUTMP,Embankment Underground Station,Temple Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUTMP,940GZZLUBKF,Temple Underground Station,Blackfriars Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBKF,940GZZLUMSH,Blackfriars Underground Station,Mansion House Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUMSH,940GZZLUCST,Mansion House Underground Station,Cannon Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUCST,940GZZLUMMT,Cannon Street Underground Station,Monument Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUMMT,940GZZLUTWH,Monument Underground Station,Tower Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUTWH,940GZZLUALD,Tower Hill Underground Station,Aldgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUALD,940GZZLULVT,Aldgate Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLULVT,940GZZLUMGT,Liverpool Street Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUMGT,940GZZLUBBN,Moorgate Underground Station,Barbican Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBBN,940GZZLUFCN,Barbican Underground Station,Farringdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUFCN,940GZZLUKSX,Farringdon Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUKSX,940GZZLUESQ,King's Cross St. Pancras Underground Station,Euston Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUESQ,940GZZLUGPS,Euston Square Underground Station,Great Portland Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUGPS,940GZZLUBST,Great Portland Street Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBST,940GZZLUERC,Baker Street Underground Station,Edgware Road (Circle Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUERC,940GZZLUPAH,Edgware Road (Circle Line) Underground Station,Paddington (H&C Line)-Underground,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUPAH,940GZZLURYO,Paddington (H&C Line)-Underground,Royal Oak Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLURYO,940GZZLUWSP,Royal Oak Underground Station,Westbourne Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUWSP,940GZZLULAD,Westbourne Park Underground Station,Ladbroke Grove Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLULAD,940GZZLULRD,Ladbroke Grove Underground Station,Latimer Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLULRD,940GZZLUWLA,Latimer Road Underground Station,Wood Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUWLA,940GZZLUSBM,Wood Lane Underground Station,Shepherd's Bush Market Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSBM,940GZZLUGHK,Shepherd's Bush Market Underground Station,Goldhawk Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUGHK,940GZZLUHSC,Goldhawk Road Underground Station,Hammersmith (H&C Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUHSC,940GZZLUGHK,Hammersmith (H&C Line) Underground Station,Goldhawk Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUGHK,940GZZLUSBM,Goldhawk Road Underground Station,Shepherd's Bush Market Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSBM,940GZZLUWLA,Shepherd's Bush Market Underground Station,Wood Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUWLA,940GZZLULRD,Wood Lane Underground Station,Latimer Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLULRD,940GZZLULAD,Latimer Road Underground Station,Ladbroke Grove Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLULAD,940GZZLUWSP,Ladbroke Grove Underground Station,Westbourne Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUWSP,940GZZLURYO,Westbourne Park Underground Station,Royal Oak Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLURYO,940GZZLUPAH,Royal Oak Underground Station,Paddington (H&C Line)-Underground,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUPAH,940GZZLUERC,Paddington (H&C Line)-Underground,Edgware Road (Circle Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUERC,940GZZLUBST,Edgware Road (Circle Line) Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBST,940GZZLUGPS,Baker Street Underground Station,Great Portland Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUGPS,940GZZLUESQ,Great Portland Street Underground Station,Euston Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUESQ,940GZZLUKSX,Euston Square Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUKSX,940GZZLUFCN,King's Cross St. Pancras Underground Station,Farringdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUFCN,940GZZLUBBN,Farringdon Underground Station,Barbican Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBBN,940GZZLUMGT,Barbican Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUMGT,940GZZLULVT,Moorgate Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLULVT,940GZZLUALD,Liverpool Street Underground Station,Aldgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUALD,940GZZLUTWH,Aldgate Underground Station,Tower Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUTWH,940GZZLUMMT,Tower Hill Underground Station,Monument Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUMMT,940GZZLUCST,Monument Underground Station,Cannon Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUCST,940GZZLUMSH,Cannon Street Underground Station,Mansion House Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUMSH,940GZZLUBKF,Mansion House Underground Station,Blackfriars Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBKF,940GZZLUTMP,Blackfriars Underground Station,Temple Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUTMP,940GZZLUEMB,Temple Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUEMB,940GZZLUWSM,Embankment Underground Station,Westminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUWSM,940GZZLUSJP,Westminster Underground Station,St. James's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSJP,940GZZLUVIC,St. James's Park Underground Station,Victoria Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUVIC,940GZZLUSSQ,Victoria Underground Station,Sloane Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSSQ,940GZZLUSKS,Sloane Square Underground Station,South Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUSKS,940GZZLUGTR,South Kensington Underground Station,Gloucester Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUGTR,940GZZLUHSK,Gloucester Road Underground Station,High Street Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUHSK,940GZZLUNHG,High Street Kensington Underground Station,Notting Hill Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUNHG,940GZZLUBWT,Notting Hill Gate Underground Station,Bayswater Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUBWT,940GZZLUPAC,Bayswater Underground Station,Paddington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,circle,940GZZLUPAC,940GZZLUERC,Paddington Underground Station,Edgware Road (Circle Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPM,940GZZLUUPB,Upminster Underground Station,Upminster Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPB,940GZZLUHCH,Upminster Bridge Underground Station,Hornchurch Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUHCH,940GZZLUEPK,Hornchurch Underground Station,Elm Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEPK,940GZZLUDGE,Elm Park Underground Station,Dagenham East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUDGE,940GZZLUDGY,Dagenham East Underground Station,Dagenham Heathway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUDGY,940GZZLUBEC,Dagenham Heathway Underground Station,Becontree Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBEC,940GZZLUUPY,Becontree Underground Station,Upney Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPY,940GZZLUBKG,Upney Underground Station,Barking Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBKG,940GZZLUEHM,Barking Underground Station,East Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEHM,940GZZLUUPK,East Ham Underground Station,Upton Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPK,940GZZLUPLW,Upton Park Underground Station,Plaistow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPLW,940GZZLUWHM,Plaistow Underground Station,West Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWHM,940GZZLUBBB,West Ham Underground Station,Bromley-by-Bow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBBB,940GZZLUBWR,Bromley-by-Bow Underground Station,Bow Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBWR,940GZZLUMED,Bow Road Underground Station,Mile End Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUMED,940GZZLUSGN,Mile End Underground Station,Stepney Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSGN,940GZZLUWPL,Stepney Green Underground Station,Whitechapel Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWPL,940GZZLUADE,Whitechapel Underground Station,Aldgate East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUADE,940GZZLUTWH,Aldgate East Underground Station,Tower Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTWH,940GZZLUMMT,Tower Hill Underground Station,Monument Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUMMT,940GZZLUCST,Monument Underground Station,Cannon Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUCST,940GZZLUMSH,Cannon Street Underground Station,Mansion House Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUMSH,940GZZLUBKF,Mansion House Underground Station,Blackfriars Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBKF,940GZZLUTMP,Blackfriars Underground Station,Temple Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTMP,940GZZLUEMB,Temple Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEMB,940GZZLUWSM,Embankment Underground Station,Westminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWSM,940GZZLUSJP,Westminster Underground Station,St. James's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSJP,940GZZLUVIC,St. James's Park Underground Station,Victoria Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUVIC,940GZZLUSSQ,Victoria Underground Station,Sloane Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSSQ,940GZZLUSKS,Sloane Square Underground Station,South Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSKS,940GZZLUGTR,South Kensington Underground Station,Gloucester Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUGTR,940GZZLUECT,Gloucester Road Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECT,940GZZLUWKN,Earl's Court Underground Station,West Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWKN,940GZZLUBSC,West Kensington Underground Station,Barons Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBSC,940GZZLUHSD,Barons Court Underground Station,Hammersmith (Dist&Picc Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUHSD,940GZZLURVP,Hammersmith (Dist&Picc Line) Underground Station,Ravenscourt Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLURVP,940GZZLUSFB,Ravenscourt Park Underground Station,Stamford Brook Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSFB,940GZZLUTNG,Stamford Brook Underground Station,Turnham Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTNG,940GZZLUCWP,Turnham Green Underground Station,Chiswick Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUCWP,940GZZLUACT,Chiswick Park Underground Station,Acton Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUACT,940GZZLUECM,Acton Town Underground Station,Ealing Common Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECM,940GZZLUEBY,Ealing Common Underground Station,Ealing Broadway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEBY,940GZZLUECM,Ealing Broadway Underground Station,Ealing Common Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECM,940GZZLUACT,Ealing Common Underground Station,Acton Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUACT,940GZZLUCWP,Acton Town Underground Station,Chiswick Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUCWP,940GZZLUTNG,Chiswick Park Underground Station,Turnham Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTNG,940GZZLUSFB,Turnham Green Underground Station,Stamford Brook Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSFB,940GZZLURVP,Stamford Brook Underground Station,Ravenscourt Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLURVP,940GZZLUHSD,Ravenscourt Park Underground Station,Hammersmith (Dist&Picc Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUHSD,940GZZLUBSC,Hammersmith (Dist&Picc Line) Underground Station,Barons Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBSC,940GZZLUWKN,Barons Court Underground Station,West Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWKN,940GZZLUECT,West Kensington Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECT,940GZZLUGTR,Earl's Court Underground Station,Gloucester Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUGTR,940GZZLUSKS,Gloucester Road Underground Station,South Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSKS,940GZZLUSSQ,South Kensington Underground Station,Sloane Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSSQ,940GZZLUVIC,Sloane Square Underground Station,Victoria Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUVIC,940GZZLUSJP,Victoria Underground Station,St. James's Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSJP,940GZZLUWSM,St. James's Park Underground Station,Westminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWSM,940GZZLUEMB,Westminster Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEMB,940GZZLUTMP,Embankment Underground Station,Temple Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTMP,940GZZLUBKF,Temple Underground Station,Blackfriars Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBKF,940GZZLUMSH,Blackfriars Underground Station,Mansion House Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUMSH,940GZZLUCST,Mansion House Underground Station,Cannon Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUCST,940GZZLUMMT,Cannon Street Underground Station,Monument Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUMMT,940GZZLUTWH,Monument Underground Station,Tower Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTWH,940GZZLUADE,Tower Hill Underground Station,Aldgate East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUADE,940GZZLUWPL,Aldgate East Underground Station,Whitechapel Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWPL,940GZZLUSGN,Whitechapel Underground Station,Stepney Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSGN,940GZZLUMED,Stepney Green Underground Station,Mile End Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUMED,940GZZLUBWR,Mile End Underground Station,Bow Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBWR,940GZZLUBBB,Bow Road Underground Station,Bromley-by-Bow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBBB,940GZZLUWHM,Bromley-by-Bow Underground Station,West Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWHM,940GZZLUPLW,West Ham Underground Station,Plaistow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPLW,940GZZLUUPK,Plaistow Underground Station,Upton Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPK,940GZZLUEHM,Upton Park Underground Station,East Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEHM,940GZZLUBKG,East Ham Underground Station,Barking Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBKG,940GZZLUUPY,Barking Underground Station,Upney Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPY,940GZZLUBEC,Upney Underground Station,Becontree Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBEC,940GZZLUDGY,Becontree Underground Station,Dagenham Heathway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUDGY,940GZZLUDGE,Dagenham Heathway Underground Station,Dagenham East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUDGE,940GZZLUEPK,Dagenham East Underground Station,Elm Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEPK,940GZZLUHCH,Elm Park Underground Station,Hornchurch Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUHCH,940GZZLUUPB,Hornchurch Underground Station,Upminster Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUUPB,940GZZLUUPM,Upminster Bridge Underground Station,Upminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUTNG,940GZZLUGBY,Turnham Green Underground Station,Gunnersbury Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUGBY,940GZZLUKWG,Gunnersbury Underground Station,Kew Gardens Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUKWG,940GZZLURMD,Kew Gardens Underground Station,Richmond Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLURMD,940GZZLUKWG,Richmond Underground Station,Kew Gardens Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUKWG,940GZZLUGBY,Kew Gardens Underground Station,Gunnersbury Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUGBY,940GZZLUTNG,Gunnersbury Underground Station,Turnham Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECT,940GZZLUWBN,Earl's Court Underground Station,West Brompton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWBN,940GZZLUFBY,West Brompton Underground Station,Fulham Broadway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUFBY,940GZZLUPSG,Fulham Broadway Underground Station,Parsons Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPSG,940GZZLUPYB,Parsons Green Underground Station,Putney Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPYB,940GZZLUEPY,Putney Bridge Underground Station,East Putney Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEPY,940GZZLUSFS,East Putney Underground Station,Southfields Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSFS,940GZZLUWIP,Southfields Underground Station,Wimbledon Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWIP,940GZZLUWIM,Wimbledon Park Underground Station,Wimbledon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWIM,940GZZLUWIP,Wimbledon Underground Station,Wimbledon Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWIP,940GZZLUSFS,Wimbledon Park Underground Station,Southfields Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUSFS,940GZZLUEPY,Southfields Underground Station,East Putney Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUEPY,940GZZLUPYB,East Putney Underground Station,Putney Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPYB,940GZZLUPSG,Putney Bridge Underground Station,Parsons Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPSG,940GZZLUFBY,Parsons Green Underground Station,Fulham Broadway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUFBY,940GZZLUWBN,Fulham Broadway Underground Station,West Brompton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUWBN,940GZZLUECT,West Brompton Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUERC,940GZZLUPAC,Edgware Road (Circle Line) Underground Station,Paddington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPAC,940GZZLUBWT,Paddington Underground Station,Bayswater Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBWT,940GZZLUNHG,Bayswater Underground Station,Notting Hill Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUNHG,940GZZLUHSK,Notting Hill Gate Underground Station,High Street Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUHSK,940GZZLUECT,High Street Kensington Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECT,940GZZLUHSK,Earl's Court Underground Station,High Street Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUHSK,940GZZLUNHG,High Street Kensington Underground Station,Notting Hill Gate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUNHG,940GZZLUBWT,Notting Hill Gate Underground Station,Bayswater Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUBWT,940GZZLUPAC,Bayswater Underground Station,Paddington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUPAC,940GZZLUERC,Paddington Underground Station,Edgware Road (Circle Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUECT,940GZZLUKOY,Earl's Court Underground Station,Kensington (Olympia) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,district,940GZZLUKOY,940GZZLUECT,Kensington (Olympia) Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBKG,940GZZLUEHM,Barking Underground Station,East Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUEHM,940GZZLUUPK,East Ham Underground Station,Upton Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUUPK,940GZZLUPLW,Upton Park Underground Station,Plaistow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUPLW,940GZZLUWHM,Plaistow Underground Station,West Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWHM,940GZZLUBBB,West Ham Underground Station,Bromley-by-Bow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBBB,940GZZLUBWR,Bromley-by-Bow Underground Station,Bow Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBWR,940GZZLUMED,Bow Road Underground Station,Mile End Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUMED,940GZZLUSGN,Mile End Underground Station,Stepney Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUSGN,940GZZLUWPL,Stepney Green Underground Station,Whitechapel Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWPL,940GZZLUADE,Whitechapel Underground Station,Aldgate East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUADE,940GZZLULVT,Aldgate East Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLULVT,940GZZLUMGT,Liverpool Street Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUMGT,940GZZLUBBN,Moorgate Underground Station,Barbican Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBBN,940GZZLUFCN,Barbican Underground Station,Farringdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUFCN,940GZZLUKSX,Farringdon Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUKSX,940GZZLUESQ,King's Cross St. Pancras Underground Station,Euston Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUESQ,940GZZLUGPS,Euston Square Underground Station,Great Portland Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUGPS,940GZZLUBST,Great Portland Street Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBST,940GZZLUERC,Baker Street Underground Station,Edgware Road (Circle Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUERC,940GZZLUPAH,Edgware Road (Circle Line) Underground Station,Paddington (H&C Line)-Underground,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUPAH,940GZZLURYO,Paddington (H&C Line)-Underground,Royal Oak Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLURYO,940GZZLUWSP,Royal Oak Underground Station,Westbourne Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWSP,940GZZLULAD,Westbourne Park Underground Station,Ladbroke Grove Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLULAD,940GZZLULRD,Ladbroke Grove Underground Station,Latimer Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLULRD,940GZZLUWLA,Latimer Road Underground Station,Wood Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWLA,940GZZLUSBM,Wood Lane Underground Station,Shepherd's Bush Market Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUSBM,940GZZLUGHK,Shepherd's Bush Market Underground Station,Goldhawk Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUGHK,940GZZLUHSC,Goldhawk Road Underground Station,Hammersmith (H&C Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUHSC,940GZZLUGHK,Hammersmith (H&C Line) Underground Station,Goldhawk Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUGHK,940GZZLUSBM,Goldhawk Road Underground Station,Shepherd's Bush Market Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUSBM,940GZZLUWLA,Shepherd's Bush Market Underground Station,Wood Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWLA,940GZZLULRD,Wood Lane Underground Station,Latimer Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLULRD,940GZZLULAD,Latimer Road Underground Station,Ladbroke Grove Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLULAD,940GZZLUWSP,Ladbroke Grove Underground Station,Westbourne Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWSP,940GZZLURYO,Westbourne Park Underground Station,Royal Oak Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLURYO,940GZZLUPAH,Royal Oak Underground Station,Paddington (H&C Line)-Underground,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUPAH,940GZZLUERC,Paddington (H&C Line)-Underground,Edgware Road (Circle Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUERC,940GZZLUBST,Edgware Road (Circle Line) Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBST,940GZZLUGPS,Baker Street Underground Station,Great Portland Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUGPS,940GZZLUESQ,Great Portland Street Underground Station,Euston Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUESQ,940GZZLUKSX,Euston Square Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUKSX,940GZZLUFCN,King's Cross St. Pancras Underground Station,Farringdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUFCN,940GZZLUBBN,Farringdon Underground Station,Barbican Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBBN,940GZZLUMGT,Barbican Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUMGT,940GZZLULVT,Moorgate Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLULVT,940GZZLUADE,Liverpool Street Underground Station,Aldgate East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUADE,940GZZLUWPL,Aldgate East Underground Station,Whitechapel Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWPL,940GZZLUSGN,Whitechapel Underground Station,Stepney Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUSGN,940GZZLUMED,Stepney Green Underground Station,Mile End Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUMED,940GZZLUBWR,Mile End Underground Station,Bow Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBWR,940GZZLUBBB,Bow Road Underground Station,Bromley-by-Bow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUBBB,940GZZLUWHM,Bromley-by-Bow Underground Station,West Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUWHM,940GZZLUPLW,West Ham Underground Station,Plaistow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUPLW,940GZZLUUPK,Plaistow Underground Station,Upton Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUUPK,940GZZLUEHM,Upton Park Underground Station,East Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,hammersmith-city,940GZZLUEHM,940GZZLUBKG,East Ham Underground Station,Barking Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSTD,940GZZLUWHM,Stratford Underground Station,West Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWHM,940GZZLUCGT,West Ham Underground Station,Canning Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCGT,940GZZLUNGW,Canning Town Underground Station,North Greenwich Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUNGW,940GZZLUCYF,North Greenwich Underground Station,Canary Wharf Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCYF,940GZZLUCWR,Canary Wharf Underground Station,Canada Water Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCWR,940GZZLUBMY,Canada Water Underground Station,Bermondsey Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUBMY,940GZZLULNB,Bermondsey Underground Station,London Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLULNB,940GZZLUSWK,London Bridge Underground Station,Southwark Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSWK,940GZZLUWLO,Southwark Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWLO,940GZZLUWSM,Waterloo Underground Station,Westminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWSM,940GZZLUGPK,Westminster Underground Station,Green Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUGPK,940GZZLUBND,Green Park Underground Station,Bond Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUBND,940GZZLUBST,Bond Street Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUBST,940GZZLUSJW,Baker Street Underground Station,St. John's Wood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSJW,940GZZLUSWC,St. John's Wood Underground Station,Swiss Cottage Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSWC,940GZZLUFYR,Swiss Cottage Underground Station,Finchley Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUFYR,940GZZLUWHP,Finchley Road Underground Station,West Hampstead Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWHP,940GZZLUKBN,West Hampstead Underground Station,Kilburn Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUKBN,940GZZLUWIG,Kilburn Underground Station,Willesden Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWIG,940GZZLUDOH,Willesden Green Underground Station,Dollis Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUDOH,940GZZLUNDN,Dollis Hill Underground Station,Neasden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUNDN,940GZZLUWYP,Neasden Underground Station,Wembley Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWYP,940GZZLUKBY,Wembley Park Underground Station,Kingsbury Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUKBY,940GZZLUQBY,Kingsbury Underground Station,Queensbury Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUQBY,940GZZLUCPK,Queensbury Underground Station,Canons Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCPK,940GZZLUSTM,Canons Park Underground Station,Stanmore Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSTM,940GZZLUCPK,Stanmore Underground Station,Canons Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCPK,940GZZLUQBY,Canons Park Underground Station,Queensbury Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUQBY,940GZZLUKBY,Queensbury Underground Station,Kingsbury Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUKBY,940GZZLUWYP,Kingsbury Underground Station,Wembley Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWYP,940GZZLUNDN,Wembley Park Underground Station,Neasden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUNDN,940GZZLUDOH,Neasden Underground Station,Dollis Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUDOH,940GZZLUWIG,Dollis Hill Underground Station,Willesden Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWIG,940GZZLUKBN,Willesden Green Underground Station,Kilburn Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUKBN,940GZZLUWHP,Kilburn Underground Station,West Hampstead Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWHP,940GZZLUFYR,West Hampstead Underground Station,Finchley Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUFYR,940GZZLUSWC,Finchley Road Underground Station,Swiss Cottage Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSWC,940GZZLUSJW,Swiss Cottage Underground Station,St. John's Wood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSJW,940GZZLUBST,St. John's Wood Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUBST,940GZZLUBND,Baker Street Underground Station,Bond Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUBND,940GZZLUGPK,Bond Street Underground Station,Green Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUGPK,940GZZLUWSM,Green Park Underground Station,Westminster Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWSM,940GZZLUWLO,Westminster Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWLO,940GZZLUSWK,Waterloo Underground Station,Southwark Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUSWK,940GZZLULNB,Southwark Underground Station,London Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLULNB,940GZZLUBMY,London Bridge Underground Station,Bermondsey Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUBMY,940GZZLUCWR,Bermondsey Underground Station,Canada Water Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCWR,940GZZLUCYF,Canada Water Underground Station,Canary Wharf Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCYF,940GZZLUNGW,Canary Wharf Underground Station,North Greenwich Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUNGW,940GZZLUCGT,North Greenwich Underground Station,Canning Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUCGT,940GZZLUWHM,Canning Town Underground Station,West Ham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,jubilee,940GZZLUWHM,940GZZLUSTD,West Ham Underground Station,Stratford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUAMS,940GZZLUCAL,Amersham Underground Station,Chalfont & Latimer Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCAL,940GZZLUCYD,Chalfont & Latimer Underground Station,Chorleywood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCYD,940GZZLURKW,Chorleywood Underground Station,Rickmansworth Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURKW,940GZZLUMPK,Rickmansworth Underground Station,Moor Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUMPK,940GZZLUNOW,Moor Park Underground Station,Northwood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNOW,940GZZLUNWH,Northwood Underground Station,Northwood Hills Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNWH,940GZZLUPNR,Northwood Hills Underground Station,Pinner Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUPNR,940GZZLUNHA,Pinner Underground Station,North Harrow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNHA,940GZZLUHOH,North Harrow Underground Station,Harrow-on-the-Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUHOH,940GZZLUNKP,Harrow-on-the-Hill Underground Station,Northwick Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNKP,940GZZLUPRD,Northwick Park Underground Station,Preston Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUPRD,940GZZLUWYP,Preston Road Underground Station,Wembley Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUFYR,940GZZLUBST,Finchley Road Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUBST,940GZZLUGPS,Baker Street Underground Station,Great Portland Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUGPS,940GZZLUESQ,Great Portland Street Underground Station,Euston Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUESQ,940GZZLUKSX,Euston Square Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUKSX,940GZZLUFCN,King's Cross St. Pancras Underground Station,Farringdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUFCN,940GZZLUBBN,Farringdon Underground Station,Barbican Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUBBN,940GZZLUMGT,Barbican Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUMGT,940GZZLULVT,Moorgate Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLULVT,940GZZLUALD,Liverpool Street Underground Station,Aldgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWYP,940GZZLUWIG,Wembley Park Underground Station,Willesden Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWIG,940GZZLUFYR,Willesden Green Underground Station,Finchley Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUALD,940GZZLULVT,Aldgate Underground Station,Liverpool Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLULVT,940GZZLUMGT,Liverpool Street Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUMGT,940GZZLUBBN,Moorgate Underground Station,Barbican Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUBBN,940GZZLUFCN,Barbican Underground Station,Farringdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUFCN,940GZZLUKSX,Farringdon Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUKSX,940GZZLUESQ,King's Cross St. Pancras Underground Station,Euston Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUESQ,940GZZLUGPS,Euston Square Underground Station,Great Portland Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUGPS,940GZZLUBST,Great Portland Street Underground Station,Baker Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUBST,940GZZLUFYR,Baker Street Underground Station,Finchley Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUFYR,940GZZLUWYP,Finchley Road Underground Station,Wembley Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWYP,940GZZLUPRD,Wembley Park Underground Station,Preston Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUPRD,940GZZLUNKP,Preston Road Underground Station,Northwick Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNKP,940GZZLUHOH,Northwick Park Underground Station,Harrow-on-the-Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUHOH,940GZZLUNHA,Harrow-on-the-Hill Underground Station,North Harrow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNHA,940GZZLUPNR,North Harrow Underground Station,Pinner Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUPNR,940GZZLUNWH,Pinner Underground Station,Northwood Hills Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNWH,940GZZLUNOW,Northwood Hills Underground Station,Northwood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUNOW,940GZZLUMPK,Northwood Underground Station,Moor Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUMPK,940GZZLURKW,Moor Park Underground Station,Rickmansworth Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURKW,940GZZLUCYD,Rickmansworth Underground Station,Chorleywood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCYD,940GZZLUCAL,Chorleywood Underground Station,Chalfont & Latimer Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCAL,940GZZLUCSM,Chalfont & Latimer Underground Station,Chesham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCAL,940GZZLUAMS,Chalfont & Latimer Underground Station,Amersham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWYP,940GZZLUFYR,Wembley Park Underground Station,Finchley Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCSM,940GZZLUCAL,Chesham Underground Station,Chalfont & Latimer Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUHOH,940GZZLUWHW,Harrow-on-the-Hill Underground Station,West Harrow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWHW,940GZZLURYL,West Harrow Underground Station,Rayners Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURYL,940GZZLUEAE,Rayners Lane Underground Station,Eastcote Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUEAE,940GZZLURSM,Eastcote Underground Station,Ruislip Manor Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURSM,940GZZLURSP,Ruislip Manor Underground Station,Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURSP,940GZZLUICK,Ruislip Underground Station,Ickenham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUICK,940GZZLUHGD,Ickenham Underground Station,Hillingdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUHGD,940GZZLUUXB,Hillingdon Underground Station,Uxbridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUUXB,940GZZLUHGD,Uxbridge Underground Station,Hillingdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUHGD,940GZZLUICK,Hillingdon Underground Station,Ickenham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUICK,940GZZLURSP,Ickenham Underground Station,Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURSP,940GZZLURSM,Ruislip Underground Station,Ruislip Manor Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURSM,940GZZLUEAE,Ruislip Manor Underground Station,Eastcote Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUEAE,940GZZLURYL,Eastcote Underground Station,Rayners Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLURYL,940GZZLUWHW,Rayners Lane Underground Station,West Harrow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWHW,940GZZLUHOH,West Harrow Underground Station,Harrow-on-the-Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUMPK,940GZZLUCXY,Moor Park Underground Station,Croxley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCXY,940GZZLUWAF,Croxley Underground Station,Watford Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUWAF,940GZZLUCXY,Watford Underground Station,Croxley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,metropolitan,940GZZLUCXY,940GZZLUMPK,Croxley Underground Station,Moor Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHBT,940GZZLUTAW,High Barnet Underground Station,Totteridge & Whetstone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTAW,940GZZLUWOP,Totteridge & Whetstone Underground Station,Woodside Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWOP,940GZZLUWFN,Woodside Park Underground Station,West Finchley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWFN,940GZZLUFYC,West Finchley Underground Station,Finchley Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUFYC,940GZZLUEFY,Finchley Central Underground Station,East Finchley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEFY,940GZZLUHGT,East Finchley Underground Station,Highgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHGT,940GZZLUACY,Highgate Underground Station,Archway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUACY,940GZZLUTFP,Archway Underground Station,Tufnell Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTFP,940GZZLUKSH,Tufnell Park Underground Station,Kentish Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKSH,940GZZLUCTN,Kentish Town Underground Station,Camden Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCTN,940GZZLUMTC,Camden Town Underground Station,Mornington Crescent Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUMTC,940GZZLUEUS,Mornington Crescent Underground Station,Euston Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEUS,940GZZLUWRR,Euston Underground Station,Warren Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWRR,940GZZLUGDG,Warren Street Underground Station,Goodge Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUGDG,940GZZLUTCR,Goodge Street Underground Station,Tottenham Court Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTCR,940GZZLULSQ,Tottenham Court Road Underground Station,Leicester Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLULSQ,940GZZLUCHX,Leicester Square Underground Station,Charing Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCHX,940GZZLUEMB,Charing Cross Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEMB,940GZZLUWLO,Embankment Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWLO,940GZZLUKNG,Waterloo Underground Station,Kennington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKNG,940GZZLUOVL,Kennington Underground Station,Oval Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUOVL,940GZZLUSKW,Oval Underground Station,Stockwell Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUSKW,940GZZLUCPN,Stockwell Underground Station,Clapham North Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCPN,940GZZLUCPC,Clapham North Underground Station,Clapham Common Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCPC,940GZZLUCPS,Clapham Common Underground Station,Clapham South Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCPS,940GZZLUBLM,Clapham South Underground Station,Balham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBLM,940GZZLUTBC,Balham Underground Station,Tooting Bec Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTBC,940GZZLUTBY,Tooting Bec Underground Station,Tooting Broadway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTBY,940GZZLUCSD,Tooting Broadway Underground Station,Colliers Wood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCSD,940GZZLUSWN,Colliers Wood Underground Station,South Wimbledon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUSWN,940GZZLUMDN,South Wimbledon Underground Station,Morden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCTN,940GZZLUEUS,Camden Town Underground Station,Euston Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEUS,940GZZLUKSX,Euston Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKSX,940GZZLUAGL,King's Cross St. Pancras Underground Station,Angel Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUAGL,940GZZLUODS,Angel Underground Station,Old Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUODS,940GZZLUMGT,Old Street Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUMGT,940GZZLUBNK,Moorgate Underground Station,Bank Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBNK,940GZZLULNB,Bank Underground Station,London Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLULNB,940GZZLUBOR,London Bridge Underground Station,Borough Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBOR,940GZZLUEAC,Borough Underground Station,Elephant & Castle Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEAC,940GZZLUKNG,Elephant & Castle Underground Station,Kennington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUMDN,940GZZLUSWN,Morden Underground Station,South Wimbledon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUSWN,940GZZLUCSD,South Wimbledon Underground Station,Colliers Wood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCSD,940GZZLUTBY,Colliers Wood Underground Station,Tooting Broadway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTBY,940GZZLUTBC,Tooting Broadway Underground Station,Tooting Bec Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTBC,940GZZLUBLM,Tooting Bec Underground Station,Balham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBLM,940GZZLUCPS,Balham Underground Station,Clapham South Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCPS,940GZZLUCPC,Clapham South Underground Station,Clapham Common Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCPC,940GZZLUCPN,Clapham Common Underground Station,Clapham North Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCPN,940GZZLUSKW,Clapham North Underground Station,Stockwell Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUSKW,940GZZLUOVL,Stockwell Underground Station,Oval Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUOVL,940GZZLUKNG,Oval Underground Station,Kennington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKNG,940GZZLUWLO,Kennington Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWLO,940GZZLUEMB,Waterloo Underground Station,Embankment Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEMB,940GZZLUCHX,Embankment Underground Station,Charing Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCHX,940GZZLULSQ,Charing Cross Underground Station,Leicester Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLULSQ,940GZZLUTCR,Leicester Square Underground Station,Tottenham Court Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTCR,940GZZLUGDG,Tottenham Court Road Underground Station,Goodge Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUGDG,940GZZLUWRR,Goodge Street Underground Station,Warren Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWRR,940GZZLUEUS,Warren Street Underground Station,Euston Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEUS,940GZZLUMTC,Euston Underground Station,Mornington Crescent Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUMTC,940GZZLUCTN,Mornington Crescent Underground Station,Camden Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCTN,940GZZLUKSH,Camden Town Underground Station,Kentish Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKSH,940GZZLUTFP,Kentish Town Underground Station,Tufnell Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTFP,940GZZLUACY,Tufnell Park Underground Station,Archway Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUACY,940GZZLUHGT,Archway Underground Station,Highgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHGT,940GZZLUEFY,Highgate Underground Station,East Finchley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEFY,940GZZLUFYC,East Finchley Underground Station,Finchley Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUFYC,940GZZLUWFN,Finchley Central Underground Station,West Finchley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWFN,940GZZLUWOP,West Finchley Underground Station,Woodside Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUWOP,940GZZLUTAW,Woodside Park Underground Station,Totteridge & Whetstone Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUTAW,940GZZLUHBT,Totteridge & Whetstone Underground Station,High Barnet Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKNG,940GZZLUEAC,Kennington Underground Station,Elephant & Castle Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEAC,940GZZLUBOR,Elephant & Castle Underground Station,Borough Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBOR,940GZZLULNB,Borough Underground Station,London Bridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLULNB,940GZZLUBNK,London Bridge Underground Station,Bank Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBNK,940GZZLUMGT,Bank Underground Station,Moorgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUMGT,940GZZLUODS,Moorgate Underground Station,Old Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUODS,940GZZLUAGL,Old Street Underground Station,Angel Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUAGL,940GZZLUKSX,Angel Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKSX,940GZZLUEUS,King's Cross St. Pancras Underground Station,Euston Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEUS,940GZZLUCTN,Euston Underground Station,Camden Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUEGW,940GZZLUBTK,Edgware Underground Station,Burnt Oak Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBTK,940GZZLUCND,Burnt Oak Underground Station,Colindale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCND,940GZZLUHCL,Colindale Underground Station,Hendon Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHCL,940GZZLUBTX,Hendon Central Underground Station,Brent Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBTX,940GZZLUGGN,Brent Cross Underground Station,Golders Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUGGN,940GZZLUHTD,Golders Green Underground Station,Hampstead Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHTD,940GZZLUBZP,Hampstead Underground Station,Belsize Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBZP,940GZZLUCFM,Belsize Park Underground Station,Chalk Farm Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCFM,940GZZLUCTN,Chalk Farm Underground Station,Camden Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCTN,940GZZLUCFM,Camden Town Underground Station,Chalk Farm Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCFM,940GZZLUBZP,Chalk Farm Underground Station,Belsize Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBZP,940GZZLUHTD,Belsize Park Underground Station,Hampstead Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHTD,940GZZLUGGN,Hampstead Underground Station,Golders Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUGGN,940GZZLUBTX,Golders Green Underground Station,Brent Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBTX,940GZZLUHCL,Brent Cross Underground Station,Hendon Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUHCL,940GZZLUCND,Hendon Central Underground Station,Colindale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUCND,940GZZLUBTK,Colindale Underground Station,Burnt Oak Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUBTK,940GZZLUEGW,Burnt Oak Underground Station,Edgware Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUMHL,940GZZLUFYC,Mill Hill East Underground Station,Finchley Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUFYC,940GZZLUMHL,Finchley Central Underground Station,Mill Hill East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZLUKNG,940GZZNEUGST,Kennington Underground Station,Nine Elms Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZNEUGST,940GZZBPSUST,Nine Elms Underground Station,Battersea Power Station Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZBPSUST,940GZZNEUGST,Battersea Power Station Underground Station,Nine Elms Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,northern,940GZZNEUGST,940GZZLUKNG,Nine Elms Underground Station,Kennington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUCKS,940GZZLUOAK,Cockfosters Underground Station,Oakwood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUOAK,940GZZLUSGT,Oakwood Underground Station,Southgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSGT,940GZZLUASG,Southgate Underground Station,Arnos Grove Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUASG,940GZZLUBDS,Arnos Grove Underground Station,Bounds Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUBDS,940GZZLUWOG,Bounds Green Underground Station,Wood Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUWOG,940GZZLUTPN,Wood Green Underground Station,Turnpike Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUTPN,940GZZLUMRH,Turnpike Lane Underground Station,Manor House Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUMRH,940GZZLUFPK,Manor House Underground Station,Finsbury Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUFPK,940GZZLUASL,Finsbury Park Underground Station,Arsenal Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUASL,940GZZLUHWY,Arsenal Underground Station,Holloway Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWY,940GZZLUCAR,Holloway Road Underground Station,Caledonian Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUCAR,940GZZLUKSX,Caledonian Road Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUKSX,940GZZLURSQ,King's Cross St. Pancras Underground Station,Russell Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURSQ,940GZZLUHBN,Russell Square Underground Station,Holborn Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHBN,940GZZLUCGN,Holborn Underground Station,Covent Garden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUCGN,940GZZLULSQ,Covent Garden Underground Station,Leicester Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLULSQ,940GZZLUPCC,Leicester Square Underground Station,Piccadilly Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUPCC,940GZZLUGPK,Piccadilly Circus Underground Station,Green Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUGPK,940GZZLUHPC,Green Park Underground Station,Hyde Park Corner Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHPC,940GZZLUKNB,Hyde Park Corner Underground Station,Knightsbridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUKNB,940GZZLUSKS,Knightsbridge Underground Station,South Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSKS,940GZZLUGTR,South Kensington Underground Station,Gloucester Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUGTR,940GZZLUECT,Gloucester Road Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUECT,940GZZLUBSC,Earl's Court Underground Station,Barons Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUBSC,940GZZLUHSD,Barons Court Underground Station,Hammersmith (Dist&Picc Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHSD,940GZZLUTNG,Hammersmith (Dist&Picc Line) Underground Station,Turnham Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUTNG,940GZZLUACT,Turnham Green Underground Station,Acton Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUACT,940GZZLUECM,Acton Town Underground Station,Ealing Common Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUECM,940GZZLUNEN,Ealing Common Underground Station,North Ealing Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUNEN,940GZZLUPKR,North Ealing Underground Station,Park Royal Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUPKR,940GZZLUALP,Park Royal Underground Station,Alperton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUALP,940GZZLUSUT,Alperton Underground Station,Sudbury Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSUT,940GZZLUSUH,Sudbury Town Underground Station,Sudbury Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSUH,940GZZLUSHH,Sudbury Hill Underground Station,South Harrow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSHH,940GZZLURYL,South Harrow Underground Station,Rayners Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURYL,940GZZLUEAE,Rayners Lane Underground Station,Eastcote Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUEAE,940GZZLURSM,Eastcote Underground Station,Ruislip Manor Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURSM,940GZZLURSP,Ruislip Manor Underground Station,Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURSP,940GZZLUICK,Ruislip Underground Station,Ickenham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUICK,940GZZLUHGD,Ickenham Underground Station,Hillingdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHGD,940GZZLUUXB,Hillingdon Underground Station,Uxbridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUUXB,940GZZLUHGD,Uxbridge Underground Station,Hillingdon Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHGD,940GZZLUICK,Hillingdon Underground Station,Ickenham Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUICK,940GZZLURSP,Ickenham Underground Station,Ruislip Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURSP,940GZZLURSM,Ruislip Underground Station,Ruislip Manor Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURSM,940GZZLUEAE,Ruislip Manor Underground Station,Eastcote Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUEAE,940GZZLURYL,Eastcote Underground Station,Rayners Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURYL,940GZZLUSHH,Rayners Lane Underground Station,South Harrow Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSHH,940GZZLUSUH,South Harrow Underground Station,Sudbury Hill Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSUH,940GZZLUSUT,Sudbury Hill Underground Station,Sudbury Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSUT,940GZZLUALP,Sudbury Town Underground Station,Alperton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUALP,940GZZLUPKR,Alperton Underground Station,Park Royal Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUPKR,940GZZLUNEN,Park Royal Underground Station,North Ealing Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUNEN,940GZZLUECM,North Ealing Underground Station,Ealing Common Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUECM,940GZZLUACT,Ealing Common Underground Station,Acton Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUACT,940GZZLUTNG,Acton Town Underground Station,Turnham Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUTNG,940GZZLUHSD,Turnham Green Underground Station,Hammersmith (Dist&Picc Line) Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHSD,940GZZLUBSC,Hammersmith (Dist&Picc Line) Underground Station,Barons Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUBSC,940GZZLUECT,Barons Court Underground Station,Earl's Court Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUECT,940GZZLUGTR,Earl's Court Underground Station,Gloucester Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUGTR,940GZZLUSKS,Gloucester Road Underground Station,South Kensington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSKS,940GZZLUKNB,South Kensington Underground Station,Knightsbridge Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUKNB,940GZZLUHPC,Knightsbridge Underground Station,Hyde Park Corner Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHPC,940GZZLUGPK,Hyde Park Corner Underground Station,Green Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUGPK,940GZZLUPCC,Green Park Underground Station,Piccadilly Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUPCC,940GZZLULSQ,Piccadilly Circus Underground Station,Leicester Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLULSQ,940GZZLUCGN,Leicester Square Underground Station,Covent Garden Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUCGN,940GZZLUHBN,Covent Garden Underground Station,Holborn Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHBN,940GZZLURSQ,Holborn Underground Station,Russell Square Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLURSQ,940GZZLUKSX,Russell Square Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUKSX,940GZZLUCAR,King's Cross St. Pancras Underground Station,Caledonian Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUCAR,940GZZLUHWY,Caledonian Road Underground Station,Holloway Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWY,940GZZLUASL,Holloway Road Underground Station,Arsenal Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUASL,940GZZLUFPK,Arsenal Underground Station,Finsbury Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUFPK,940GZZLUMRH,Finsbury Park Underground Station,Manor House Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUMRH,940GZZLUTPN,Manor House Underground Station,Turnpike Lane Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUTPN,940GZZLUWOG,Turnpike Lane Underground Station,Wood Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUWOG,940GZZLUBDS,Wood Green Underground Station,Bounds Green Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUBDS,940GZZLUASG,Bounds Green Underground Station,Arnos Grove Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUASG,940GZZLUSGT,Arnos Grove Underground Station,Southgate Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSGT,940GZZLUOAK,Southgate Underground Station,Oakwood Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUOAK,940GZZLUCKS,Oakwood Underground Station,Cockfosters Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUACT,940GZZLUSEA,Acton Town Underground Station,South Ealing Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSEA,940GZZLUNFD,South Ealing Underground Station,Northfields Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUNFD,940GZZLUBOS,Northfields Underground Station,Boston Manor Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUBOS,940GZZLUOSY,Boston Manor Underground Station,Osterley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUOSY,940GZZLUHWE,Osterley Underground Station,Hounslow East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWE,940GZZLUHWC,Hounslow East Underground Station,Hounslow Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWC,940GZZLUHWT,Hounslow Central Underground Station,Hounslow West Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWT,940GZZLUHNX,Hounslow West Underground Station,Hatton Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHNX,940GZZLUHRC,Hatton Cross Underground Station,Heathrow Terminals 2 & 3 Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHRC,940GZZLUHR5,Heathrow Terminals 2 & 3 Underground Station,Heathrow Terminal 5 Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHR4,940GZZLUHRC,Heathrow Terminal 4 Underground Station,Heathrow Terminals 2 & 3 Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHRC,940GZZLUHNX,Heathrow Terminals 2 & 3 Underground Station,Hatton Cross Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHNX,940GZZLUHWT,Hatton Cross Underground Station,Hounslow West Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWT,940GZZLUHWC,Hounslow West Underground Station,Hounslow Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWC,940GZZLUHWE,Hounslow Central Underground Station,Hounslow East Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHWE,940GZZLUOSY,Hounslow East Underground Station,Osterley Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUOSY,940GZZLUBOS,Osterley Underground Station,Boston Manor Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUBOS,940GZZLUNFD,Boston Manor Underground Station,Northfields Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUNFD,940GZZLUSEA,Northfields Underground Station,South Ealing Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUSEA,940GZZLUACT,South Ealing Underground Station,Acton Town Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHR5,940GZZLUHRC,Heathrow Terminal 5 Underground Station,Heathrow Terminals 2 & 3 Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,piccadilly,940GZZLUHNX,940GZZLUHR4,Hatton Cross Underground Station,Heathrow Terminal 4 Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUWWL,940GZZLUBLR,Walthamstow Central Underground Station,Blackhorse Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUBLR,940GZZLUTMH,Blackhorse Road Underground Station,Tottenham Hale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUTMH,940GZZLUSVS,Tottenham Hale Underground Station,Seven Sisters Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUSVS,940GZZLUFPK,Seven Sisters Underground Station,Finsbury Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUFPK,940GZZLUHAI,Finsbury Park Underground Station,Highbury & Islington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUHAI,940GZZLUKSX,Highbury & Islington Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUKSX,940GZZLUEUS,King's Cross St. Pancras Underground Station,Euston Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUEUS,940GZZLUWRR,Euston Underground Station,Warren Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUWRR,940GZZLUOXC,Warren Street Underground Station,Oxford Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUOXC,940GZZLUGPK,Oxford Circus Underground Station,Green Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUGPK,940GZZLUVIC,Green Park Underground Station,Victoria Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUVIC,940GZZLUPCO,Victoria Underground Station,Pimlico Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUPCO,940GZZLUVXL,Pimlico Underground Station,Vauxhall Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUVXL,940GZZLUSKW,Vauxhall Underground Station,Stockwell Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUSKW,940GZZLUBXN,Stockwell Underground Station,Brixton Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUBXN,940GZZLUSKW,Brixton Underground Station,Stockwell Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUSKW,940GZZLUVXL,Stockwell Underground Station,Vauxhall Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUVXL,940GZZLUPCO,Vauxhall Underground Station,Pimlico Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUPCO,940GZZLUVIC,Pimlico Underground Station,Victoria Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUVIC,940GZZLUGPK,Victoria Underground Station,Green Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUGPK,940GZZLUOXC,Green Park Underground Station,Oxford Circus Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUOXC,940GZZLUWRR,Oxford Circus Underground Station,Warren Street Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUWRR,940GZZLUEUS,Warren Street Underground Station,Euston Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUEUS,940GZZLUKSX,Euston Underground Station,King's Cross St. Pancras Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUKSX,940GZZLUHAI,King's Cross St. Pancras Underground Station,Highbury & Islington Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUHAI,940GZZLUFPK,Highbury & Islington Underground Station,Finsbury Park Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUFPK,940GZZLUSVS,Finsbury Park Underground Station,Seven Sisters Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUSVS,940GZZLUTMH,Seven Sisters Underground Station,Tottenham Hale Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUTMH,940GZZLUBLR,Tottenham Hale Underground Station,Blackhorse Road Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,victoria,940GZZLUBLR,940GZZLUWWL,Blackhorse Road Underground Station,Walthamstow Central Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,waterloo-city,940GZZLUBNK,940GZZLUWLO,Bank Underground Station,Waterloo Underground Station,1.0,0.0,0.0,1.0,True
+tfl_tube,waterloo-city,940GZZLUWLO,940GZZLUBNK,Waterloo Underground Station,Bank Underground Station,1.0,0.0,0.0,1.0,True
