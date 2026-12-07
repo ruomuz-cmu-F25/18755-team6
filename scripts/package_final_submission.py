@@ -15,7 +15,7 @@ from zipfile import ZIP_DEFLATED,ZipFile
 from build_three_domain_evidence import extract
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"deliverables/final_submission_reviewed"
+OUT=ROOT/"deliverables/final_submission_main"
 REPORT=ROOT/"report/final"
 
 
@@ -34,7 +34,7 @@ def add_file(files,path):
 
 
 def main():
-    """Build deliverables/final_submission_reviewed/.
+    """Build deliverables/final_submission_main/.
 
     Outputs: team_6_final_report.pdf (copied from .codex-build/final_report, which
     must already exist from a local LaTeX build), team_6_final_report_source.zip,
@@ -54,13 +54,13 @@ def main():
     env=dict(python=sys.version,platform=platform.platform(),packages={name:importlib.metadata.version(name) for name in ["numpy","pandas","networkx","matplotlib","scipy","torch","openpyxl","pytest","psutil","threadpoolctl"]})
     (OUT/"environment_tested.json").write_text(json.dumps(env,indent=2),encoding="utf-8")
     files=set()
-    for dirname,extensions in [("src",{'.py'}),("scripts",{'.py','.mjs'}),("tests",{'.py'}),("configs",{'.json'}),("docs",{'.txt','.md'})]:
+    for dirname,extensions in [("src",{'.py'}),("scripts",{'.py','.mjs','.ps1','.js','.sh'}),("tests",{'.py'}),("configs",{'.json'}),("docs",{'.txt','.md'})]:
         for p in (ROOT/dirname).rglob("*"):
             if p.is_file() and p.suffix in extensions and not any(part in ("__pycache__",".pytest_cache") for part in p.parts):add_file(files,p)
     for name in ["README.md","README_SUBMISSION.txt","pyproject.toml","requirements.txt","requirements-transfer.txt",".gitattributes",".gitignore","data/SOURCES.md","report/IEEEtran.cls"]:
-        add_file(files,ROOT/name)
+        add_file(files,ROOT/name.replace(chr(92),"/"))
     for p in source_files:add_file(files,p)
-    for name in evidence["source_sha256"]:add_file(files,ROOT/name)
+    for name in evidence["source_sha256"]:add_file(files,ROOT/name.replace(chr(92),"/"))
     operational=ROOT/"outputs/conditional_recovery_memoryfix_v2/study"
     add_file(files,operational/"VALIDATION_COMPLETE.json")
     # Nine lightweight frozen weights are necessary for the strict empirical gate.
@@ -81,14 +81,14 @@ def main():
         if q.is_file() and q.suffix in (".csv",".json"):add_file(files,q)
     cp=json.loads((corridor/"protocol.json").read_text(encoding="utf-8"))
     for name in cp["frozen_weight_sha256"]:
-        q=ROOT/name;add_file(files,q);add_file(files,q.parent/"TRAINING_COMPLETE.json")
+        q=ROOT/name.replace(chr(92),"/");add_file(files,q);add_file(files,q.parent/"TRAINING_COMPLETE.json")
     for q in (ROOT/"deliverables/freight_corridor").iterdir():
         if q.is_file():add_file(files,q)
     # Independent airline summaries and raw tests preserve paired comparisons.
     for name in ["test_by_seed.csv","test_summary.csv","test_results.csv","test_paired.csv","protocol.json","TEST_COMPLETE.json","FROZEN_SELECTION.json"]:
         add_file(files,ROOT/"outputs/conditional_recovery_memoryfix_v2/study"/name)
     for name in ["data/processed/routes.csv","data/processed/tfl/tube_edges.csv","data/processed/2025_q2/t100_route_capacity.csv","data/processed/2025_q2/operational_date_split.json"]:
-        add_file(files,ROOT/name)
+        add_file(files,ROOT/name.replace(chr(92),"/"))
     for name in ["README.md","LICENSE","download_manifest.json","validation.json"]:
         add_file(files,ROOT/"data/raw/freight_glsn_2018"/name)
     # These completion markers document finished original runs, not checkpoint files.

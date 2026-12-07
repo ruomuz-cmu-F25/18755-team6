@@ -1,6 +1,10 @@
 TRANSNET -- TEAM 6 FINAL CODE AND DOCUMENTATION
 Ruomu Zhao and Sujie Yan | 18-755 Networks in the Real World
 
+The full current guide is README.md. Detailed algorithms, data structures and
+dependencies are documented in docs/CODE_GUIDE.md. This file is the compact
+submission entry point and is also included as README.txt in the code ZIP.
+
 1. WHAT THIS SUBMISSION CONTAINS
 Teacher-guided local topology routing and frozen transfer across U.S. airline,
 London Tube and freight shipping graphs; a separate common simulated-capacity

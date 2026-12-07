@@ -199,8 +199,10 @@ semi-gradient Q-learning with teacher cross-entropy weight 0.2.
   `destination`, `scheduled_departure`/`scheduled_arrival` in minutes, `seats`,
   `tail_number`, `cancelled`, `delay_minutes`), `PassengerRequest`, `Itinerary`
   and `TeacherSolution`.
-- `best_individual_itinerary`: earliest-arrival dynamic programming over
-  time-feasible connections (minimum connection 40 min, at most 3 legs).
+- `best_individual_itinerary`: dynamic programming over time-feasible connections
+  (minimum connection 40 min, at most 3 legs). Each airport/leg state retains its
+  earliest arrival; the returned itinerary maximizes service value minus journey
+  time and a 30-unit penalty for each connection.
 - `solve_global_teacher`: if every request's individual optimum fits the seat
   capacities, that assignment is exactly optimal, because the sum of individual
   optima bounds any joint assignment. Otherwise it calls

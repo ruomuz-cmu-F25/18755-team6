@@ -1,0 +1,216 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\graphicspath{{figures/}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Learning Robust Local Decisions Across\\Transportation Networks}
+
+\author{\IEEEauthorblockN{Ruomu Zhao}
+\IEEEauthorblockA{\textit{18-755, Team 6} \\
+\textit{Carnegie Mellon University}\\
+Mountain View, CA, USA}
+\and
+\IEEEauthorblockN{Yan Sujie}
+\IEEEauthorblockA{\textit{18-755, Team 6} \\
+\textit{Carnegie Mellon University}\\
+Pittsburgh, PA, USA}
+}
+
+\maketitle
+
+\begin{abstract}
+We study whether routing policies that rely only on local observations can remain robust under transportation-network disruptions and transfer across networks. A full-information teacher guides a local student. We build a U.S. airline network from 632k BTS flights (352 airports, 6,088 routes). It is sparse, small-world, and hub-dominated. Removing 15\% of airports by betweenness cuts reachability to 4\% (random: 64\%); a local student retains 83\% of teacher service under random but 11\% under targeted failures.
+\end{abstract}
+
+\begin{IEEEkeywords}
+transportation networks, network resilience, teacher-student learning, reinforcement learning, airline disruptions
+\end{IEEEkeywords}
+
+\section{Introduction}
+Transportation networks such as airline, rail, and freight systems are routinely hit by airport closures, weather, congestion, and capacity shortfalls. When a disruption occurs, information is incomplete and delayed: no single operator observes the whole multi-operator system in real time, and exact global re-optimization of a large network is slow. Operators and passengers therefore benefit from \emph{fast local policies} that make good routing decisions from what they can observe nearby.
+
+This project asks three questions:
+\begin{enumerate}
+\item Are there common structural and decision-making patterns across different transportation networks (passenger and freight)?
+\item Do these patterns generalize to unseen networks and disruption scenarios?
+\item Can a \emph{student} that only observes its local neighborhood learn robust routing strategies with guidance from a \emph{teacher} that observes the full network and disruption state?
+\end{enumerate}
+
+We represent every network as a directed, weighted graph with a shared edge-feature format, so that one policy can be trained on one network and evaluated on another. Milestone~1 builds and characterizes the first network, the U.S. domestic airline network, and runs preliminary disruption, recovery, and teacher-student experiments on it.
+
+\section{Prior Work}
+\textbf{Network robustness.} Albert \textit{et al.}~\cite{albert2000} showed that heterogeneous networks tolerate random failures but are fragile to targeted removal of hubs. We test this random-versus-targeted contrast on the airline graph and extend it from connectivity to routing performance.
+
+\textbf{Air-transport network structure.} Guimer\`a \textit{et al.}~\cite{guimera2005} found that the worldwide air network is small-world, with a truncated degree distribution and hubs whose centrality is not explained by degree alone. Our structural analysis follows this line. Following the guidance of Clauset \textit{et al.}~\cite{clauset2009} and Broido and Clauset~\cite{broido2019}, we test rather than assume scale-freeness.
+
+\textbf{Airline disruption management.} Operations research treats airline recovery as large optimization problems over aircraft, crew, and passengers~\cite{clausen2010}. Our teacher is a small instance of this approach: an exact passenger-reassignment integer program. Because such models are expensive at scale, we study whether a fast local policy can approximate them.
+
+\textbf{Teacher-student learning.} Knowledge distillation~\cite{hinton2015} trains a student to match a stronger teacher. \emph{Learning by cheating}~\cite{chen2019} uses a teacher with privileged information to supervise a student that sees only partial observations, which is the asymmetry we study. DAgger~\cite{ross2011} addresses the mismatch between teacher-visited and student-visited states, which we plan to adopt.
+
+\textbf{Graph learning.} Graph networks~\cite{battaglia2018} share parameters across nodes and edges and do not depend on node identities, which makes cross-network transfer possible in principle. Our student uses identity-free local edge features and a small message-passing network.
+
+\section{Approach}
+
+\subsection{Network Construction}
+\textbf{Data.} We use the Bureau of Transportation Statistics (BTS) Reporting Carrier On-Time Performance data for July 2026~\cite{bts}. Each of its 631{,}970 rows is one scheduled domestic flight by one of 12 carriers, with 110 fields: date, carrier, flight number, aircraft tail number, origin and destination airports, scheduled and actual times, departure and arrival delays, taxi times, distance, cancellation and diversion flags with causes, and delay attribution (carrier, weather, national airspace system, security, late aircraft).
+
+\textbf{Nodes and edges.} Each node is an airport, identified by its IATA code. Each edge $(u,v)$ is a \emph{directed route} that aggregates all operated flights from $u$ to $v$ in the month. We remove cancelled flights (2.6\%), self-loops, and rows with missing endpoints. Each edge carries four attributes: the number of operated flights (a capacity proxy), the mean arrival delay, the mean departure delay, and the distance. The result is a simple directed graph $G=(V,E)$ with $|V|=352$ and $|E|=6{,}088$. Because a route and its reverse are distinct ordered pairs, $(u,v)$ and $(v,u)$ are separate edges with their own attributes. This is not a multigraph: each direction has at most one edge.
+
+\textbf{Example.} The edge ATL$\rightarrow$RIC aggregates 229 flights, with a mean arrival delay of 18.2~min, a mean departure delay of 20.2~min, and a distance of 481~mi. The reverse edge RIC$\rightarrow$ATL also has 229 flights, but a mean arrival delay of 17.8~min and a mean departure delay of 22.8~min. Across all 3{,}042 reciprocal pairs, 37\% differ in flight count between the two directions, and the arrival-delay gap has a median of 8.6~min, so we keep direction.
+
+\textbf{Two representations.} The aggregated graph supports structural and robustness analysis. For learning, the codebase also builds a flight-level timetable in which each flight is a time-stamped action with an origin, a destination, departure and arrival times, seats, and an aircraft tail. Delays propagate along each tail's chronological rotation, subject to a minimum turnaround time.
+
+\subsection{Unified Decision Interface}
+To support transfer, every domain is cast as the same capacity-constrained local movement decision. For one passenger or shipment unit at node $u$, the policy chooses either a feasible outgoing edge or \textsc{reject}. Each candidate edge is described by six normalized, identity-free features: remaining-capacity ratio, load ratio, delay, cost, availability, and progress toward the destination. Rail stations (TfL) and freight ports (UNCTAD) will form separate graphs in this same format. They are not merged with the airline graph.
+
+\subsection{Disruptions}
+We simulate (i)~\emph{random} airport failures and (ii)~\emph{targeted} failures that remove airports in decreasing order of betweenness centrality, at intensities of 1--15\% of airports. In the flight-level environment, an airport failure cancels every flight that departs from or arrives at it. An exogenous delay is then injected on 1\% of flights and propagated along aircraft rotations, and per-airport departure-slot limits are enforced.
+
+\subsection{Teacher and Student}
+\textbf{Teacher (full information).} Let $R$ be the set of passenger requests and $I_r$ the set of time-feasible itineraries for request $r$ (at most three legs, with a minimum connection time). Let $p_r$ be the party size of request $r$ and $s_f$ the remaining seats on flight $f$. The teacher solves
+\begin{align}
+\max_{x}\ & \textstyle\sum_{r\in R}\sum_{i\in I_r} u_{ri}\,x_{ri} \\
+\text{s.t. } & \textstyle\sum_{i\in I_r} x_{ri}\le 1 \quad \forall r, \\
+& \textstyle\sum_{r}\sum_{i\in I_r:\, f\in i} p_r\,x_{ri}\le s_f \quad \forall f, \\
+& x_{ri}\in\{0,1\},
+\end{align}
+where the utility $u_{ri}$ rewards serving the request and penalizes elapsed time and connections. The solution is optimal only with respect to this timetable, itinerary set, and utility.
+
+\textbf{Student (local information).} At each step, the student observes only the current node, the destination, and the features of feasible outgoing edges, optionally aggregated over two hops. It never sees node IDs, future requests, or the global state. A small message-passing network scores each candidate edge $a$ given the local observation $o$, producing $Q_\theta(o,a)$. The student is trained with a temporal-difference loss and a teacher margin loss:
+\begin{align}
+\mathcal{L}={}&\big(r+\gamma\max_{a'}Q_\theta(o',a')-Q_\theta(o,a)\big)^2 \nonumber\\
+&+\lambda\big[1+\max_{a\ne a^\ast}Q_\theta(o,a)-Q_\theta(o,a^\ast)\big]_+,
+\end{align}
+where $a^\ast$ is the teacher's action and $\lambda=0.2$. The teacher term is applied on a configurable fraction of episodes (10\% by default).
+
+\textbf{Baselines.} The student is compared with three baselines on identical episodes: the global teacher (upper bound); a non-learning local greedy rule that prefers a direct flight and otherwise the lowest-cost edge; and no rerouting (lower bound).
+
+\section{Experimental Setup and Results}
+
+\subsection{Structural Properties}
+Table~\ref{tab:structure} summarizes the airline graph. Fig.~\ref{fig:backbone} shows its high-traffic backbone, and Fig.~\ref{fig:properties} shows the distributions.
+
+\begin{table}[htbp]
+\caption{Structural properties of the airline graph (BTS, July 2026)}
+\begin{center}
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Property} & \textbf{Value} \\
+\hline
+Airports / directed routes & 352 / 6,088 \\
+Density (directed) & 0.049 \\
+Reciprocity & 0.999 \\
+Degree: mean / median / max & 17.3 / 5 / 186 \\
+Top-10 airports' share of flights & 33.9\% \\
+Largest (strongly) connected comp. & 352 (100\%) \\
+Node / edge connectivity & 1 / 1 \\
+Articulation points / bridges & 16 / 80 \\
+Avg.\ clustering (random graph) & 0.531 (0.049) \\
+Diameter / radius & 5 / 3 \\
+Avg.\ shortest path (random graph) & 2.36 (2.06) \\
+Small-world $\sigma$ & 9.4 \\
+Degree assortativity & $-0.451$ \\
+Highest betweenness & DEN .198, ORD .189, DFW .186 \\
+\hline
+\end{tabular}
+\label{tab:structure}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{airline_backbone_edge.png}}
+\caption{High-traffic backbone (36 of 352 airports, 151 of 6,088 routes). Node size and color encode total flights. The example edge ATL$\rightarrow$RIC is highlighted with its attributes.}
+\label{fig:backbone}
+\end{figure}
+
+\begin{figure*}[htbp]
+\centerline{\includegraphics[width=\textwidth]{airline_properties.png}}
+\caption{Degree and strength distributions (CCDF), edge-weight histogram, clustering versus degree, shortest-path lengths, and the top airports by betweenness.}
+\label{fig:properties}
+\end{figure*}
+
+\textbf{Small world, hub-and-spoke.} The graph is sparse but fully connected. Any airport reaches any other in at most 5 hops, and 2.36 hops on average, close to a random graph with the same density. Yet clustering is $10.8\times$ that random baseline, giving a small-world coefficient $\sigma=9.4$~\cite{watts1998}. Degree assortativity is strongly negative ($-0.45$)~\cite{newman2002}: hubs connect mainly to small airports. Local clustering also decreases with degree (Fig.~\ref{fig:properties}). Both are signatures of a hub-and-spoke structure. Three hubs, DEN, ORD, and DFW, each lie on roughly 19--20\% of shortest paths, far above the next airport (ANC, 6.5\%).
+
+\textbf{Not scale-free.} The degree distribution is heavy-tailed, with a cutoff. Fitting a discrete power law by maximum likelihood~\cite{clauset2009} and comparing alternatives with likelihood-ratio tests, the power law is significantly worse than a truncated power law ($R=-3.51$, $p<0.001$), a lognormal ($R=-3.03$, $p=0.002$), and a stretched exponential ($R=-3.18$, $p=0.001$). Degrees also span only about two decades (1--186). We therefore describe the network as hub-dominated with a truncated heavy tail, consistent with~\cite{guimera2005,broido2019}.
+
+\textbf{Fragile periphery.} Node and edge connectivity are both 1 because 79 airports (22\%) have a single route. Many of them are in Alaska and the territories, behind gateways such as ANC. The core is very different: the 12 busiest airports are fully interconnected, with node connectivity 11. The edge-weight histogram peaks near 31 flights/month (daily service), with secondary peaks at two to three daily frequencies.
+
+\subsection{Disruption and Recovery}
+We sample 500 origin-destination (OD) pairs and measure the fraction that remains connected by a directed path after removing airports. A pair whose endpoint is removed counts as disconnected. Random failures are averaged over 10 seeds. Targeted failures are deterministic. After a targeted failure, we restore half of the failed airports either at random (averaged over 10 seeds) or in decreasing order of centrality.
+
+\begin{table}[htbp]
+\caption{OD reachability after airport failure, and after repairing 50\% of the targeted failures}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Removed} & \textbf{Random} & \textbf{Targeted} & \textbf{Random} & \textbf{Centrality} \\
+ & \textbf{failure} & \textbf{failure} & \textbf{repair} & \textbf{repair} \\
+\hline
+1\%  & 0.972 & 0.678 & 0.841 & 0.862 \\
+5\%  & 0.868 & 0.328 & 0.675 & 0.912 \\
+10\% & 0.755 & 0.150 & 0.605 & 0.866 \\
+15\% & 0.640 & 0.042 & 0.574 & 0.842 \\
+\hline
+\end{tabular}
+\label{tab:disruption}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{disruption_comparison.png}}
+\caption{OD reachability versus the fraction of airports removed. The shaded band shows the 95\% interval over 10 random seeds.}
+\label{fig:disruption}
+\end{figure}
+
+Table~\ref{tab:disruption} and Fig.~\ref{fig:disruption} reproduce the robust-yet-fragile behavior predicted by~\cite{albert2000}. Removing 15\% of airports at random leaves 64\% of OD pairs connected, whereas removing the 15\% with the highest betweenness leaves only 4.2\%. Even 1\% targeted removal (4 hubs) disconnects about a third of the pairs. Recovery order matters just as much: after a 15\% targeted failure, repairing the most central half of the failed airports restores reachability to 0.84, versus 0.57 for random repair.
+
+\subsection{Teacher-Student Prototype}
+As a first end-to-end check, we ran the codebase's tabular prototype on the aggregated graph. The teacher routes each OD pair on the post-disruption graph by a composite-cost shortest path (distance, delay, and inverse frequency). The student is a tabular Q-learner that chooses only among outgoing routes at its current airport, seeded with teacher demonstrations and trained for 4,000 episodes. We evaluate on 800 OD pairs, using 5 seeds for random failures.
+
+\begin{table}[htbp]
+\caption{Served fraction of eligible OD pairs: teacher (T) vs.\ local student (S)}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \multicolumn{2}{|c|}{\textbf{Random failure}} & \multicolumn{2}{|c|}{\textbf{Targeted failure}} \\
+\cline{2-5}
+\textbf{Removed} & \textbf{T} & \textbf{S} & \textbf{T} & \textbf{S} \\
+\hline
+1\%  & 0.993 & 0.964 & 0.679 & 0.524 \\
+5\%  & 0.968 & 0.901 & 0.378 & 0.149 \\
+10\% & 0.973 & 0.891 & 0.175 & 0.046 \\
+15\% & 0.887 & 0.736 & 0.048 & 0.005 \\
+\hline
+\end{tabular}
+\label{tab:ts}
+\end{center}
+\end{table}
+
+Under random failures, the student retains 83\% of the teacher's service at 15\% removal. Under targeted failures it retains only 11\% (Table~\ref{tab:ts}). This matches our expectation: when hubs fail, the shortest paths change globally, and a policy that sees only its outgoing routes cannot anticipate a failure two hops away. The gap between full and local information is therefore largest exactly where the network is most fragile, which is the setting that motivates teacher guidance.
+
+\textbf{Limitations.} These numbers are preliminary. The tabular student keys on airport IDs, is trained on the intact graph, and is evaluated on the same OD pairs, so it neither sees disruptions during training nor transfers to other networks. The flight-level environment, the integer-program teacher, and the message-passing student are implemented but not yet trained, because they require the 2025-Q2 BTS on-time, DB1B demand, and T-100 seat data. Capacity is currently measured in flights rather than seats.
+
+\section{Conclusion and Short-Term Plans}
+We built a directed, weighted U.S. airline network from 632k BTS flights. It is sparse, fully connected, small-world, disassortative, and dominated by three hubs, with a truncated heavy-tailed rather than scale-free degree distribution. Targeted hub failures are far more damaging than random ones, centrality-priority repair recovers much more reachability than random repair, and a local tabular student loses most of its effectiveness exactly when hubs fail.
+
+\textbf{Plans for Milestone~2.}
+\begin{itemize}
+\item \emph{Operational training:} acquire the 2025-Q2 on-time, DB1B, and T-100 data, and train the message-passing student against the integer-program teacher on held-out dates.
+\item \emph{Student improvements:} expose the real delay feature to the student, query the teacher from student-visited states (DAgger~\cite{ross2011}), stabilize Q-learning with replay and reward scaling, and ensure teacher and student are scored on identical requests.
+\item \emph{Preprocessing:} exclude diverted flights from capacity, keep per-route cancellation rates, use robust delay statistics, drop routes with fewer than 4 flights/month, and report the contiguous U.S.\ separately.
+\item \emph{Second and third networks:} build TfL rail and UNCTAD freight graphs with non-trivial features, then test cross-network transfer and run ablations on teacher guidance and observation radius.
+\end{itemize}
+
+
+
+
+\end{document}

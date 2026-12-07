@@ -1,21 +1,82 @@
+# Python environments, caches and build products
 __pycache__/
-.pytest_cache/
 *.py[cod]
 .venv/
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-outputs/*
-!outputs/figures/
-!outputs/figures/.gitkeep
-!outputs/tables/
-!outputs/tables/.gitkeep
-src/*.egg-info/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
 
-# Local runs and authoring/build intermediates are not source releases.
+# Local editor and operating-system settings
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+!.env.example
+
+# Large downloaded/generated data. Existing tracked snapshots remain tracked.
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Local runs and generated delivery bundles. Sealed tracked evidence is retained.
+/outputs/
+/deliverables/
 /tmp/
 /.codex-build/
 /.chart-data-*/
-/deliverables/
-/outputs/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Logs, temporary files and LaTeX build intermediates
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+*.aux
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+
+# Historical reports, course references and local handoff copies
+/reference/
+/transnet_project_handoff/
+/18755 M1 Presentation.pdf
+/report/milestone1/
+/report/milestone1_report.tex
+/report/ieee_template/
+/report/Latex Milestone 1 Template/
+/report/README.md
+/report/references.bib
+/docs/service_preserving_selection_proposal.patch
+
+# Keep final report source/dependencies (including figures and main.bbl).
+# Do not add blanket rules for report/, *.pdf, *.bib, *.cls or model weights.

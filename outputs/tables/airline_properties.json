@@ -1,0 +1,309 @@
+{
+  "size": {
+    "nodes": 352,
+    "directed_edges": 6088,
+    "undirected_edges": 3046,
+    "self_loops": 0,
+    "density_directed": 0.049274799274799275,
+    "density_undirected": 0.04930717430717431,
+    "reciprocity": 0.9993429697766097,
+    "total_edge_weight": 615440.0
+  },
+  "degree_distribution": {
+    "in_degree": {
+      "mean": 17.295454545454547,
+      "std": 28.62121713428578,
+      "min": 1.0,
+      "median": 5.0,
+      "p90": 52.900000000000034,
+      "max": 186.0
+    },
+    "out_degree": {
+      "mean": 17.295454545454547,
+      "std": 28.628561346903,
+      "min": 1.0,
+      "median": 5.0,
+      "p90": 52.900000000000034,
+      "max": 186.0
+    },
+    "total_degree_undirected": {
+      "mean": 17.306818181818183,
+      "std": 28.63241089242044,
+      "min": 1.0,
+      "median": 5.0,
+      "p90": 52.900000000000034,
+      "max": 186.0
+    },
+    "strength_weighted": {
+      "mean": 3496.818181818182,
+      "std": 8307.943671701765,
+      "min": 16.0,
+      "median": 507.0,
+      "p90": 9440.900000000003,
+      "max": 63192.0
+    },
+    "edge_weight": {
+      "mean": 101.09067017082786,
+      "std": 115.77306290452296,
+      "min": 1.0,
+      "median": 61.0,
+      "p90": 237.0,
+      "max": 1113.0
+    },
+    "degree_heterogeneity_k2_over_k_sq": 3.737041442465258,
+    "power_law_fit_total_degree": {
+      "alpha": 4.1471764351768385,
+      "k_min": 70,
+      "tail_nodes": 26,
+      "ks_distance": 0.07996156944033833
+    },
+    "top10_share_of_strength": 0.3392857142857143
+  },
+  "connectivity": {
+    "weakly_connected_components": 1,
+    "strongly_connected_components": 1,
+    "lcc_nodes": 352,
+    "lcc_fraction": 1.0,
+    "largest_scc_nodes": 352,
+    "largest_scc_fraction": 1.0,
+    "is_strongly_connected": true,
+    "node_connectivity_lcc": 1,
+    "edge_connectivity_lcc": 1,
+    "articulation_points_lcc": 16,
+    "bridges_lcc": 80,
+    "max_k_core": 30,
+    "nodes_in_max_k_core": 39
+  },
+  "clustering": {
+    "average_clustering": 0.5308635293867094,
+    "transitivity_global": 0.3369853267202178,
+    "random_graph_expected": 0.04930717430717431,
+    "ratio_to_random": 10.766456136373394
+  },
+  "paths": {
+    "diameter_lcc_undirected": 5,
+    "radius_lcc_undirected": 3,
+    "average_shortest_path_lcc_undirected": 2.3552026677026676,
+    "diameter_largest_scc_directed": 5,
+    "average_shortest_path_largest_scc_directed": 2.3552431364931365,
+    "global_efficiency": 0.46020622895671487,
+    "random_graph_expected_path": 2.056620275780881,
+    "small_world_sigma": 9.401531465642169
+  },
+  "mixing": {
+    "degree_assortativity": -0.4508100949216015,
+    "out_in_assortativity": -0.4510212017074195
+  },
+  "top_nodes": {
+    "strength": [
+      {
+        "node": "ORD",
+        "strength": 63192.0
+      },
+      {
+        "node": "DEN",
+        "strength": 58510.0
+      },
+      {
+        "node": "DFW",
+        "strength": 56526.0
+      },
+      {
+        "node": "ATL",
+        "strength": 54762.0
+      },
+      {
+        "node": "LAX",
+        "strength": 34474.0
+      },
+      {
+        "node": "SEA",
+        "strength": 32164.0
+      },
+      {
+        "node": "PHX",
+        "strength": 31893.0
+      },
+      {
+        "node": "CLT",
+        "strength": 30390.0
+      },
+      {
+        "node": "LAS",
+        "strength": 28332.0
+      },
+      {
+        "node": "SFO",
+        "strength": 27377.0
+      }
+    ],
+    "degree": [
+      {
+        "node": "ORD",
+        "degree": 186.0
+      },
+      {
+        "node": "DEN",
+        "degree": 185.0
+      },
+      {
+        "node": "DFW",
+        "degree": 182.0
+      },
+      {
+        "node": "ATL",
+        "degree": 136.0
+      },
+      {
+        "node": "CLT",
+        "degree": 120.0
+      },
+      {
+        "node": "LAS",
+        "degree": 118.0
+      },
+      {
+        "node": "PHX",
+        "degree": 105.0
+      },
+      {
+        "node": "MSP",
+        "degree": 105.0
+      },
+      {
+        "node": "DCA",
+        "degree": 100.0
+      },
+      {
+        "node": "BNA",
+        "degree": 97.0
+      }
+    ],
+    "betweenness": [
+      {
+        "node": "DEN",
+        "betweenness": 0.1979
+      },
+      {
+        "node": "ORD",
+        "betweenness": 0.189
+      },
+      {
+        "node": "DFW",
+        "betweenness": 0.1863
+      },
+      {
+        "node": "ANC",
+        "betweenness": 0.0646
+      },
+      {
+        "node": "MSP",
+        "betweenness": 0.0621
+      },
+      {
+        "node": "ATL",
+        "betweenness": 0.055
+      },
+      {
+        "node": "LAS",
+        "betweenness": 0.0429
+      },
+      {
+        "node": "SEA",
+        "betweenness": 0.0404
+      },
+      {
+        "node": "IAH",
+        "betweenness": 0.0392
+      },
+      {
+        "node": "SLC",
+        "betweenness": 0.0386
+      }
+    ],
+    "closeness": [
+      {
+        "node": "ORD",
+        "closeness": 0.6698
+      },
+      {
+        "node": "DEN",
+        "closeness": 0.6686
+      },
+      {
+        "node": "DFW",
+        "closeness": 0.6648
+      },
+      {
+        "node": "ATL",
+        "closeness": 0.6115
+      },
+      {
+        "node": "LAS",
+        "closeness": 0.5939
+      },
+      {
+        "node": "CLT",
+        "closeness": 0.5821
+      },
+      {
+        "node": "MSP",
+        "closeness": 0.5802
+      },
+      {
+        "node": "PHX",
+        "closeness": 0.5773
+      },
+      {
+        "node": "DTW",
+        "closeness": 0.5652
+      },
+      {
+        "node": "IAH",
+        "closeness": 0.5652
+      }
+    ],
+    "pagerank": [
+      {
+        "node": "ORD",
+        "pagerank": 0.0516
+      },
+      {
+        "node": "DEN",
+        "pagerank": 0.0496
+      },
+      {
+        "node": "DFW",
+        "pagerank": 0.0484
+      },
+      {
+        "node": "ATL",
+        "pagerank": 0.0374
+      },
+      {
+        "node": "SEA",
+        "pagerank": 0.0233
+      },
+      {
+        "node": "LAX",
+        "pagerank": 0.0219
+      },
+      {
+        "node": "PHX",
+        "pagerank": 0.0217
+      },
+      {
+        "node": "CLT",
+        "pagerank": 0.0213
+      },
+      {
+        "node": "LAS",
+        "pagerank": 0.0189
+      },
+      {
+        "node": "SFO",
+        "pagerank": 0.0184
+      }
+    ]
+  }
+}

@@ -45,7 +45,7 @@ Some datasets and details changed during the project.
 | Student that sees only neighbours, edges and local traffic | Two-hop ego graph with the intact nominal map; remote failures stay hidden. Capacity students also see remaining capacity, load, delay and cost of candidate edges | `topology_transfer.observation`, `unified_capacity_domain.CapacityObservation` |
 | Objective: served demand, delay, routing cost, congestion, recovery | Service rate everywhere; capacity reward `1 - 0.02 x (cost + delay)`; timetable utility with connection penalties; overload trips in cascades; service retained as attack severity grows | `topology_transfer.route`, `unified_capacity_domain.step`, `operational_resilience.py`, `cascading.simulate` |
 | Teacher-guided or distillation loss | TD loss plus cross-entropy to teacher labels (topology, capacity); margin imitation (timetable) | `robust_learning.optimize`, `capacity_student.py`, `conditional_recovery.py` |
-| Test: student acts alone, teacher is a reference | Students run with frozen weights; the teacher row in every table is the full-information bound | `topology_transfer.route` (`teacher`) |
+| Test: student acts alone, teacher is a reference | Students run with frozen weights; teachers are task-specific full-information references; topology BFS gives a reachability bound, while the capacity teacher handles one request at a time | `topology_transfer.route` (`teacher`) |
 | Generalization to unseen networks and disruptions | Frozen 3 x 3 source-target transfer, held-out OD pairs, held-out dates, unseen attack severities | `run_freight_transfer.py`, `run_unified_capacity.py` |
 | Ablation: teacher guidance | `gnn_bc` (imitation only) vs `gnn_rl` (RL only) vs `gnn_guided`; `rl_two_hop` vs `guided_two_hop` | `configs/final_transfer_v2.json`, `run_unified_capacity.py` |
 | Ablation: amount of information | `gnn_1hop`, `gnn_no_prior`, `guided_one_hop`, `guided_local_progress`; linked vs pooled timetable inputs | same, plus `conditional_recovery.py` |
@@ -87,7 +87,7 @@ See [docs/CODE_GUIDE.md](docs/CODE_GUIDE.md) for how the code works.
 
 ## 2. Installation
 
-Requirements: Python 3.10 or newer (tested with 3.14). No GPU is needed.
+Requirements: Python 3.10 or newer. Final submission verification uses Python 3.13.2; package versions are recorded in `environment_tested.json` in the code ZIP. No GPU is needed.
 
 ```bash
 python -m venv .venv
@@ -103,6 +103,13 @@ python -m pip install -r requirements-transfer.txt   # adds torch, openpyxl, psu
 
 The package is pure Python, so there is nothing to compile apart from the LaTeX
 report (Section 4).
+
+The optional presentation authoring helpers (`scripts/*.mjs`) require Node.js,
+Codex's bundled `@oai/artifact-tool` and presentation-skill utilities, located through
+`.codex-build/final_presentation/runtime.json`. That machine-local runtime is
+excluded from the submission. Python experiments and report plots use the
+dependencies listed above. PowerShell `.ps1` helpers require PowerShell.
+
 
 Check the installation:
 
@@ -158,6 +165,20 @@ pdflatex main.tex
 `report/final/` folder, set `main.tex` as the main document and choose pdfLaTeX.
 The required files are `main.tex`, `IEEEtran.cls`, `references.bib`, `tables/`
 and `figures/`.
+
+To build the submission archives locally, compile to the packager's build folder:
+
+```bash
+# From report/final (requires latexmk and a TeX installation):
+latexmk -pdf -outdir=../../.codex-build/final_report main.tex
+cd ../..
+python scripts/package_final_submission.py
+```
+
+The final PDF, editable report source ZIP and `team_6_project_code.zip` are written
+to `deliverables/final_submission_main/`. The packager includes the latest README,
+CODE_GUIDE, Python/JavaScript/PowerShell sources and verifies archive hashes.
+
 
 ## 5. Running the full experiments
 
@@ -225,8 +246,7 @@ python scripts/run_capacity_pipeline.py --freight-controller-pid <PID of run_fre
 The report builders read the canonical folders (`outputs/final_study_v2`,
 `outputs/freight_transfer_v1`, `outputs/unified_capacity_v1`,
 `outputs/conditional_recovery_memoryfix_v2`, `outputs/freight_corridor_v1`).
-To build report tables from a new run, point those paths in the builder at your
-new folders.
+To analyze a new run, update the builder inputs and create a new evidence manifest for that run. Changing only a folder path will fail the original sealed-evidence check.
 
 ## 6. Parameters and allowed values
 
