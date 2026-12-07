@@ -1,3 +1,4 @@
+"""Milestone repair strategies: restore failed airports randomly or by centrality priority."""
 from __future__ import annotations
 
 import math

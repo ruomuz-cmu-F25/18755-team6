@@ -6,6 +6,13 @@ import pandas as pd
 
 
 def main() -> None:
+    """Read TfL route-sequence JSON and write data/processed/tfl/tube_edges.csv.
+
+    Consecutive stops on each line become directed sections. One row is kept per
+    (line, origin, destination); the graph loader later merges sections shared by
+    several lines (754 rows -> 624 unique directed sections, 272 stations).
+    Capacity/load/delay columns are neutral placeholders: TfL provides no load data.
+    """
     rows = []
     for path in Path('data/raw/tfl/tube_route_sequences').glob('*.json'):
         payload = json.loads(path.read_text(encoding='utf-8'))

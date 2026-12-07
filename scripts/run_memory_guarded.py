@@ -14,6 +14,16 @@ from transnet.memory_pressure import commit_headroom_bytes,pressure_action
 
 
 def main():
+    """Run a child Python command and stop or pause it under memory pressure.
+
+    Every second it sums private memory of the child tree. It stops the child if
+    that exceeds --max-gb, or if free RAM (Windows: commit headroom) drops below a
+    256 MiB critical reserve. When free RAM stays below --min-free-mb for 5 s, it
+    writes the --pause-request file so the child saves a checkpoint and exits with
+    code 75 (without --pause-request the run is stopped instead).
+    Status goes to <log>.status.json. Exit code: the child's code, 75 for a
+    completed pause, or 1 when the guard stopped the run.
+    """
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--max-gb',type=float,default=3.)
     parser.add_argument('--min-free-mb',type=float,default=600.)

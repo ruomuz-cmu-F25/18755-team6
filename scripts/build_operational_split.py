@@ -7,6 +7,12 @@ import pandas as pd
 
 
 def main() -> None:
+    """Split each month's dates into 18 train, 4 validation and 6 test dates.
+
+    Over three months this gives 54/12/18 dates. The formal timetable study uses one
+    validation date per month (3) and a fixed subset of 6 test dates
+    (configs/conditional_recovery_v1.json).
+    """
     dates: set[str] = set()
     for path in sorted(Path('data/raw/bts_2025_q2/ontime').glob('*.zip')):
         with ZipFile(path) as archive:

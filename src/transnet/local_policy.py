@@ -19,6 +19,7 @@ class LocalFeaturePolicy:
         self.weights = np.zeros(30, dtype=float)
 
     def choose(self, observation: LocalObservation, epsilon: float = 0.0) -> str | None:
+        """Epsilon-greedy choice by a linear score w . features(candidate edge, context)."""
         if not observation.local_edges:
             return None
         if self.rng.random() < epsilon:
@@ -41,6 +42,7 @@ class LocalNeighborhoodQStudent:
         self.output = self.rng.normal(0.0, 0.1, hidden_size)
 
     def value(self, observation: LocalObservation, edge: LocalEdge) -> float:
+        """Q value of one candidate edge: 30 features -> ReLU hidden layer -> scalar."""
         features = local_action_features(observation, edge)
         if self.hidden.shape[0] != len(features):
             raise ValueError(f"Incompatible legacy checkpoint: expected {len(features)} input features, got {self.hidden.shape[0]}. Retrain with the current schema.")
@@ -48,6 +50,7 @@ class LocalNeighborhoodQStudent:
         return float(hidden @ self.output)
 
     def choose(self, observation: LocalObservation, epsilon: float = 0.0) -> str | None:
+        """Epsilon-greedy over candidate edges; ties break uniformly at random."""
         if not observation.local_edges:
             return None
         if self.rng.random() < epsilon:
@@ -56,6 +59,11 @@ class LocalNeighborhoodQStudent:
         return observation.local_edges[int(self.rng.choice(np.flatnonzero(values == values.max())))].edge_id
 
     def update(self, observation: LocalObservation, action: str, reward: float, next_observation: LocalObservation | None, done: bool) -> None:
+        """One semi-gradient Q-learning step on the chosen edge.
+
+        Target = reward + discount x max next Q (0 when done). Both layers are updated
+        by backpropagating the TD error through the ReLU.
+        """
         edge = next(candidate for candidate in observation.local_edges if candidate.edge_id == action)
         features = local_action_features(observation, edge)
         pre_activation = features @ self.hidden
@@ -84,6 +92,12 @@ class LocalNeighborhoodQStudent:
         self.hidden += self.alpha * weight * error * np.outer(features, old_output * (pre_activation > 0))
 
     def train_episode(self, domain: TransportationDomain, epsilon: float = 0.1, max_steps: int = 32, reset: bool = True, teacher_actions: dict[str, tuple[str, ...]] | None = None) -> float:
+        """Run one episode, optionally imitating the teacher before each step.
+
+        If the domain exposes ``teacher_next_action`` that label is used; otherwise,
+        for the airline adapter, the next leg of the teacher route in
+        ``teacher_actions`` is used. Returns the total reward.
+        """
         observation = domain.reset() if reset else domain.current_observation()
         total_reward = 0.0
         for _ in range(max_steps):
@@ -129,6 +143,12 @@ class LocalGraphQStudent:
         self._cached_context: tuple[np.ndarray, np.ndarray] | None = None
 
     def _hidden(self, observation: LocalObservation, edge: LocalEdge) -> tuple[np.ndarray, np.ndarray]:
+        """Message-passing forward pass for one candidate edge.
+
+        Encode every visible edge with a shared ReLU layer, mean-pool the 1-hop and
+        2-hop encodings (cached per observation), concatenate them with the candidate's
+        encoding and apply the message layer. Returns (hidden, message_input).
+        """
         encode = lambda item: np.maximum(0., item.features() @ self.encoder)
         if self._cached_observation is not observation:
             local = np.maximum(0., observation.local_feature_matrix @ self.encoder)
@@ -141,10 +161,12 @@ class LocalGraphQStudent:
         return np.maximum(0., message_input @ self.message), message_input
 
     def value(self, observation: LocalObservation, edge: LocalEdge) -> float:
+        """Q value of one candidate edge from the message-passing hidden state."""
         hidden, _ = self._hidden(observation, edge)
         return float(hidden @ self.output)
 
     def choose(self, observation: LocalObservation, epsilon: float = 0.) -> str | None:
+        """Epsilon-greedy over candidate edges; ties break uniformly at random."""
         if not observation.local_edges:
             return None
         if self.rng.random() < epsilon:
@@ -153,6 +175,11 @@ class LocalGraphQStudent:
         return observation.local_edges[int(self.rng.choice(np.flatnonzero(values == values.max())))].edge_id
 
     def _learn(self, observation: LocalObservation, action: str, target: float, weight: float = 1.) -> None:
+        """Gradient step moving Q(observation, action) toward ``target``.
+
+        Updates output, message and encoder weights; the encoder gradient flows through
+        the candidate encoding and both pooled contexts. Clears the context cache.
+        """
         edge = next(candidate for candidate in observation.local_edges if candidate.edge_id == action)
         hidden, message_input = self._hidden(observation, edge)
         prediction = float(hidden @ self.output)
@@ -181,10 +208,12 @@ class LocalGraphQStudent:
         self._cached_observation = None
 
     def update(self, observation: LocalObservation, action: str, reward: float, next_observation: LocalObservation | None, done: bool) -> None:
+        """Q-learning step with target reward + discount x max next Q."""
         future = 0. if done or next_observation is None else max((self.value(next_observation, edge) for edge in next_observation.local_edges), default=0.)
         self._learn(observation, action, reward + self.discount * future)
 
     def imitate(self, observation: LocalObservation, teacher_action: str, weight: float = .2) -> None:
+        """Margin imitation: push the teacher's edge 1 above the best alternative."""
         selected = next((edge for edge in observation.local_edges if edge.edge_id == teacher_action), None)
         if selected is None:
             return
@@ -192,6 +221,7 @@ class LocalGraphQStudent:
         self._learn(observation, teacher_action, margin_target, weight)
 
     def train_episode(self, domain: TransportationDomain, epsilon: float = .1, max_steps: int = 32, reset: bool = True, teacher_actions: dict[str, tuple[str, ...]] | None = None) -> float:
+        """Same episode loop as LocalNeighborhoodQStudent.train_episode."""
         observation = domain.reset() if reset else domain.current_observation()
         total = 0.
         for _ in range(max_steps):

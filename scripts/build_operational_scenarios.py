@@ -1,3 +1,9 @@
+"""Generate seeded airline disruption scenarios over the operational date split.
+
+Legacy helper from the milestone phase. Each scenario has a date, seed, failure
+scope (vertex/edge), type (random/targeted), fraction (1/5/10%) and an initial
+delay of 0, 30 or 60 minutes.
+"""
 import json
 import argparse
 from pathlib import Path
@@ -12,6 +18,7 @@ BASE_CONDITIONS = [(scope, failure_type) for scope in ("vertex", "edge") for fai
 
 
 def make_scenarios(dates, count, seed, conditions):
+    """Return ``count`` scenarios, cycling evenly through every scope/type/fraction combination."""
     rng = np.random.default_rng(seed)
     assignments = [(scope, failure_type, fraction) for scope, failure_type in conditions for fraction in FAILURE_FRACTIONS]
     rng.shuffle(assignments)

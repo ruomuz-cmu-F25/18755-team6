@@ -6,6 +6,10 @@ MIB=1024**2
 
 
 def commit_headroom_bytes():
+    """Return remaining Windows commit capacity in bytes, or None elsewhere.
+
+    Uses psapi.GetPerformanceInfo: (CommitLimit - CommitTotal) * PageSize.
+    """
     if os.name!='nt':return None
     from ctypes import wintypes
     class PerformanceInformation(ctypes.Structure):
@@ -23,6 +27,12 @@ def commit_headroom_bytes():
 
 def pressure_action(private_bytes,available_bytes,headroom_bytes,private_limit,ram_reserve,
                     strict_ram=False):
+    """Decide what a memory guardian should do; None means continue.
+
+    Returns an error message (stop) if the experiment exceeds private_limit or a
+    256 MiB critical reserve is reached; returns 'request_pause' when available
+    RAM falls below ram_reserve (and, on Windows, commit headroom is also low).
+    """
     if private_bytes>private_limit:return 'Experiment memory limit exceeded'
     if strict_ram or headroom_bytes is None:
         if available_bytes<256*MIB:return 'Critical system memory reserve'

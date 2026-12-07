@@ -26,6 +26,11 @@ COLORS={"airline":"#147D92","rail":"#C36A26","freight":"#78539A"}
 
 
 def tabular(name,layout,head,rows):
+    """Write a booktabs LaTeX tabular to report/final/tables/<name>.
+
+    layout: LaTeX column spec such as "lrrr"; head: header row (LaTeX source,
+    without the trailing ``\\``); rows: lists of pre-formatted cell strings.
+    """
     body=[r"\begin{tabular}{"+layout+"}",r"\toprule",head+r" \\",r"\midrule"]
     body += [" & ".join(row)+r" \\" for row in rows]
     body += [r"\bottomrule",r"\end{tabular}"]
@@ -33,6 +38,13 @@ def tabular(name,layout,head,rows):
 
 
 def main():
+    """Regenerate all report tables, figures and result_audit.json. No training.
+
+    Data flow: extract() verifies sealed evidence -> condition-balanced summary CSVs
+    in deliverables/three_domain_results -> tables/*.tex and figures/*.pdf under
+    report/final. Random repeats are averaged within each condition before
+    conditions and seeds, matching Section V of the report.
+    """
     evidence=extract(ROOT)  # Complete grids + sealed byte identities, never partial runs.
     (OUT/"figures").mkdir(parents=True,exist_ok=True)
     (OUT/"tables").mkdir(exist_ok=True)
@@ -43,6 +55,12 @@ def main():
     cascade=pd.read_csv(D/"airline_cascade_summary.csv")
     op=pd.read_csv(ROOT/"outputs/conditional_recovery_memoryfix_v2/study/test_by_seed.csv")
     def at(frame,source,target,method,fraction=.1,pressure=None):
+        """Return the single summary row for source -> target and method.
+
+        fraction is the attack fraction (default 10%); pressure selects the capacity
+        level for the common-capacity frame. Raises ValueError unless exactly one row
+        matches, so a missing or duplicated condition cannot silently enter a table.
+        """
         x=frame[(frame.source==source)&(frame.network==target)&(frame.method==method)&(frame.fraction==fraction)]
         if pressure is not None:x=x[x.pressure==pressure]
         if len(x)!=1:raise ValueError((source,target,method,len(x)))

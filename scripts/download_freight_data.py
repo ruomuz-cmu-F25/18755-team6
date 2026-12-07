@@ -9,11 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def matches(path, record):
+    """True if path exists with exactly the manifest's byte size and SHA-256."""
     return (path.is_file() and path.stat().st_size == record["bytes"]
             and hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"])
 
 
 def main():
+    """Download (or with --check-only, only verify) each pinned GLSN 2018 workbook.
+
+    Files are written atomically (temporary name, then rename) and only after the
+    downloaded bytes match the pinned size and hash.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-only", action="store_true",
                         help="Verify existing files without downloading or changing them")

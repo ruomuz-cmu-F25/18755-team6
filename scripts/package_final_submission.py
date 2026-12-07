@@ -20,10 +20,12 @@ REPORT=ROOT/"report/final"
 
 
 def sha(path):
+    """Return the SHA-256 hex digest of a file's exact bytes."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def add_file(files,path):
+    """Add an existing file inside the project to the archive set; reject paths outside ROOT."""
     path=Path(path)
     resolved=path.resolve()
     if not resolved.is_relative_to(ROOT.resolve()):raise ValueError("Outside project: "+str(path))
@@ -32,6 +34,15 @@ def add_file(files,path):
 
 
 def main():
+    """Build deliverables/final_submission_reviewed/.
+
+    Outputs: team_6_final_report.pdf (copied from .codex-build/final_report, which
+    must already exist from a local LaTeX build), team_6_final_report_source.zip,
+    team_6_project_code.zip (source, tests, configs, docs, result records and the
+    small frozen weights needed for verification), code_manifest.json with a hash
+    per archived file, and START_HERE.txt. Every archived member is re-read and
+    hash-checked after writing.
+    """
     evidence=extract(ROOT)
     OUT.mkdir(parents=True,exist_ok=True)
     pdf=ROOT/".codex-build/final_report/main.pdf"

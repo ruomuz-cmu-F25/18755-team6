@@ -16,10 +16,12 @@ RESOURCE_REASONS={'Checkpoint pause completed','Critical system memory reserve',
 
 
 def retryable_resource_stop(status):
+    """True if the guard stopped for memory reasons (safe to resume) or paused (code 75)."""
     return status.get('returncode')==75 or status.get('stop_reason') in RESOURCE_REASONS
 
 
 def progress_signature(study):
+    """Episode counters of all resumable models; used to detect a stalled retry loop."""
     result=[]
     for path in sorted((Path(study)/'models').glob('*/resume.json')):
         value=json.loads(path.read_text())
@@ -28,6 +30,13 @@ def progress_signature(study):
 
 
 def main():
+    """Resume the timetable study in phases under the memory guard.
+
+    Phases: test suite, daily-cache preparation and a warm-cache probe (skipped if
+    the code hash matches memory_verification.json), then the full study. A
+    resource stop waits for free RAM and resumes from the last checkpoint; budgets
+    are never reset. A lock file prevents two controllers.
+    """
     os.chdir(ROOT);OUT.mkdir(parents=True,exist_ok=True)
     lock=OUT/'pipeline.lock'
     if lock.exists():

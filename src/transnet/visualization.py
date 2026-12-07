@@ -1,3 +1,4 @@
+"""Matplotlib figures for the milestone airline analysis (network, disruption, recovery)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -38,6 +39,7 @@ def save_network_plot(graph: nx.DiGraph, output_path: str | Path, top_nodes: int
 
 
 def save_disruption_plot(results: pd.DataFrame, output_path: str | Path) -> None:
+    """Plot LWCC and OD reachability vs. removed airports (mean with 95% normal CI)."""
     figure, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True)
     subset = results[results["phase"] == "disruption"]
     metrics = (
@@ -61,6 +63,7 @@ def save_disruption_plot(results: pd.DataFrame, output_path: str | Path) -> None
 
 
 def save_recovery_plot(results: pd.DataFrame, output_path: str | Path) -> None:
+    """Plot reachability after repairing 50% of removed airports, per repair strategy."""
     figure, axis = plt.subplots(figsize=(8, 5))
     subset = results[results["phase"] == "recovery"]
     summary = _mean_and_ci(subset, ["strategy", "intensity"], "reachability_fraction")
@@ -76,6 +79,7 @@ def save_recovery_plot(results: pd.DataFrame, output_path: str | Path) -> None:
 
 
 def save_bottleneck_plot(importance: pd.DataFrame, output_path: str | Path, top_count: int = 10) -> None:
+    """Horizontal bar chart of the top airports by betweenness centrality."""
     top = importance.nlargest(top_count, "betweenness").sort_values("betweenness")
     figure, axis = plt.subplots(figsize=(7, 5))
     axis.barh(top["airport"], top["betweenness"], color="#2a78c7")

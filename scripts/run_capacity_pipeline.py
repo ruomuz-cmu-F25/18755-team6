@@ -11,11 +11,17 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def save(path,value):
+    """Atomically write ``value`` as JSON (temporary file, then rename)."""
     temporary=path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value,indent=2),encoding="utf-8");temporary.replace(path)
 
 
 def main():
+    """Wait for all freight markers, run the capacity study, then summarize.
+
+    Checks the freight matrix has 5,460 policy units and the capacity test 18,720
+    units from 36 models before calling summarize_three_domain.py.
+    """
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--freight-controller-pid",type=int,required=True)
     args=parser.parse_args();folder=ROOT/"outputs/freight_transfer_v1"

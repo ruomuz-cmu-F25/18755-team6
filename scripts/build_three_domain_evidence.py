@@ -14,6 +14,15 @@ LABELS=["Airline","TfL Tube","Freight"]
 
 
 def aggregate(raw,capacity=False):
+    """Collapse raw policy records into one mean +/- seed-SD row per comparison.
+
+    Averaging order: (1) random repeats within each scope/attack/seed condition,
+    (2) the four node/edge x random/targeted conditions with equal weight,
+    (3) training seeds. Without step (1), five random repeats would outweigh one
+    targeted realization. ``seed_std`` is the SD across seeds after step (2);
+    it is 0 when only one seed exists (baselines). ``capacity=True`` also keys on
+    the expected-remaining-capacity ``pressure`` and uses ``served_fraction``.
+    """
     conditions=["source","network","scope","attack","fraction"]+(["pressure"] if capacity else [])+["method","mode","training_seed"]
     metric="served_fraction" if capacity else "service_rate"
     balanced=raw.groupby(conditions,as_index=False)[metric].mean()
@@ -26,6 +35,14 @@ def aggregate(raw,capacity=False):
 
 
 def extract(root=ROOT):
+    """Verify sealed evidence, then compute every number used by the talk and report.
+
+    Checks, in order: hashes of completed synthesis outputs (SYNTHESIS_COMPLETE.json),
+    completion flags for the topology/capacity/cascade grids (acceptance.json), and
+    hashes of source records (source_sha256.json). Any mismatch raises ValueError,
+    so partial or edited results can never become report numbers.
+    Returns a dict of tables, callouts and the source hashes that were used.
+    """
     root=Path(root)
     folder=root/"deliverables/three_domain_results"
     sealed=json.loads((folder/"SYNTHESIS_COMPLETE.json").read_text())
@@ -37,7 +54,8 @@ def extract(root=ROOT):
         raise ValueError("All three completed evidence grids are required")
     manifest=json.loads((folder/"source_sha256.json").read_text())
     for name,expected in manifest.items():
-        if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected:
+        # Manifest keys were recorded on Windows (backslashes); normalize so POSIX can open them.
+        if hashlib.sha256((root/name.replace(chr(92),"/")).read_bytes()).hexdigest()!=expected:
             raise ValueError("Final evidence source changed: "+name)
     old=root/"outputs/final_study_v2/transfer"
     extension=root/"outputs/freight_transfer_v1"

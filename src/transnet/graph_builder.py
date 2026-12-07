@@ -1,3 +1,4 @@
+"""Turn the aggregated route table into a networkx.DiGraph weighted by flight frequency."""
 from __future__ import annotations
 
 import pickle
@@ -17,6 +18,7 @@ def build_graph(routes: pd.DataFrame) -> nx.DiGraph:
 
 
 def save_graph(graph: nx.DiGraph, output_path: str | Path) -> None:
+    """Pickle the graph (used by the milestone teacher-student CLI)."""
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("wb") as handle:

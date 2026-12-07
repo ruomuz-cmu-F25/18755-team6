@@ -11,12 +11,18 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def save(path, value):
+    """Atomically write ``value`` as JSON (temporary file, then rename)."""
     temporary=path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value,indent=2),encoding="utf-8")
     temporary.replace(path)
 
 
 def main():
+    """Wait for the frozen freight stage, then run freight-train and reverse.
+
+    Each stage runs under run_memory_guarded.py (2 GB) and is retried up to three
+    times after a memory stop. A stage whose completion marker exists is skipped.
+    """
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frozen-worker-pid",required=True,type=int)
     args=parser.parse_args()

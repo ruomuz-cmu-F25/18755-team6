@@ -1,3 +1,7 @@
+"""Milestone entry point: airline random vs targeted failures and repair strategies.
+
+Run: python -m transnet.experiments --input <BTS on-time CSV>.
+"""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +20,15 @@ from .visualization import save_bottleneck_plot, save_disruption_plot, save_netw
 
 
 def run_experiments(input_path: str | Path, output_dir: str | Path = "outputs", processed_dir: str | Path = "data/processed", seed: int = 42, replicates: int = 10, minimum_route_flights: int = 4) -> pd.DataFrame:
+    """Milestone pipeline: BTS CSV -> route graph -> failure and repair scenarios.
+
+    Steps: aggregate routes (``minimum_route_flights`` filter) and build the graph;
+    fix 500 sampled OD pairs and the betweenness ranking on the intact graph; for
+    each intensity in {1, 5, 10, 15}% remove airports randomly (``replicates``
+    seeds) or by betweenness, then repair 50% of the targeted removals randomly or
+    by centrality. Each scenario row stores reachability, LWCC and frequency
+    fractions. Writes CSV tables, figures and key_findings.md under ``output_dir``.
+    """
     output = Path(output_dir)
     tables = output / "tables"
     figures = output / "figures"
@@ -92,6 +105,9 @@ def _write_findings(output_path: Path, importance: pd.DataFrame, summary: pd.Dat
 
 
 def main() -> None:
+    """CLI: --input BTS CSV (required), --output-dir, --processed-dir, --seed,
+    --replicates (positive integer), --minimum-route-flights (positive integer).
+    """
     parser = argparse.ArgumentParser(description="Run the TransNet airline-resilience study.")
     parser.add_argument("--input", required=True, help="Path to a BTS flight CSV containing ORIGIN and DEST columns.")
     parser.add_argument("--output-dir", default="outputs")

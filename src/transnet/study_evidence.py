@@ -16,10 +16,18 @@ import pandas as pd
 
 
 def decode(value):
+    """Parse a JSON-encoded per-OD integer list stored in a CSV cell."""
     return np.asarray(json.loads(value) if isinstance(value,str) else value,dtype=int)
 
 
 def topology_evidence(raw, structure):
+    """Per-OD paired comparison of every policy with the teacher and two-hop greedy.
+
+    For each attack context, checks that outcomes are 0/1, never exceed the
+    teacher's, match the saved service rate, and never beat the shortest path.
+    Splits lost service into structural loss (OD no longer reachable), hop-budget
+    loss and routing loss, and counts per-OD wins/losses vs. two-hop greedy.
+    """
     keys=["network","scope","attack","fraction","repeat"]
     reachable=structure.set_index(keys).reachable_od_fraction
     records=[]
@@ -59,6 +67,11 @@ def topology_evidence(raw, structure):
 
 
 def capacity_evidence(raw):
+    """Pair each capacity-study row with the two-hop greedy row of the same context.
+
+    Checks matched request counts, that no policy exceeds the exact teacher's
+    utility, and that a seat loss never raises the teacher's optimum.
+    """
     keys=["date","failure_scope","failure_type","failure_fraction","capacity_loss","repeat"]
     baseline=raw[raw.variant=="two_hop_greedy"][keys+["service_rate","utility","requested_passengers"]]
     if baseline.duplicated(keys).any():
@@ -83,6 +96,7 @@ def capacity_evidence(raw):
 
 
 def expected_contexts(config, task):
+    """Return the set of attack/condition tuples that a complete run must contain."""
     rows=[]
     if task=="transfer":
         for network in ["airline","rail"]:
@@ -105,6 +119,7 @@ def expected_contexts(config, task):
 
 
 def audit(root):
+    """Verify that every configured context, method and seed is present exactly once."""
     inventory=[]
     totals={}
     for task in ["transfer","capacity"]:
@@ -167,6 +182,7 @@ def audit(root):
 
 
 def learning_curves(root,output):
+    """Plot source-validation service from each model's history.json."""
     rows=[]
     fig,axes=plt.subplots(1,2,figsize=(12,4))
     for ax,task in zip(axes,["transfer","capacity"]):
@@ -198,6 +214,7 @@ def learning_curves(root,output):
 
 
 def comparison_table(frame, comparisons, keys):
+    """Mean paired difference between two filtered method groups, per seed."""
     rows=[]
     for label,left_filter,right_filter in comparisons:
         left,right=frame,frame
@@ -224,6 +241,7 @@ def comparison_table(frame, comparisons, keys):
 
 
 def cascade_comparisons(root,out):
+    """Paired service differences between cascade rerouting rules, if run."""
     folder=Path(root)/"cascade"
     if not folder.exists():
         return None
@@ -244,6 +262,7 @@ def cascade_comparisons(root,out):
 
 
 def build_evidence(root):
+    """Regenerate the evidence folder; AUDIT_PASSED.json is written only on success."""
     root=Path(root)
     out=root/"evidence"
     out.mkdir(exist_ok=True)

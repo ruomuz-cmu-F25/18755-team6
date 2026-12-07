@@ -17,6 +17,7 @@ SCHEMA='lossless-daily-frames-v1'
 
 
 def atomic_json(path,value):
+    """Write JSON to a temporary file, then atomically replace the target."""
     path=Path(path)
     temporary=path.with_suffix(path.suffix+'.tmp')
     temporary.write_text(json.dumps(value,indent=2),encoding='utf-8')
@@ -24,6 +25,13 @@ def atomic_json(path,value):
 
 
 def ensure_daily_cache(root, fingerprints, loader_hashes):
+    """Build or verify a lossless per-day pickle cache of the BTS schedule.
+
+    The cache directory is named by a hash of the data and loader fingerprints, so
+    changed inputs never reuse a stale cache. Every daily frame is round-tripped
+    and compared with exact pandas equality before the manifest is written.
+    Returns the verified cache directory.
+    """
     root=Path(root)
     identity=dict(schema=SCHEMA,data_sha256=fingerprints,loader_sha256=loader_hashes)
     digest=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
@@ -66,6 +74,11 @@ def ensure_daily_cache(root, fingerprints, loader_hashes):
 
 
 class DiskBTSOperationalData(BTSOperationalData):
+    """BTSOperationalData that loads one day at a time from the verified cache.
+
+    Keeps at most ``max_cached_days`` base episodes in memory (LRU). Results are
+    identical to the in-memory loader; only peak memory use differs.
+    """
     def __init__(self,cache_dir,root='data',max_cached_days=2):
         if max_cached_days<1:raise ValueError('Need at least one cached base day')
         self.root=Path(root)

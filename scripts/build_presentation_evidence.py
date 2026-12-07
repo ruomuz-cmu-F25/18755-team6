@@ -12,10 +12,12 @@ OUT=ROOT/'deliverables/presentation_draft'
 
 
 def read_csv(path):
+    """Read a CSV file into a list of dicts."""
     with Path(path).open(encoding='utf-8',newline='') as stream:return list(csv.DictReader(stream))
 
 
 def extract(root=ROOT,run=RUN):
+    """Collect the transfer and cascade numbers quoted in the draft presentation."""
     root=Path(root);run=Path(run)
     tpath=root/'outputs/final_study_v2/transfer/summary.csv'
     cpath=root/'outputs/final_study_v2/cascade/summary.csv'

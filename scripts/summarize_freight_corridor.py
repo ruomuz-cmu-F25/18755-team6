@@ -9,13 +9,23 @@ import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1]
 
 def build(root=ROOT):
+    """Verify the completed corridor run and export its summaries and report assets.
+
+    Steps: check output hashes listed in COMPLETE.json and the code/frozen-weight
+    hashes pinned in protocol.json (raise ValueError on any change); average the
+    three training seeds of each policy family, then the five exogenous scenario
+    repeats; write deliverables/freight_corridor/* plus report/final/tables/corridor.tex
+    and report/final/figures/corridor_case.pdf. Runs no policy and no training.
+    Returns the hashes of the verified run records.
+    """
     root=Path(root);run=root/'outputs/freight_corridor_v1';out=root/'deliverables/freight_corridor';out.mkdir(parents=True,exist_ok=True)
     report=root/'report/final';(report/'tables').mkdir(parents=True,exist_ok=True);(report/'figures').mkdir(exist_ok=True)
     done=json.loads((run/'COMPLETE.json').read_text());protocol=json.loads((run/'protocol.json').read_text())
     for name,expected in done['sha256'].items():
         if hashlib.sha256((run/name).read_bytes()).hexdigest()!=expected:raise ValueError('Output changed: '+name)
     for name,expected in {**protocol['code_sha256'],**protocol['frozen_weight_sha256']}.items():
-        if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected:raise ValueError('Source changed: '+name)
+        # Protocol keys use Windows separators; normalize before opening on macOS/Linux.
+        if hashlib.sha256((root/name.replace(chr(92),"/")).read_bytes()).hexdigest()!=expected:raise ValueError('Source changed: '+name)
     raw=pd.read_csv(run/'policy_results.csv');assert done['cases']==360 and done['policy_units']==4320 and len(raw)==4320
     assert raw.groupby('case_id').size().eq(12).all() and not raw.duplicated(['case_id','method']).any()
     # Retain every seed, then balance the five matched exogenous repeats.

@@ -1,3 +1,9 @@
+"""Build 2025-Q2 airline supply and demand tables from BTS archives.
+
+route_supply.csv: operated direct flights per directed route (On-Time data).
+od_demand.csv: DB1B 10% ticket-sample passengers per origin-destination market.
+Demand stays at OD level because tickets may include connections.
+"""
 from __future__ import annotations
 
 import argparse
@@ -81,10 +87,12 @@ def build_od_demand(db1b_market_path: str | Path) -> pd.DataFrame:
 
 
 def build_capacity_demand_tables(on_time_paths: Iterable[str | Path], db1b_market_path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return (route_supply, od_demand) built from On-Time and DB1B Market files."""
     return build_route_supply(on_time_paths), build_od_demand(db1b_market_path)
 
 
 def save_capacity_demand_tables(supply: pd.DataFrame, demand: pd.DataFrame, output_dir: str | Path) -> None:
+    """Write route_supply.csv, od_demand.csv and a metadata.json describing both proxies."""
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     supply.to_csv(destination / "route_supply.csv", index=False)
@@ -97,6 +105,7 @@ def save_capacity_demand_tables(supply: pd.DataFrame, demand: pd.DataFrame, outp
 
 
 def main() -> None:
+    """CLI: --on-time FILES (required), --db1b-market FILE (required), --output-dir PATH."""
     parser = argparse.ArgumentParser(description="Build aligned route-supply and OD-demand tables from BTS data.")
     parser.add_argument("--on-time", nargs="+", required=True, help="One or more monthly BTS on-time CSV or ZIP files.")
     parser.add_argument("--db1b-market", required=True, help="Quarterly BTS DB1B Market CSV or ZIP file.")

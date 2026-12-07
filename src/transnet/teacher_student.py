@@ -1,3 +1,9 @@
+"""Milestone teacher-student prototype on the airline graph.
+
+A global shortest-path teacher gives demonstrations; a tabular Q student routes
+using only its current airport's outgoing routes. Superseded by
+robust_learning.py for the final transfer study.
+"""
 from __future__ import annotations
 
 import argparse
@@ -15,12 +21,21 @@ from .metrics import airport_importance, sample_od_pairs
 
 
 def route_cost(_: str, __: str, attributes: dict[str, float]) -> float:
+    """Composite edge cost used by the milestone teacher (networkx weight callback).
+
+    cost = distance/1000 + max(arrival delay, 0)/60 + 1/frequency, so long, late and
+    infrequent routes are penalized. The two unused arguments are the edge endpoints.
+    """
     return (float(attributes.get("mean_distance", 0.0)) / 1000
             + max(float(attributes.get("mean_arrival_delay", 0.0)), 0.0) / 60
             + 1 / max(float(attributes.get("frequency", 1.0)), 1.0))
 
 
 def teacher_path(graph: nx.DiGraph, source: str, destination: str) -> list[str] | None:
+    """Full-information teacher: minimum composite-cost path on the disrupted graph.
+
+    Returns the node list from ``source`` to ``destination``, or None if no path exists.
+    """
     try:
         return nx.shortest_path(graph, source, destination, weight=route_cost)
     except (nx.NetworkXNoPath, nx.NodeNotFound):
@@ -38,6 +53,11 @@ class LocalQStudent:
         self.demonstrations: defaultdict[tuple[str, str, str], float] = defaultdict(float)
 
     def choose_action(self, graph: nx.DiGraph, current: str, destination: str, epsilon: float) -> str | None:
+        """Epsilon-greedy choice among the current airport's surviving outgoing routes.
+
+        Score = Q value + 2 x teacher demonstration count for (current, destination,
+        next hop); ties break uniformly at random. Returns None at a dead end.
+        """
         actions = list(graph.successors(current)) if current in graph else []
         if not actions:
             return None
@@ -50,6 +70,7 @@ class LocalQStudent:
         return actions[int(self.rng.choice(np.flatnonzero(values == values.max())))]
 
     def imitate(self, graph: nx.DiGraph, od_pairs: list[tuple[str, str]]) -> None:
+        """Count teacher next hops on each OD pair's teacher path (the demonstration table)."""
         for source, destination in od_pairs:
             path = teacher_path(graph, source, destination)
             if path is not None:
@@ -57,6 +78,10 @@ class LocalQStudent:
                     self.demonstrations[(current, destination, next_hop)] += 1.0
 
     def train(self, graph: nx.DiGraph, od_pairs: list[tuple[str, str]], episodes: int = 4_000) -> None:
+        """Tabular Q-learning: reward = -edge cost, +10 on arrival, at most 12 hops.
+
+        Exploration decays linearly from 0.25 to 0.05 over ``episodes``.
+        """
         for episode in range(episodes):
             source, destination = od_pairs[episode % len(od_pairs)]
             current = source
@@ -74,6 +99,7 @@ class LocalQStudent:
                     break
 
     def route(self, graph: nx.DiGraph, source: str, destination: str, max_hops: int = 12) -> list[str] | None:
+        """Greedy rollout (epsilon 0); returns the path, or None on dead end, loop or 12-hop limit."""
         path, current, visited = [source], source, {source}
         for _ in range(max_hops):
             action = self.choose_action(graph, current, destination, epsilon=0.0)
@@ -88,10 +114,17 @@ class LocalQStudent:
 
 
 def path_cost(graph: nx.DiGraph, path: list[str]) -> float:
+    """Sum of ``route_cost`` over consecutive nodes of ``path``."""
     return sum(route_cost(source, target, graph[source][target]) for source, target in zip(path, path[1:]))
 
 
 def evaluate_policies(graph: nx.DiGraph, od_pairs: list[tuple[str, str]], student: LocalQStudent) -> list[dict[str, float | str]]:
+    """Compare teacher and student on one disrupted graph.
+
+    served_fraction uses OD pairs whose endpoints survived as denominator. Mean
+    cost is also reported on jointly served pairs so the two policies are compared
+    on the same trips.
+    """
     paths_by_policy: dict[str, dict[tuple[str, str], list[str]]] = {}
     eligible_by_policy: dict[str, int] = {}
     for name, planner in (("global_teacher", teacher_path), ("local_student", student.route)):
@@ -205,6 +238,7 @@ def _write_teacher_student_findings(output_path: Path, summary: pd.DataFrame) ->
 
 
 def main() -> None:
+    """CLI: load a pickled airline graph and write teacher-student tables and a figure."""
     parser = argparse.ArgumentParser(description="Run the teacher-student local-Q routing prototype.")
     parser.add_argument("--graph", default="data/processed/airline_graph.gpickle")
     parser.add_argument("--output-dir", default="outputs")

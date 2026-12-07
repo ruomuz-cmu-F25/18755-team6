@@ -16,6 +16,13 @@ STUDIES = (("transfer", "run_complete_transfer.py", "configs/final_transfer_v2.j
 
 
 def main():
+    """Run the selected stages as subprocesses with logs and status files.
+
+    Every selected stage passes its --check-only preflight before any training
+    starts. Each stage writes <output>/<stage>.log and <stage>_process.json and must
+    leave a COMPLETED.json. With --stage all, the cascade audit and paired evidence
+    build run last and STUDY_COMPLETE.json is written only after both succeed.
+    """
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=Path("outputs/final_study_v2"))
     parser.add_argument("--check-only",action="store_true")
