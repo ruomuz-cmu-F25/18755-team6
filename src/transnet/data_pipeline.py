@@ -1,3 +1,4 @@
+"""Load BTS on-time CSVs and aggregate them into a directed airline route table."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -81,6 +82,7 @@ def load_and_aggregate_routes(
 
 
 def save_routes(routes: pd.DataFrame, output_path: str | Path) -> None:
+    """Write the route table as CSV, creating parent folders."""
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     routes.to_csv(output, index=False)

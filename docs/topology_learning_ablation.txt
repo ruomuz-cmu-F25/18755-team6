@@ -1,0 +1,41 @@
+COMPLETED TOPOLOGY LEARNING ABLATION -- checked 2026-11-28
+
+Source: outputs/final_study_v2/transfer/by_seed.csv
+SHA256: 8ebdea55f6c9387336da859897651015ea9320a3098f713cabaf5d701a91f594
+
+This is a read-only reanalysis of completed held-out tests, not a new fit.
+All entries below use attack fraction0.10. Random repetitions are averaged
+within conditions before equal-weight aggregation, as in the source table.
+Architecture and information contract: two-hop GNN, nominal-map prior enabled.
+BC: teacher imitation only. RL: reward-based Double-DQN without imitation.
+Guided: teacher imitation plus reward-based Double-DQN.
+Three training seeds:42,43,44; each method has2000 source episodes.
+Local visited training states and number of teacher queries can differ.
+
+Target | Mode | BC service% | RL service% | Guided service%
+airline | in_domain | 56.808 | 56.825 | 56.825
+  guided minus gnn_bc (service percentage points, seeds42/43/44): +0.000, +0.025, +0.025
+  guided minus gnn_rl (service percentage points, seeds42/43/44): +0.000, +0.000, +0.000
+airline | zero_shot | 56.825 | 54.392 | 48.550
+  guided minus gnn_bc (service percentage points, seeds42/43/44): -12.075, -12.150, -0.600
+  guided minus gnn_rl (service percentage points, seeds42/43/44): -7.275, -9.900, -0.350
+rail | in_domain | 33.175 | 32.942 | 33.467
+  guided minus gnn_bc (service percentage points, seeds42/43/44): +0.500, +0.225, +0.150
+  guided minus gnn_rl (service percentage points, seeds42/43/44): +1.675, -0.200, +0.100
+rail | zero_shot | 30.733 | 30.550 | 31.500
+  guided minus gnn_bc (service percentage points, seeds42/43/44): +1.800, +2.425, -1.925
+  guided minus gnn_rl (service percentage points, seeds42/43/44): +3.325, +0.975, -1.450
+
+Interpretation:
+- Air-source to rail-target guided mean exceeds BC and RL at this severity,
+  but the differences are not positive for every seed.
+- Rail-source to air-target BC exceeds guided for all three seeds here.
+- Neither adding RL to imitation nor adding imitation to RL yields a uniform
+  improvement across the evaluated directions. These findings do not support
+  an unconditional RL-superiority claim.
+- Nominal target-map access is an explicit assumption. This remains topology
+  routing, separate from the capacity and timetable tasks.
+- These comparisons are descriptive, not equivalence or significance tests.
+- Complete attack curves and other methods remain in the original source
+  tables; this selected severity is explanatory, not the entire benchmark.
+- Do not retune models using these held-out test outcomes.

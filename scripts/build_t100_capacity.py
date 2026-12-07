@@ -1,3 +1,9 @@
+"""Build the T-100 seat-capacity proxy used by the airline timetable study.
+
+Input: BTS T-100 segment zips in data/raw/bts_2025_q2/t100/.
+Output: data/processed/2025_q2/t100_route_capacity.csv with total seats,
+departures performed and mean seats per departure for each directed route.
+"""
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -5,6 +11,7 @@ import pandas as pd
 
 
 def main() -> None:
+    """Aggregate seats and departures per (ORIGIN, DEST); keep routes with departures > 0."""
     frames = []
     for path in sorted(Path('data/raw/bts_2025_q2/t100').glob('*.zip')):
         with ZipFile(path) as archive:

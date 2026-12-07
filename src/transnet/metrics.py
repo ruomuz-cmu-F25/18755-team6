@@ -1,3 +1,7 @@
+"""Structural resilience metrics for the milestone airline analysis.
+
+All functions take a networkx.DiGraph; fractions use the graph passed in.
+"""
 from __future__ import annotations
 
 from itertools import islice
@@ -7,6 +11,7 @@ import numpy as np
 
 
 def largest_weak_component_fraction(graph: nx.DiGraph) -> float:
+    """Size of the largest weakly connected component divided by the current node count."""
     if not graph:
         return 0.0
     largest = max(nx.weakly_connected_components(graph), key=len)
@@ -21,12 +26,14 @@ def global_efficiency_approximation(graph: nx.DiGraph) -> float:
 
 
 def frequency_fraction(graph: nx.DiGraph, baseline_frequency: float) -> float:
+    """Share of baseline total route frequency still carried by surviving edges."""
     if baseline_frequency == 0:
         return 0.0
     return sum(data.get("frequency", 0.0) for _, _, data in graph.edges(data=True)) / baseline_frequency
 
 
 def sample_od_pairs(graph: nx.DiGraph, sample_size: int, seed: int) -> list[tuple[str, str]]:
+    """Sample distinct ordered (origin, destination) pairs without replacement, reproducibly by seed."""
     candidates = [(source, target) for source in graph for target in graph if source != target]
     if not candidates:
         return []
@@ -36,6 +43,7 @@ def sample_od_pairs(graph: nx.DiGraph, sample_size: int, seed: int) -> list[tupl
 
 
 def reachability_fraction(graph: nx.DiGraph, od_pairs: list[tuple[str, str]]) -> float:
+    """Share of od_pairs with a directed path; a removed endpoint counts as unreachable."""
     if not od_pairs:
         return 0.0
     reachable = 0
@@ -46,6 +54,7 @@ def reachability_fraction(graph: nx.DiGraph, od_pairs: list[tuple[str, str]]) ->
 
 
 def evaluate_graph(graph: nx.DiGraph, baseline_frequency: float, od_pairs: list[tuple[str, str]]) -> dict[str, float]:
+    """Return node/edge counts, LWCC fraction, efficiency, frequency share and OD reachability."""
     return {
         "nodes_remaining": graph.number_of_nodes(),
         "edges_remaining": graph.number_of_edges(),
@@ -57,6 +66,7 @@ def evaluate_graph(graph: nx.DiGraph, baseline_frequency: float, od_pairs: list[
 
 
 def airport_importance(graph: nx.DiGraph) -> list[dict[str, float | str]]:
+    """Rank airports by betweenness, degree and flight frequency."""
     betweenness = nx.betweenness_centrality(graph, normalized=True)
     pagerank = nx.pagerank(graph, weight="frequency")
     rows = []

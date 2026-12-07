@@ -1,0 +1,25 @@
+{
+  "source_year": 2018,
+  "port_rows": 887,
+  "edge_table_rows": 28104,
+  "unique_undirected_links": 14052,
+  "connected_components": 1,
+  "null_edge_cells": 0,
+  "duplicate_ordered_pairs": 0,
+  "self_loops": 0,
+  "unknown_port_endpoints": 0,
+  "all_rows_have_identical_reverse": true,
+  "port_columns": [
+    "port",
+    "ISO3",
+    "Country Name"
+  ],
+  "edge_columns": [
+    "port1",
+    "port2",
+    "GC",
+    "weight"
+  ],
+  "interpretation": "The edge table stores each undirected link in both directions with identical values. Do not sum reverse records as independent services. Preserve author-defined edge semantics; immediate nonstop adjacency, available capacity, loads and travel times have not been established from these files.",
+  "download_status": "Alternative author-published GLSN files downloaded and parsed successfully. UNCTAD original download remains blocked by HTTP 403."
+}

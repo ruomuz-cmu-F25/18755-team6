@@ -1,0 +1,102 @@
+THREE-DOMAIN REPRODUCTION GUIDE -- 2026-11-28
+
+Current work is already running. Check before starting any manual command:
+  python scripts/check_three_domain_progress.py
+A controller marked live owns its queue. Never run a second worker against its
+output folder. The commands below describe sequential reproduction after the
+active queue finishes, or in an isolated project copy with no active workers.
+
+Environment
+Use one Python environment from the project root. Install editable source and
+additional learning dependencies:
+  python -m pip install -e .
+  python -m pip install -r requirements-transfer.txt
+The completed studies additionally require their original processed source
+graphs and sealed source checkpoints; this is not a data-free demonstration.
+Preserve data/raw/freight_glsn_2018/ original workbooks and provenance manifest.
+Restore missing original freight files from the pinned manifest with:
+  python scripts/download_freight_data.py
+Verify files without changing them or accessing the network:
+  python scripts/download_freight_data.py --check-only
+The Excel loader requires openpyxl, included in requirements-transfer.txt.
+Air/rail graph hashes and source checkpoints are checked against the completed
+outputs/final_study_v2/transfer/protocol.json before new evaluations are allowed.
+Do not regenerate or replace those graphs during a sealed run.
+
+Stage commands (one at a time, with full declared budgets)
+  python scripts/run_freight_transfer.py --check-only
+  python scripts/run_freight_transfer.py --stage frozen
+  python scripts/run_freight_source.py --stage freight-train
+  python scripts/run_freight_transfer.py --stage reverse
+  python scripts/run_unified_capacity.py --check-only
+  python scripts/run_unified_capacity.py --stage all
+  python scripts/summarize_three_domain.py
+  python scripts/refresh_three_domain_presentation.py
+The source wrapper supplies exact optimizer/replay/RNG continuation. Use that
+wrapper for freight training, rather than the original non-resuming learner.
+The presentation also requires the completed independent airline timetable
+study. It does not substitute partial or synthetic values for missing results.
+
+CLI parameter meanings and allowable values
+Freight transfer and freight-source wrapper:
+- --stage: frozen (incoming source checkpoints), freight-train (new freight
+  source models), reverse (freight to each target), all (combined legacy entry).
+  The sequential wrapper commands above preserve exact training continuation.
+- --source-study PATH: completed air/rail topology source study containing
+  protocol.json, COMPLETED.json and all required model checkpoints.
+  Default: outputs/final_study_v2/transfer.
+- --output PATH: freight extension output, default outputs/freight_transfer_v1.
+  Use the same path across its stages. Existing output is reusable only when
+  pinned data, code, configuration and source checkpoint identities match.
+- --check-only: validate prerequisites without training or policy evaluation.
+
+Shared capacity runner:
+- --stage: train, test or all; default all. Test requires every declared model.
+- --output PATH: default outputs/unified_capacity_v1. Reusing a folder requires
+  an unchanged pinned protocol; exact batch state is restored when applicable.
+- --check-only: exercise contracts and prerequisite checks without formal fits.
+- Formal settings are CONFIG in scripts/run_unified_capacity.py. Three seeds,
+  40 batches of64 training requests, four method variants and three domains
+  produce36 models. Each of468 test contexts evaluates40 policies, or18,720
+  policy units. A unit contains64 requests, not just one route decision.
+- Attack scope is node or edge; kind random or targeted; fractions are
+  0,.05,.1,.2,.3. Fractions are proportions of nominal nodes/resources.
+- Pressure is .25,.5,1: expected initially remaining capacity share. It is not
+  an empirically measured passenger load factor. Background draws are coupled
+  across pressures and success consumes residual capacity within each batch.
+Do not edit CONFIG in an active study or shorten budgets for formal results.
+The synthesis/presentation commands intentionally use the canonical study paths.
+Custom-output experiments need explicit adaptation of their evidence inputs;
+changing --output alone does not redirect the final synthesis.
+
+Completion evidence
+- Freight incoming: FROZEN_COMPLETE.json, 2,132 policy units.
+- Freight source: FREIGHT_TRAIN_COMPLETE.json, 18 complete2000-episode models.
+- Reverse: REVERSE_COMPLETE.json, 5,460 total extension policy units. Some
+  baselines are shared with incoming evaluations; do not add stage counts twice.
+- Capacity: TEST_COMPLETE.json, 36 models and18,720 policy units.
+- Synthesis: deliverables/three_domain_results/SYNTHESIS_COMPLETE.json, complete
+  raw-condition grids and matching output hashes.
+- Final slides: nine production slides with eight main and one backup, followed
+  by visual review. Private layout fixtures are synthetic and never final data.
+CSV files written before their phase completes are partial, even when readable.
+
+Interpretation
+A transferable architecture and successful execution are necessary, not proof
+of useful transfer. Report source-only selected frozen-model scores, matched
+heuristics, teacher references, all declared domains/severities/pressures and
+seed variation. Matching greedy can support limited transfer but does not show
+an advantage from learning. Target nominal-map access is an explicit assumption.
+No target outcome labels or target updates enter source checkpoint selection.
+Freight links mean shared liner service, not necessarily direct sailing legs.
+Common capacities/background loads/delays are normalized simulations on real
+observed topology; the separate timetable task has different units and metrics.
+
+Windows checkpoint file-lock recovery:
+For an existing sealed capacity run, use the storage-only retry adapter:
+  python scripts/run_unified_capacity_runtime.py --stage all
+Do not run this manually while a capacity controller is live. The resumed queue
+already uses this adapter. Original experiment code and protocol identities
+remain unchanged; a separate runtime manifest pins the adapter implementation.
+The adapter retries PermissionError during atomic replacement. Persistent errors
+still stop with the old checkpoint intact; incomplete writes are not accepted.

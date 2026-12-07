@@ -1,0 +1,306 @@
+{
+  "slides": 9,
+  "synthetic_fixture": false,
+  "source_sha256": {
+    "outputs\\final_study_v2\\transfer\\protocol.json": "c6df005bf02bf67001fde0c871d8257fa5944975c1a17dc5af2872a454754835",
+    "outputs\\freight_transfer_v1\\protocol.json": "d50a1d814c7da0f384b5e3c3658ee282f1bb255e343cd4b84815792ce24fa6b7",
+    "outputs\\unified_capacity_v1\\protocol.json": "4a79ddb1d9675592f56ee6a17b8bad50fd827ab1fb58cb26aede7731d1c93e96",
+    "outputs\\freight_transfer_v1\\policy_results.csv": "5261c780979f901efa0e71f301cc558f471efcff70932bc139e5166de8e26e81",
+    "outputs\\unified_capacity_v1\\policy_results.csv": "3c28a38c0dd05aa69a61df95e5c0e845bff596b909f225d9607e79bfb8a731c6",
+    "outputs\\final_study_v2\\transfer\\policy_results.csv": "0de56e0ab18ea79c980c06f15c717eaec1a3c99ee965b526c53a5ce4694032e3",
+    "scripts\\summarize_three_domain.py": "90ecbb74481b317527fe2305a2b4af634c1e12adca068e3db52089f720ca10ac",
+    "src\\transnet\\extension_delivery.py": "a28774b5450303b5f2a7f26c62467b43764c13700278d2ac18bd040524f97409",
+    "outputs\\final_study_v2\\cascade\\protocol.json": "977f72eb80393d72a06a022ce970cf6b4537d6b893cc572ce753991c04e57619",
+    "outputs\\final_study_v2\\cascade\\results.csv": "895e64990613e4053b18d158b053cd5ac5fba8a414e350247418ff067338ac82",
+    "outputs\\final_study_v2\\cascade\\summary.csv": "6b0b597c4df40ea6e4d5bf5762c673da26c981ff5e3e825d93fb01a7bc1f7647",
+    "outputs\\final_study_v2\\cascade\\cascade_robustness.png": "bdfd861cb7d13447bb7646905d083af11a3f5c73f21056ca80173495693eaf7f",
+    "outputs\\unified_capacity_v1\\storage_runtime_adapter.json": "179d6beead8e7f49849e5f7b46b46390bc13b1a0eebfe2ee80d93b73e05f2601",
+    "scripts\\run_unified_capacity_runtime.py": "f8d41cedd8ad416a814e70f9c2b69e41b6bbf1d70c202f076a127f59b6503091",
+    "src\\transnet\\atomic_storage.py": "91533c9503fddc13045f96690eb049d2a747c01d648614b9916407d13f138873",
+    "outputs\\final_study_v2\\transfer\\summary.csv": "52bbd5323d67bf91dba979a0bbb6af8ae7ceac4c1d7c56cb6ba66a32c34cbbc9",
+    "outputs\\final_study_v2\\transfer\\structural_results.csv": "f8eba4d0d98b70f0353755ed04d5b1875c063fb2dc289bf6b5aeabead4796877",
+    "configs\\conditional_recovery_v1.json": "ff06a82358f3194a642b4758a64d1197827efb3c643f971f3a451def702046be",
+    "data\\processed\\2025_q2\\operational_date_split.json": "4c8fdfecde01797faea6a3cb3e7384b524c80b9b9140b3f936b44135b1ca3c63",
+    "outputs\\conditional_recovery_memoryfix_v2\\study\\TEST_COMPLETE.json": "6534b1c2c0a816559fcdbd95eb9449ec63ce76ec962286c53dbcf5f58d0a9854",
+    "outputs\\conditional_recovery_memoryfix_v2\\study\\FROZEN_SELECTION.json": "d310a8852d1dcf2cd0077f55e89ba046b810c2f13c46595e366a9d328b64c182",
+    "outputs\\conditional_recovery_memoryfix_v2\\study\\test_by_seed.csv": "5f7de5d1a330dcece9eef9a33200d89c364a4f9c1b0b263b47eb5d5534ee37c1",
+    "deliverables\\three_domain_results\\structural_resilience.csv": "b09701b0f153402d52e808908931b9401337119410095dddbf2c44d60253c1a4",
+    "deliverables\\three_domain_results\\capacity_greedy_comparison.csv": "c6cd2b88cef045828bf1ffa5afb8587a3626ec22feb2987e0ee3fe2812f63a13",
+    "scripts/build_three_domain_evidence.py": "9f9bd75471f1ed47d9b5783b720aeab18ba27d3996e373ad40575cf0a7683385",
+    "scripts/build_three_domain_presentation.mjs": "a133828b06cccad645f4e8c1128b856102b49c6fa81b4005af46bdfd6649a788",
+    "scripts/refresh_three_domain_presentation.py": "7b12821c59ad421de7b4f41186d724435e170e7da3b8078fd7fab841116535c2"
+  },
+  "validation": {
+    "finalPath": "C:\\Users\\严苏杰\\Desktop\\network_project\\.codex-build\\three_domain_presentation\\final\\finalized\\transnet_three_domain_1795985600683.pptx",
+    "receiptPath": "C:\\Users\\严苏杰\\Desktop\\network_project\\.codex-build\\three_domain_presentation\\final\\validation-1795985600683.json",
+    "schemaVersion": "presentation-finalization.v1",
+    "finalSha256": "c1ff9ee41f6a6d37d67683b563053b93a3882026fbb4098bfa7645ffc340383b",
+    "byteCount": 60115,
+    "packageIntegrity": {
+      "chart_count": 2,
+      "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+      "finding_count": 0,
+      "findings": [],
+      "notes_parts_skipped": 9,
+      "relationship_part_count": 30,
+      "slide_count": 9,
+      "status": "pass",
+      "exitCode": 0,
+      "findingCount": 0,
+      "warnings": []
+    },
+    "presentationLayout": {
+      "finding_count": 0,
+      "findings": [],
+      "font_policy": {
+        "checked_text_script_count": 162,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "Arial"
+        ],
+        "observed_font_use_counts": {
+          "Arial": 162
+        },
+        "passed": true,
+        "performed": true
+      },
+      "slide_count": 9,
+      "slide_size_in": [
+        13.3333,
+        7.5
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "exitCode": 0,
+      "findingCount": 0,
+      "fontPolicy": {
+        "checked_text_script_count": 162,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "Arial"
+        ],
+        "observed_font_use_counts": {
+          "Arial": 162
+        },
+        "passed": true,
+        "performed": true
+      }
+    },
+    "fontSelection": {
+      "basis": "design",
+      "approvedFamilies": [
+        "Arial"
+      ],
+      "scriptFonts": {},
+      "referenceSha256": null,
+      "referenceFontsVerifiedInEncodedText": false,
+      "checked_text_script_count": 162,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 162
+      },
+      "passed": true,
+      "performed": true
+    },
+    "firstPartyImport": {
+      "performed": true,
+      "passed": true,
+      "slideCount": 9,
+      "sha256": "c1ff9ee41f6a6d37d67683b563053b93a3882026fbb4098bfa7645ffc340383b",
+      "runtimeNodeModules": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\node_modules",
+      "nodeExecutable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe"
+    },
+    "nativeTableArithmetic": {
+      "performed": true,
+      "checked_column_count": 0,
+      "checks": [],
+      "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+      "eligible_table_count": 0,
+      "finding_count": 0,
+      "findings": [],
+      "native_table_count": 4,
+      "passed": true,
+      "schema_version": "presentation-native-table-arithmetic.v1",
+      "skipped_tables": [
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 2,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 5,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 6,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 9,
+          "table": 1
+        }
+      ],
+      "slide_count": 9,
+      "warning_count": 0,
+      "warnings": []
+    },
+    "nativeChartTitles": {
+      "performed": true,
+      "checks": [
+        {
+          "chart": 1,
+          "slide": 3,
+          "status": "present"
+        },
+        {
+          "chart": 2,
+          "slide": 3,
+          "status": "present"
+        }
+      ],
+      "finding_count": 0,
+      "findings": [],
+      "native_chart_count": 2,
+      "native_powerpoint_verified": false,
+      "passed": true,
+      "presentation_sha256": "c1ff9ee41f6a6d37d67683b563053b93a3882026fbb4098bfa7645ffc340383b",
+      "schema_version": "presentation-native-chart-titles.v1",
+      "slide_count": 9,
+      "source_text_emitted": false,
+      "unresolved_linked_title_count": 0
+    },
+    "sourceDerivedPolicyFlags": [
+      "--expected-slide-size-emu",
+      "12192000,6858000",
+      "--validate-heading-fit",
+      "--require-native-table-slide",
+      "2",
+      "--require-native-table-slide",
+      "5",
+      "--require-native-table-slide",
+      "6",
+      "--require-native-table-slide",
+      "9",
+      "--cover-role",
+      "none",
+      "--expected-slide-count",
+      "9",
+      "--approved-font-family",
+      "Arial"
+    ],
+    "nativeChartValidation": {
+      "detectedOwnerSlides": [
+        3
+      ],
+      "detectedChartCount": 2,
+      "targetApplication": "portable",
+      "sourceChartOwnersExplicitlyDeclared": true,
+      "validatorRan": true,
+      "passed": true
+    },
+    "nativeQuantitativeCharts": {
+      "report": {
+        "claim_boundary": "OOXML/workbook structural validation only; source provenance and native PowerPoint opening remain separate checks.",
+        "expected_quantitative_chart_slides": [
+          3
+        ],
+        "failed_slide_count": 0,
+        "failed_slides": [],
+        "formal_human_reviewed": false,
+        "native_application_open_verified": false,
+        "package_sha256": "c1ff9ee41f6a6d37d67683b563053b93a3882026fbb4098bfa7645ffc340383b",
+        "passed": true,
+        "results": [
+          {
+            "approved_source_figure_exception": false,
+            "charts": [
+              {
+                "cache_reference_ranges_verified": true,
+                "embedded_workbook_count": 1,
+                "embedded_workbook_sheet_count": 1,
+                "native_chart_types": [
+                  "barChart"
+                ],
+                "numeric_cache_point_count": 6,
+                "series_formula_count": 4,
+                "workbook_numeric_cell_count": 6
+              },
+              {
+                "cache_reference_ranges_verified": true,
+                "embedded_workbook_count": 1,
+                "embedded_workbook_sheet_count": 1,
+                "native_chart_types": [
+                  "barChart"
+                ],
+                "numeric_cache_point_count": 3,
+                "series_formula_count": 2,
+                "workbook_numeric_cell_count": 3
+              }
+            ],
+            "failure_codes": [],
+            "native_chart_count": 2,
+            "raster_picture_count": 0,
+            "required_native_chart_count": 1,
+            "slide_number": 3,
+            "status": "passed"
+          }
+        ],
+        "schema_version": "owner-private.quantitative-chart-native-gate.v1",
+        "slide_count": 9,
+        "source_attachments_accessed": false,
+        "validated_slide_count": 1
+      },
+      "exitCode": 0,
+      "validatedSlideCount": 1,
+      "requiredOwnerSlides": [
+        3
+      ],
+      "approvedSourceFigureExceptionSlides": []
+    },
+    "chartDataPackaging": {
+      "conversion": "chart_data_snapshot",
+      "converted_chart_count": 2,
+      "converted_charts": [
+        {
+          "chart_part": "ppt/slides/charts/chart1.xml",
+          "owner_slide": 3,
+          "point_count": 6,
+          "series_count": 2,
+          "workbook_part": "ppt/embeddings/chart-data-snapshot-001.xlsx"
+        },
+        {
+          "chart_part": "ppt/slides/charts/chart2.xml",
+          "owner_slide": 3,
+          "point_count": 3,
+          "series_count": 1,
+          "workbook_part": "ppt/embeddings/chart-data-snapshot-002.xlsx"
+        }
+      ],
+      "detected_chart_owner_slides": [
+        3
+      ],
+      "experimental": true,
+      "input_sha256": "b890c1789abeefa7f0b6d2147cb4b6e0184b2e66df4d084c20e2613deeadebc1",
+      "new_formulas_describe_snapshot_only": true,
+      "output_bytes": 60115,
+      "output_sha256": "c1ff9ee41f6a6d37d67683b563053b93a3882026fbb4098bfa7645ffc340383b",
+      "portable_chart_validation_passed": true,
+      "portable_validated_owner_slides": [
+        3
+      ],
+      "preserved_existing_workbook_chart_count": 0,
+      "preserved_existing_workbook_charts": [],
+      "schema_version": "experimental.literal-chart-workbook-snapshot.v1",
+      "source_formula_required_slides": [],
+      "source_formulas_preserved": false,
+      "source_workbook_preserved": false,
+      "source_workbook_required_slides": []
+    }
+  }
+}

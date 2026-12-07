@@ -114,9 +114,9 @@ def main() -> None:
         adapter.reset()
         teacher_actions = None
         if episode <= args.warm_start_episodes or rng.random() < args.teacher_probability:
-            solution = solve_global_teacher(flights, demand[:min(len(demand), 30)])
+            solution = solve_global_teacher(flights, demand)
             teacher_actions = {request_id: itinerary.flight_ids for request_id, itinerary in solution.assignments.items() if itinerary is not None}
-        student.train_episode(adapter, epsilon=max(0.03, 0.25 * (1 - episode / args.episodes)), reset=False, teacher_actions=teacher_actions)
+        student.train_episode(adapter, epsilon=max(0.03, 0.25 * (1 - episode / args.episodes)), reset=False, teacher_actions=teacher_actions, max_steps=max(32, len(demand) * (args.airport_limit + 1)))
         if episode % args.checkpoint_interval == 0:
             metrics = evaluate_student(student, data, validation, args.requests, args.airport_slots_per_hour, args.observation_radius, mask)
             metrics["episode"] = episode
@@ -135,7 +135,7 @@ def main() -> None:
             "student": evaluate_student(student, data, scenarios, args.requests, args.airport_slots_per_hour, args.observation_radius, mask),
             "greedy": evaluate_baseline(data, scenarios, args.requests, args.airport_slots_per_hour, "greedy"),
             "no_rerouting": evaluate_baseline(data, scenarios, args.requests, args.airport_slots_per_hour, "no_rerouting"),
-            "teacher": evaluate_teacher(data, scenarios, min(args.requests, 30), args.airport_slots_per_hour),
+            "teacher": evaluate_teacher(data, scenarios, args.requests, args.airport_slots_per_hour),
         }
 
     results = evaluate_policy_set(test)

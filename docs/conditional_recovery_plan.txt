@@ -1,0 +1,89 @@
+Targeted method revision, 2026-11-26
+===================================
+
+Why another larger GNN is not the next step
+------------------------------------------
+Completed transfer experiments show that two-hop greedy already attains the
+route-completion oracle on airline tests. It cannot be exceeded on the same
+metric. Do not relabel a tie as a learned-method advantage.
+
+A completed 48-case validation-only diagnosis found:
+- two-hop greedy and the joint teacher both average 0.814055 service;
+- two-hop greedy utility averages 30126.9583, teacher 31918.0;
+- approximately 5.61% of teacher utility remains as room for better routing;
+- all 48 individual-optimum allocations fit jointly;
+- none of 24 paired 50% seat-loss conditions lowers teacher utility.
+Thus the original workload is a light-load control, not proof of meaningful
+capacity competition. These are validation diagnostics, not final test results.
+
+A completed prespecified TRAINING-ONLY headroom screen used three training
+months, random/targeted route failures, and all four available-seat fractions:
+1.0, 0.5, 0.2, 0.1. Only one of six cases at fraction 0.1 exhibited a joint
+capacity conflict; high-pressure conditions still need honest reporting.
+No fraction is presented as observed passenger occupancy. The screen did not
+choose a favorable test scenario or train a model to a known test result.
+
+Concrete changes in the isolated implementation
+-----------------------------------------------
+1. Retain the relation between a candidate action and its own downstream options.
+   Flat pooling cannot distinguish some states whose correct first actions differ.
+2. Provide request/remaining-seat consumption, remaining route budget, and remaining
+   local workload count. Future OD identities are still hidden from the student.
+3. Distil a residual JOINT batch teacher at request boundaries. The previous
+   teacher guides one request at a time and cannot teach future capacity allocation.
+   If the learner departs from the expert prefix, skip stale mid-request labels;
+   replan the joint teacher at the next request boundary.
+4. Keep matched input/parameter/budget controls:
+   pooled_batch: all same inputs, flattened downstream context, joint teacher;
+   linked_batch: candidate-specific downstream context, joint teacher;
+   linked_local: candidate-specific context, single-request teacher.
+All three have 1886 parameters, identical training scenario streams, and the
+same declared 1000-episode budget and three seeds. The older 2000-episode
+models are separate controls, not called matched-budget comparisons.
+The model is a small feature-based neural Q policy with imitation; it is not
+mislabelled as a new GNN or a complete cascade-trained RL agent.
+
+The new experiment prespecifies ALL four synthetic spare-capacity fractions
+in training, validation and final testing. It retains zero-pressure controls
+rather than selecting only cases in which the new policy wins. Fractional seat
+availability stands for limited allocatable recovery seats, not measured loads.
+Per-request utility and passenger-weighted service remain separate objectives.
+
+Existing running training is not edited, stopped, or overwritten. Its outputs
+remain a reproducible light-load/control study. The new code and outputs are
+separate, with data/code hashes and incompatible-checkpoint checks.
+
+Run after deciding how to allocate CPU time to the existing control run
+--------------------------------------------------------------------
+Set-Location "C:\Users\严苏杰\Desktop\network_project"
+$env:PYTHONPATH="src"
+& "D:\anaconda\python.exe" scripts/run_conditional_recovery.py --check-only
+& "D:\anaconda\python.exe" scripts/run_conditional_recovery.py
+
+This runs 9 models at 1000 episodes each, full validation over 192 conditions,
+and saves FROZEN_SELECTION.json. The final test set is not evaluated by default.
+There are 2016 held-out test contexts in the declared expanded design.
+Checkpoint weights and RNG are saved every ten episodes for resumption.
+
+Read these before spending the held-out test set:
+outputs/conditional_recovery_v1/validation_gain_by_seed.csv
+outputs/conditional_recovery_v1/VALIDATION_EVIDENCE.json
+outputs/conditional_recovery_v1/FROZEN_SELECTION.json
+
+A credible improvement should have positive paired validation utility gain
+across the three seeds while retaining service, not just one favorable run.
+If evidence is weak, report it and do not claim superiority. Frozen test
+execution is available for the complete prespecified comparison (including
+negative results); it does not silently tune or change the selected weights:
+  & "D:\anaconda\python.exe" scripts/run_conditional_recovery.py --evaluate-test
+
+Do not add or retune weights using the test scores. Changes after freezing
+require a fresh isolated protocol, and a new untouched test set for a new claim.
+
+
+Current-run preservation: the user started the isolated experiment before the
+service-preserving checkpoint proposal was finalized. The exact launched source
+has been retained and hashed under training_source/. The proposal is stored as
+a patch, not silently applied to this run. Use an independent acceptance check
+for utility gain and service preservation; utility-only selection does not prove
+Pareto improvement. Future changed selection rules require a fresh protocol.

@@ -1,0 +1,36 @@
+{
+  "policies": [
+    "static",
+    "shortest",
+    "capacity_only",
+    "multi_factor"
+  ],
+  "scopes": [
+    "node",
+    "edge",
+    "compound"
+  ],
+  "attacks": [
+    "random",
+    "targeted"
+  ],
+  "fractions": [
+    0.0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "tolerances": [
+    0.2,
+    0.5,
+    1.0
+  ],
+  "random_repeats": 3,
+  "max_hops": 3,
+  "weights": {
+    "distance": 0.55,
+    "delay": 0.15,
+    "utilization": 0.25,
+    "connections": 0.05
+  }
+}

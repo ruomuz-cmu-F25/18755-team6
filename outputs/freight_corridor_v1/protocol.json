@@ -1,0 +1,194 @@
+{
+  "config": {
+    "schema": "transnet-shanghai-hamburg-corridor-v1",
+    "requests_per_case": 64,
+    "scenario_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "disruptions": [
+      "normal",
+      "suez_closed",
+      "rail_closed",
+      "suez_and_rail_closed"
+    ],
+    "sea_price_multipliers": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "remaining_capacity_fractions": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "delivery_deadlines_days": [
+      50,
+      70
+    ],
+    "scenario_variation": 0.1,
+    "cost_scale_usd": 8000.0,
+    "delay_value_usd_per_day": 50.0,
+    "model_sources": [
+      "airline",
+      "freight"
+    ],
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "method": "guided_two_hop",
+    "input_status": "All per-leg prices, durations, capacities and perturbations below are SIMULATED assumptions, not carrier quotations, measured operations or calibrated market estimates.",
+    "rail_status": "Pakistan-Iran-Turkiye corridor is conditional. July 2026 government release discusses revival; no through rail availability is asserted. rail_closed explicitly tests unavailability.",
+    "scope": "Small corridor case study with three prespecified routes, not a full world multimodal dataset. Frozen policy benchmarks use unchanged numeric inputs and weights. Transit deadline is externally audited; existing local policies have no new deadline input.",
+    "sources": [
+      {
+        "title": "CMA CGM AS1, January 2026 brochure",
+        "url": "https://www.cma-cgm.com/assets/public/documents/AS1_2.pdf",
+        "supports": "Published Shanghai-Karachi maritime connectivity, not a present booking guarantee"
+      },
+      {
+        "title": "Government of Pakistan, July 31 2026 rail cooperation",
+        "url": "https://pid.gov.pk/site/press_detail/33420",
+        "supports": "ITI corridor revival discussions; conditional rail leg"
+      },
+      {
+        "title": "Port of Hamburg North Europe-Turkey",
+        "url": "https://www.hafen-hamburg.de/de/services/north-europe-turkey/",
+        "supports": "Published Turkey-Hamburg sea service, not an end-to-end container contract"
+      },
+      {
+        "title": "UNCTAD Review of Maritime Transport 2024 overview",
+        "url": "https://unctad.org/system/files/official-document/rmt2024overview_en.pdf",
+        "supports": "Red Sea rerouting motivation; NOT calibration of these numerical inputs"
+      }
+    ],
+    "legs": [
+      [
+        "Shanghai_port",
+        "Singapore_port",
+        "sea",
+        500,
+        7,
+        64
+      ],
+      [
+        "Singapore_port",
+        "Suez_gateway",
+        "sea",
+        1300,
+        16,
+        48
+      ],
+      [
+        "Suez_gateway",
+        "Hamburg_port",
+        "sea",
+        1400,
+        10,
+        48
+      ],
+      [
+        "Singapore_port",
+        "Cape_of_Good_Hope",
+        "sea",
+        2000,
+        25,
+        32
+      ],
+      [
+        "Cape_of_Good_Hope",
+        "Hamburg_port",
+        "sea",
+        1500,
+        17,
+        32
+      ],
+      [
+        "Singapore_port",
+        "Karachi_port",
+        "sea",
+        1200,
+        18,
+        16
+      ],
+      [
+        "Karachi_port",
+        "Karachi_rail",
+        "transfer",
+        300,
+        2,
+        16
+      ],
+      [
+        "Karachi_rail",
+        "Istanbul_rail_via_Iran",
+        "rail",
+        2000,
+        18,
+        16
+      ],
+      [
+        "Istanbul_rail_via_Iran",
+        "Istanbul_port",
+        "transfer",
+        300,
+        2,
+        16
+      ],
+      [
+        "Istanbul_port",
+        "Hamburg_port",
+        "sea",
+        1000,
+        14,
+        16
+      ]
+    ],
+    "routes": {
+      "suez": [
+        "Shanghai_port",
+        "Singapore_port",
+        "Suez_gateway",
+        "Hamburg_port"
+      ],
+      "cape": [
+        "Shanghai_port",
+        "Singapore_port",
+        "Cape_of_Good_Hope",
+        "Hamburg_port"
+      ],
+      "hybrid": [
+        "Shanghai_port",
+        "Singapore_port",
+        "Karachi_port",
+        "Karachi_rail",
+        "Istanbul_rail_via_Iran",
+        "Istanbul_port",
+        "Hamburg_port"
+      ]
+    }
+  },
+  "code_sha256": {
+    "scripts\\run_freight_corridor.py": "6666249f0fbabd0643037d5fae778ddef173d51c14d66577c29dcf90660fee43",
+    "configs\\freight_corridor_v1.json": "a21a503ae4d1911857604e676a132fbe3386172de810e13b2b5064a0a5e2e3c4",
+    "src\\transnet\\unified_capacity_domain.py": "f53069f84522d72d7490591a7fa1a13c35ac9091fb5aa9ba943d4a8c7a8fdee5",
+    "src\\transnet\\capacity_student.py": "3095daa7381433c9f184674500f6d8a6a64cf52fb957c6eb266cce508e2be4f0",
+    "src\\transnet\\unified_capacity_study.py": "5214cfc6ce2dd682b0c43faea5a422a585576fef0883ca881f6480b275793b45"
+  },
+  "frozen_weight_sha256": {
+    "outputs\\unified_capacity_v1\\models\\airline_guided_two_hop_42\\best.pkl": "2912e9509f23b32b25208816d382ea63cac6de39a54be77bc322a6bbd1899b46",
+    "outputs\\unified_capacity_v1\\models\\airline_guided_two_hop_43\\best.pkl": "5a98ab593de29cd653b2a935bf3e408e605dfc81ff5a7eac5a03faceac5b0258",
+    "outputs\\unified_capacity_v1\\models\\airline_guided_two_hop_44\\best.pkl": "4699332354e4697ebf25d6b00ff9632db588ea05dc560c7be33b86d7436b0849",
+    "outputs\\unified_capacity_v1\\models\\freight_guided_two_hop_42\\best.pkl": "f937e478a102e811f9925fa24e9dad906cef6d739cf4ddcb609c5e5aff8ce44e",
+    "outputs\\unified_capacity_v1\\models\\freight_guided_two_hop_43\\best.pkl": "2d03bbaed0491c52a8a3a6ebb3d8e26d23dd84cdf1cdca2e443d3d06730fbbcb",
+    "outputs\\unified_capacity_v1\\models\\freight_guided_two_hop_44\\best.pkl": "53629b246c07f17a99e7683130843da8f52cf1f2fe9b10426c125c9f1dfdadaa"
+  },
+  "objective": "Existing reward: successful normalized quote plus extra-delay cost, reject rollback. Total journey time/deadline is separately audited. Deadline reference uses global route feasibility; local models do not receive deadline as a new input.",
+  "no_training": true,
+  "scope": "Scenario study with assumed prices/durations/capacities, conditional rail availability; not observed operational or monetary-saving evidence."
+}

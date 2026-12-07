@@ -1,0 +1,38 @@
+FINAL RESULTS -- TransNet, 29 November 2026
+
+Start with presentation/transnet_proposal_applications_v3.pptx (editable)
+or presentation/transnet_proposal_applications_v3.pdf.
+Main slides 1-8, slide 9 backup. Speaker notes and talk timing sit beside them.
+APPLICATION_EXTENSIONS_ZH.txt explains the application examples in Chinese.
+Airline A1-to-unseen-A2 and connected sea-rail-sea routing are future extensions,
+not completed test results. The strait/rate scenario is illustrative.
+
+Completed results:
+- topology_generalization.csv and topology_transfer.png: frozen three-network
+  topology routing. Six off-diagonal transfer directions, three training seeds.
+- unified_capacity_generalization.csv and capacity_transfer_10pct.png:
+  separate shared simulated-capacity routing task.
+- capacity_greedy_comparison*.csv: all matched baseline differences and seeds.
+- capacity_binding_controls.csv: limited versus unbounded teacher controls.
+- structural_resilience.csv and associated figures: connectivity/OD reachability.
+- airline_cascade_summary.csv: separate heuristic flow-overload experiment.
+- outputs/conditional_recovery_memoryfix_v2/study/test_*.csv: separate independent
+  airline timetable results, including utility and passenger service.
+
+Source policy CSVs, split/selection metadata and protocols are included at the
+paths recorded by presentation/evidence.json. This supports numerical audit of
+released tables. Training checkpoints and original full datasets are not included.
+Full retraining still requires the data preparation described in project docs.
+
+From the repository root, with project dependencies installed:
+  python scripts/summarize_three_domain.py
+  python scripts/refresh_three_domain_presentation.py
+The PPT exporter additionally needs the local ArtifactTool runtime described by
+.codex-build/final_presentation/runtime.json, which is a machine-local prerequisite
+and is not bundled. The exported PPTX/PDF can be opened directly.
+
+RELEASE_MANIFEST.json records hashes of the released evidence and presentation.
+SYNTHESIS_COMPLETE.json seals the original result synthesis. Raw-source hashes
+identify original experiment artifacts, not a claim of new training after release.
+All directions/seeds are retained; the main deck focuses on generalization and
+applications, while full capacity comparisons remain available for review.

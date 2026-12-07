@@ -1,0 +1,147 @@
+TRANSNET: RUNNING AND REPRODUCING THE PRESENTATION STUDIES
+=======================================================
+Run commands from the project root. The supplied machine uses D:/anaconda/python.exe.
+Use its Python rather than an unrelated notebook kernel. The existing experiment
+continues in the background; the presentation scripts only read result files.
+
+1. Dependencies and inputs
+--------------------------
+PowerShell setup for a new environment:
+  python -m pip install -r requirements-transfer.txt
+  $env:PYTHONPATH="src"
+The requirements file includes the base requirements plus scipy, torch,
+threadpoolctl and psutil. Existing run protocol.json files record actual package
+versions and data/code hashes; deliverables/environment_20261126.json provides
+an additional environment snapshot. Presentation authoring uses the bundled
+@oai/artifact-tool runtime recorded in .codex-build/final_presentation/runtime.json.
+It is separate from the experiment's Python dependencies.
+
+Required original inputs:
+- Topology graphs: load_networks in src/transnet/topology_transfer.py; data/processed/routes.csv and data/processed/tfl/tube_edges.csv.
+- BTS raw schedule ZIPs: data/raw/bts_2025_q2/ontime/
+- DB1B market ZIP: data/raw/bts_2025_q2/db1b/
+- Seat proxy: data/processed/2025_q2/t100_route_capacity.csv
+- Disjoint date split: data/processed/2025_q2/operational_date_split.json
+Hash identities are authoritative. Missing files must be supplied, not replaced
+with synthetic stand-ins when reproducing the reported studies.
+
+2. Current primary study and resume command
+------------------------------------------
+  python scripts/run_recovery_pipeline.py
+Only one controller should run. A second copy refuses the live controller lock.
+The controller uses verified daily disk frames, bounded day caching, persistent
+resource monitoring and checkpoint-aware automatic resumption. It preserves all
+three methods, seeds 42/43/44 and 1000 episodes per model. No final test score
+changes a selected checkpoint. All 2016 declared test contexts remain included.
+
+Live status:
+  outputs/conditional_recovery_memoryfix_v2/pipeline_state.json
+Live log (PowerShell):
+  Get-Content outputs/conditional_recovery_memoryfix_v2/full_study_low_memory.log -Tail 20 -Wait
+Ctrl+C exits this log viewer. It does not stop the separately running controller.
+Memory telemetry:
+  outputs/conditional_recovery_memoryfix_v2/full_study_low_memory.log.status.json
+
+Checkpoints:
+  outputs/conditional_recovery_memoryfix_v2/study/models/<method>_<seed>/
+- best.npz: checkpoint selected using validation utility, not the last episode.
+- history.json: validation utility at declared checkpoints.
+- resume.json plus alternating resume_0.npz/resume_1.npz: complete policy RNG,
+  weights, history and scenario-plan identity for resuming training.
+- TRAINING_COMPLETE.json: the declared model budget finished.
+- protocol.json: unchanged original experiment source/config/data fingerprint.
+- runtime_adapter.json: separately tracked lossless loading/pause adapter hashes.
+Completed models skip further training. Resource pauses reuse startup checks.
+A real solver/code/schema error stops as an error rather than silently retrying.
+
+3. Preflight without training
+-----------------------------
+  python scripts/run_complete_transfer.py --config configs/final_transfer_v2.json --check-only
+  python scripts/run_cascade_study.py --config configs/final_cascade.json --check-only
+  python scripts/run_conditional_recovery.py --config configs/conditional_recovery_v1.json --check-only
+These validate the declared setup; they do not rerun training.
+
+4. Fresh full reproduction (new output directories)
+---------------------------------------------------
+Use these independently of the existing background run. Full budgets take time.
+  python scripts/run_complete_transfer.py --config configs/final_transfer_v2.json --output outputs/reproduction/transfer
+  python scripts/run_cascade_study.py --config configs/final_cascade.json --output outputs/reproduction/cascade
+  python scripts/run_conditional_recovery.py --config configs/conditional_recovery_v1.json --output outputs/reproduction/recovery --evaluate-test
+The canonical recovery runner uses the original quarterly loader. The provided
+low-memory adapter resumes the existing fingerprinted study with identical
+inputs/results; it is not a different learning method. Use the memory guard
+when the full loader shares RAM with other applications:
+  python scripts/run_memory_guarded.py --max-gb 3 --log outputs/reproduction/recovery.log -- scripts/run_conditional_recovery.py --output outputs/reproduction/recovery --evaluate-test
+A new directory prevents mixing protocols. Do not issue both recovery examples.
+
+5. Existing completed results
+-----------------------------
+Topology transfer:
+  outputs/final_study_v2/transfer/summary.csv
+  outputs/final_study_v2/transfer/COMPLETED.json
+  60 training runs; 104 evaluation contexts; 5512 policy rows.
+Route-flow cascade:
+  outputs/final_study_v2/cascade/summary.csv
+  outputs/final_study_v2/cascade/round_history.csv
+  outputs/final_study_v2/cascade/COMPLETED.json
+  126 contexts; 504 policy simulations.
+Both use distinct units/information assumptions from seat/timetable recovery.
+The older outputs/final_study_v2/capacity directory is a separate light-load
+control study and is not substituted for the new 1000-episode matched comparison.
+
+6. Frozen test gates and result generation
+-----------------------------------------
+The final comparison requires all nine TRAINING_COMPLETE markers,
+VALIDATION_COMPLETE.json, FROZEN_SELECTION.json and TEST_COMPLETE.json.
+The selected method/checkpoint comes from validation utility. Final evaluation
+includes all declared methods and capacity levels, even negative comparisons.
+  python scripts/check_recovery_delivery.py --run outputs/conditional_recovery_memoryfix_v2/study
+  python scripts/prepare_conditional_results.py
+Final tables/figures: deliverables/final_results/
+The background watch_final_results.py job invokes the result builder once the
+complete test appears. Its status is deliverables/final_results/watcher_status.json.
+A utility gain and lower passenger service is explicitly a trade-off. Three seed
+SDs describe training variability; no p-value is implied.
+
+7. Presentation refresh and automatic update
+-------------------------------------------
+  python scripts/refresh_final_presentation.py
+This builds evidence.json, an editable PPTX, a 9-page PDF preview, and method
+SVG/PDF/PNG/Mermaid files. It never trains. Before independent testing completes,
+all seven final-comparison rows remain Pending. Validation values cannot fill
+the final table. To require complete frozen tests:
+  python scripts/refresh_final_presentation.py --final-only
+The background watch_presentation_results.py job waits for TEST_COMPLETE.json,
+then invokes the final-only refresh. The resulting final version is in
+  deliverables/final_results/presentation/transnet_presentation_final.pptx
+  deliverables/final_results/presentation/transnet_presentation_final.pdf
+The initial draft remains available. Its status/log is in:
+  deliverables/presentation_draft/refresh_status.json
+  deliverables/presentation_draft/refresh.log
+For a different completed reproduction folder, add --run outputs/reproduction/recovery.
+The background watcher is local: the computer must remain on for it to run.
+
+8. Exact settings and claim limits
+---------------------------------
+Topology: disjoint OD pairs; separate random-attack seed bands; 2000 source
+training episodes; 300 target adaptation episodes; three seeds; radius/prior
+ablations. The normal intact map is allowed prior information. Remote current
+failures remain local. No observed railway capacity/load is available.
+Cascades: original OD route demand equals monthly flight counts. Capacities are
+(1+alpha) times initial route flow, alpha=.2/.5/1.0. Attacks are node/edge/compound,
+random/targeted, at 0/.1/.2/.3. All policies access the current graph; trips occur
+synchronously until stable. Capacity admission rejects excess flow by design.
+Recovery: 50 grouped requests (1..10 passengers), 30 airports, maximum 3 legs,
+synthetic allocatable fractions 1/.5/.2/.1, capacity losses 0/.5 on the declared
+route share. Date splits are disjoint. All three variants use the same 1886
+parameters and scenario streams. Utility is per grouped request, passenger service
+is passenger-weighted, and units are not interchangeable with route-flow service.
+
+Validation dates actually used: 2025-04-19, 2025-05-19, 2025-06-19
+Test dates actually used: 2025-04-23, 2025-04-26, 2025-05-23, 2025-05-26, 2025-06-23, 2025-06-26
+The split file reserves 12 validation and 18 test dates; this study uses the
+prespecified subsets above, with all 54 training dates eligible for sampling.
+
+Verification scope: existing-environment preflight, package/layout checks,
+slide-by-slide rendering, numerical source checks and automatic-fill tests.
+A new clean-environment full training rerun is not represented as completed.

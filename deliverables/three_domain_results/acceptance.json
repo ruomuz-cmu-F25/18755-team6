@@ -1,0 +1,40 @@
+{
+  "topology": {
+    "policy_units": 9204,
+    "contexts": 156,
+    "domains": [
+      "airline",
+      "rail",
+      "freight"
+    ],
+    "transfer_directions": 6,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "complete": true
+  },
+  "capacity": {
+    "policy_units": 18720,
+    "contexts": 468,
+    "domains": [
+      "airline",
+      "rail",
+      "freight"
+    ],
+    "transfer_directions": 6,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "complete": true
+  },
+  "cascade": {
+    "complete": true,
+    "policy_units": 504,
+    "contexts": 126,
+    "claim_scope": "Airline flow-redistribution heuristics, not cross-domain learned cascade control"
+  }
+}

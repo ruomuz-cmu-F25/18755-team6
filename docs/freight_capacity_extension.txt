@@ -1,0 +1,146 @@
+Freight and unified-capacity extension -- active work, 2026-11-28
+
+Goal order: data/task verification -> frozen transfer to freight -> freight-source
+training/reverse transfer -> unified capacity-task transfer -> ablations/cascade.
+
+Data: author-published GLSN 2018, 887 ports, 14,052 undirected links. Each link
+appears in both directions in the source workbook, with identical attributes.
+Repository pinned by data/raw/freight_glsn_2018/download_manifest.json.
+This is not the blocked UNCTAD Trade-and-Transport dataset.
+
+Link definition: shared liner-service connectivity, not asserted to be consecutive
+port calls or nonstop voyages. The catalog documents a clique projection of
+service routes: https://networks.skewed.de/net/liner_shipping . Preserve this
+interpretation in all figures; do not label hop counts as physical voyage legs.
+Freight edge failures delete both arcs of a published connection. Air/rail keep
+their sealed original directed-arc benchmark semantics. Capacity and current
+background loads are not measured by these freight tables.
+
+Frozen command (already launched; do not launch a duplicate):
+D:/anaconda/python.exe scripts/run_freight_transfer.py --stage frozen
+Full budget: 200 test ODs, 3 training seeds, all 6 source methods/ablations,
+node/edge random and targeted attacks, fractions 0/.05/.1/.2/.3, 5 random repeats.
+36 existing air/rail checkpoints. No target optimization. 52 freight contexts;
+2,132 policy units, including five matched baselines in each context.
+
+Continuation after frozen completion:
+D:/anaconda/python.exe scripts/run_freight_source.py --stage freight-train
+D:/anaconda/python.exe scripts/run_freight_transfer.py --stage reverse
+18 freight models, each 2,000 episodes, same source-only validation and schema.
+Exact resume preserves optimizer, replay, scenario stream, model and target,
+all random generators, and selected validation history. Runtime saves every
+200 episodes and on a memory guardian pause request. The wrapper refuses to
+start before the incoming frozen matrix is complete.
+
+Controller (one instance only):
+D:/anaconda/python.exe scripts/run_freight_pipeline.py --frozen-worker-pid <live PID>
+
+Results: outputs/freight_transfer_v1/ ; phase seals are FROZEN_COMPLETE.json,
+FREIGHT_TRAIN_COMPLETE.json and REVERSE_COMPLETE.json. CSVs without the required
+phase seal are partial. Controller state: outputs/freight_pipeline_state.json.
+Do not call the whole goal complete after the topology seals appear.
+
+Unified capacity environment: src/transnet/unified_capacity_domain.py implements
+six local edge values, NEXT_HOP/REJECT, persistent capacity across a request batch,
+transactional rollback on rejected plans, symmetric shared freight resources,
+1/2-hop views and masks applied to both hops. Eight conservation/visibility
+checks pass. The model training/evaluation runner and capacity stress protocol
+are described below; passing environment tests is not cross-domain validation.
+All capacities/background loads/delays supplied to this task must be described
+as simulated normalized flow units. Do not use a freight source weight as
+observed spare capacity. Include matched uncapacitated controls and multiple
+load levels to demonstrate actual capacity competition in each domain.
+
+The old air/rail topology study and ongoing airline capacity test are preserved.
+Topology transfer, normalized capacity simulation, and the completed airline
+cascade analysis remain distinct experiments until evidence supports linking them.
+
+
+Shared-capacity runner is now implemented and checked end to end:
+D:/anaconda/python.exe scripts/run_unified_capacity.py --check-only
+D:/anaconda/python.exe scripts/run_unified_capacity.py --stage all
+
+Do not manually launch it while the capacity queue/controller is active.
+36 fresh source models: 3 domains x 4 methods x 3 seeds; methods are guided
+2-hop MLP, RL-only 2-hop MLP, guided 1-hop, and guided 2-hop using only locally visible destination
+progress. These use a shared 30-value local MLP contract
+(6 per candidate, pooled first-hop summaries, candidate-specific second-hop summaries), not incompatible operational
+or topology checkpoint weights. Each source is selected using source-only
+validation. 40 batches x 64 requests = 2,560 training requests per model.
+
+Full frozen capacity matrix: 468 contexts x 40 policies = 18,720 policy units.
+All 6 source-to-other-domain directions plus in-domain controls. Source/target
+OD splits are disjoint. Four baselines include a matched unbounded-capacity
+teacher; teachers are sequential cost-aware references, not batch-optimal
+oracles. No target test result is used for selection.
+
+Capacity pressure .25/.5/1 is the expected initially remaining share. Uniform
+resource draws are coupled across pressure levels, so backgrounds are nested;
+the same failures, delay noise and demands are used. Each 64-request batch
+repeats 16 held-out OD corridors to include actual flow competition. Nominal
+source proxies rank-map to 2..8 flow units; air uses flight frequency, freight
+published shared-route weight, rail endpoint degrees. Delays are simulated.
+All outputs are normalized simulation results on real topology, not observed
+passenger/TEU operations. Great-circle freight distance is a cost proxy, not
+navigable sailing length.
+
+Training writes complete batch state for exact continuation. Tests verify
+capacity competition, conservation, two-hop masking, hidden remote failures,
+identical pressure-control demands, and interrupted/uninterrupted equivalence.
+
+The capacity prior ablation computes destination progress on the currently
+visible ego graph. It does not erase all goal identity. This differs from a
+hard feature-5 mask, which remains supported and is tested at both hops.
+Capacity source training had not begun when this protocol choice was fixed.
+
+The capacity schema is transnet-unified-capacity-reservation-v2. The 30 scalar
+inputs retain association between each candidate and its visible continuation
+edges. The same small 24-hidden-unit Q MLP is used in every domain. This does
+not load legacy 30-input operational checkpoints, whose context semantics differ.
+Two-hop information is thus actionable per candidate; one-hop ablation has zero
+continuation summaries. Hard masks apply to candidate and both context levels.
+
+Capacity learner: ordinary 24-hidden-unit ReLU MLP with biases, 769 parameters,
+online semi-gradient Q updates plus source-teacher cross-entropy (weight .2).
+Biases let a zero local observation represent a negative rejection value. A
+single available action receives no imitation loss. All learned weights and
+biases enter frozen-parameter fingerprints. The topology learner remains its
+original Double-DQN implementation; the two algorithms are not conflated.
+
+Shared task reward/metric alignment: intermediate reservations have reward zero.
+Success pays 1-.02*(total committed normalized cost+delay); rejection pays -1
+and rolls reservations back. Discount=1 for the finite, no-revisited-node route.
+Thus validation utility (served fraction minus .01 times committed cost+delay
+per requested unit) equals (sum episode rewards+number of requests)/(2*number
+of requests). Cancelled plans incur no transport costs. The sequential teacher
+minimizes the same normalized committed cost+delay, subject to residual capacity.
+
+Final evidence and presentation:
+- scripts/summarize_three_domain.py verifies full condition grids and emits six
+  figures, paired comparisons, structural AUC/efficiency and cascade evidence.
+- SYNTHESIS_COMPLETE.json hashes every completed result artifact before readers
+  use it. scripts/build_three_domain_evidence.py verifies those hashes and
+  requires the complete independent airline timetable test as well.
+- scripts/watch_three_domain_presentation.py is queued on the live capacity
+  pipeline. It renders nine slides (eight main and one backup) only after the
+  sealed results exist. The final deck remains subject to visual review.
+- Final destination: deliverables/three_domain_results/presentation/ .
+- Rebuild after all results finish:
+  D:/anaconda/python.exe scripts/refresh_three_domain_presentation.py
+- Read-only live status:
+  D:/anaconda/python.exe scripts/check_three_domain_progress.py
+The private layout fixture under .codex-build/three_domain_presentation/fixture
+contains synthetic values and is not an experimental result or final deck.
+
+Storage recovery, 2026-11-29:
+The capacity run stopped after23 completed models on a Windows PermissionError
+replacing resume.pkl. The complete temporary checkpoint for rail local-progress
+seed44 batch29 was validated against its batch28 predecessor and original
+protocol, backed up and atomically recovered. All completed model files were
+preserved. The original algorithm/data/config source hashes remain unchanged.
+scripts/run_unified_capacity_runtime.py installs separately pinned storage-only
+replacement retries. outputs/unified_capacity_v1/storage_runtime_adapter.json
+records the adapter/helper hashes; final synthesis includes those sources.
+Five storage retry/byte-preservation tests and three existing capacity study
+checks (including exact resume) passed with the adapter installed.
+The queue and presentation watcher were restarted; no new experiment was added.

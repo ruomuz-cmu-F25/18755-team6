@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Protocol
 
 import numpy as np
@@ -43,14 +44,50 @@ class LocalObservation:
     masked_feature_indices: tuple[int, ...] = ()
     second_hop_edges: tuple[LocalEdge, ...] = ()
 
+    @staticmethod
+    def _matrix(edges):
+        # Same six normalized values as LocalEdge.features(), normalized in
+        # one NumPy operation instead of thousands of scalar np.clip calls.
+        values = np.array([(e.remaining_capacity_ratio, e.load_ratio,
+            e.normalized_delay, e.normalized_cost, float(e.available), e.destination_progress)
+            for e in edges], dtype=float).reshape(-1, 6)
+        values[:, :2] = np.clip(values[:, :2], 0., 1.)
+        values[:, 2:4] = np.fmax(values[:, 2:4], 0.)
+        values[:, 5] = np.clip(values[:, 5], -1., 1.)
+        values.setflags(write=False)
+        return values
+
+    @cached_property
+    def local_feature_matrix(self):
+        return self._matrix(self.local_edges)
+
+    @cached_property
+    def second_hop_feature_matrix(self):
+        return self._matrix(self.second_hop_edges)
+
+    @cached_property
+    def neighborhood_context(self):
+        first = self.local_feature_matrix
+        second = self.second_hop_feature_matrix
+        first = first if len(first) else np.zeros((1, 6))
+        second = second if len(second) else np.zeros((1, 6))
+        result = np.concatenate((first.mean(0), first.max(0), second.mean(0), second.max(0)))
+        result.setflags(write=False)
+        return result
+
     def with_feature_mask(self, feature_indices: tuple[int, ...]) -> "LocalObservation":
         """Return a controlled partial-information view without changing actions."""
-        masked_edges = []
-        for edge in self.local_edges:
-            values = edge.features()
-            values[list(feature_indices)] = 0.0
-            masked_edges.append(LocalEdge(edge.edge_id, edge.destination, *values[:4], bool(values[4]), values[5], edge.action_kind))
-        return LocalObservation(self.current_node, self.destination_node, tuple(masked_edges), self.observation_radius, feature_indices, self.second_hop_edges)
+        def mask_edges(edges, matrix):
+            values = matrix.copy()
+            values[:, list(feature_indices)] = 0.
+            return tuple(LocalEdge(edge.edge_id, edge.destination, *row[:4], bool(row[4]), row[5], edge.action_kind)
+                         for edge, row in zip(edges, values))
+        return LocalObservation(
+            self.current_node, self.destination_node,
+            mask_edges(self.local_edges, self.local_feature_matrix),
+            self.observation_radius, feature_indices,
+            mask_edges(self.second_hop_edges, self.second_hop_feature_matrix),
+        )
 
 
 class TransportationDomain(Protocol):

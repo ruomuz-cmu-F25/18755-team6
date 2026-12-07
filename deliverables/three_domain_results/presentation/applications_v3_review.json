@@ -1,0 +1,18 @@
+{
+  "slides": 9,
+  "main_slides": 8,
+  "notes_words": 648,
+  "changed_slides_reviewed": [
+    7,
+    8
+  ],
+  "evidence": "Fresh extract equals saved evidence, completed grids and hashes checked",
+  "scope": "A1/A2 and connected multimodal freight are explicitly future extensions; no claim of cost savings or learned-heuristic superiority",
+  "output_sha256": {
+    "deliverables\\three_domain_results\\presentation\\transnet_proposal_applications_v3.pptx": "c1ff9ee41f6a6d37d67683b563053b93a3882026fbb4098bfa7645ffc340383b",
+    "deliverables\\three_domain_results\\presentation\\transnet_proposal_applications_v3.pdf": "2d79be35623d9b511e299d85f9c9c0ade56f77b4dffd3a88df006d372ce58023",
+    "deliverables\\three_domain_results\\presentation\\speaker_notes.txt": "71a0391fbe59449c9cde0baa7330eef1b18e4bbbd4b621d83635dd79c410d981",
+    "deliverables\\three_domain_results\\presentation\\evidence.json": "3f4f90522469af2a9e134f53a63b68573182db7ecf9ac50b21911fa13fd56785",
+    "deliverables\\three_domain_results\\APPLICATION_EXTENSIONS_ZH.txt": "745463a450542cf3729e3d9cee9f8118faeb8503b06009357c350df92aba0d7e"
+  }
+}

@@ -9,6 +9,7 @@ import numpy as np
 import networkx as nx
 import pandas as pd
 
+from .schedule_clock import align_schedule_clock
 from .operational_resilience import Flight, PassengerRequest, apply_airport_failure, apply_route_failure, propagate_tail_delays, recover_disrupted_schedule
 
 
@@ -49,7 +50,7 @@ class BTSOperationalData:
 
     def _load_schedule(self) -> pd.DataFrame:
         frames = []
-        columns = ["FlightDate", "Origin", "Dest", "CRSDepTime", "CRSArrTime", "Cancelled", "Diverted", "Tail_Number", "Reporting_Airline", "Flight_Number_Reporting_Airline"]
+        columns = ["FlightDate", "Origin", "Dest", "CRSDepTime", "CRSArrTime", "CRSElapsedTime", "Cancelled", "Diverted", "Tail_Number", "Reporting_Airline", "Flight_Number_Reporting_Airline"]
         for path in sorted((self.root / "raw/bts_2025_q2/ontime").glob("*.zip")):
             with ZipFile(path) as archive:
                 csv = next(name for name in archive.namelist() if name.endswith(".csv"))
@@ -57,6 +58,7 @@ class BTSOperationalData:
                     frames.append(pd.read_csv(handle, usecols=columns))
         schedule = pd.concat(frames, ignore_index=True)
         schedule = schedule[(schedule.Cancelled.fillna(0).eq(0)) & (schedule.Diverted.fillna(0).eq(0))]
+        schedule, self.clock_diagnostics = align_schedule_clock(schedule)
         return schedule.merge(self.capacity, left_on=["Origin", "Dest"], right_on=["ORIGIN", "DEST"], how="inner")
 
     def build_episode(self, scenario: AirlineScenario, requests_per_episode: int = 150, airport_limit: int = 20, departure_slots_per_hour: int | None = None) -> tuple[list[Flight], list[PassengerRequest], set[object]]:
@@ -72,8 +74,8 @@ class BTSOperationalData:
             flights = apply_route_failure(flights, failed)
         elif scenario.failure_scope == "compound":
             failed_airports = self._failed_airports(flights, scenario)
-            flights = apply_airport_failure(flights, failed_airports)
             failed_routes = self._failed_routes(flights, scenario)
+            flights = apply_airport_failure(flights, failed_airports)
             flights = apply_route_failure(flights, failed_routes)
             failed = set(failed_airports) | set(failed_routes)
         else:
@@ -90,10 +92,6 @@ class BTSOperationalData:
         day = self.schedule[self.schedule.FlightDate.eq(date)].copy()
         airports = day.Origin.value_counts().head(airport_limit).index
         day = day[day.Origin.isin(airports) & day.Dest.isin(airports)]
-        day["departure"] = day.CRSDepTime.map(_minutes)
-        day["arrival"] = day.CRSArrTime.map(_minutes)
-        day = day.dropna(subset=["departure", "arrival"])
-        day.loc[day.arrival < day.departure, "arrival"] += 1440
         flights = [Flight(f"{date}-{index}", row.Origin, row.Dest, int(row.departure), int(row.arrival), max(1, round(row.mean_seats_per_flight)), None if pd.isna(row.Tail_Number) else str(row.Tail_Number)) for index, row in day.reset_index(drop=True).iterrows()]
         direct_departures = day.groupby(["Origin", "Dest"]).departure.min().to_dict()
         markets = self.demand[self.demand.apply(lambda row: (row.Origin, row.Dest) in direct_departures, axis=1)].nlargest(requests_per_episode, "Passengers")
@@ -105,7 +103,7 @@ class BTSOperationalData:
         graph = nx.DiGraph()
         graph.add_edges_from((flight.origin, flight.destination) for flight in flights if not flight.cancelled)
         airports = list(graph.nodes)
-        count = max(1, round(len(airports) * scenario.failure_fraction))
+        count = min(len(airports), max(0, round(len(airports) * scenario.failure_fraction)))
         if scenario.failure_type == "targeted":
             centrality = nx.betweenness_centrality(graph, normalized=True)
             return set(sorted(centrality, key=centrality.get, reverse=True)[:count])
@@ -118,7 +116,7 @@ class BTSOperationalData:
         graph = nx.DiGraph()
         graph.add_edges_from((flight.origin, flight.destination) for flight in flights if not flight.cancelled)
         routes = list(graph.edges)
-        count = max(1, round(len(routes) * scenario.failure_fraction))
+        count = min(len(routes), max(0, round(len(routes) * scenario.failure_fraction)))
         if scenario.failure_type == "targeted":
             centrality = nx.edge_betweenness_centrality(graph, normalized=True)
             return set(sorted(centrality, key=centrality.get, reverse=True)[:count])

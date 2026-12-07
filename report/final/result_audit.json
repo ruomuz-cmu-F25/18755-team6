@@ -1,0 +1,84 @@
+{
+  "main_transfers": [
+    {
+      "source": "airline",
+      "target": "rail",
+      "service": 32.58333333333333,
+      "seed_sd": 1.54137384606504,
+      "target_trained": 33.04166666666666,
+      "fixed_routes": 19.900000000000002
+    },
+    {
+      "source": "airline",
+      "target": "freight",
+      "service": 84.8,
+      "seed_sd": 1.06272056534161,
+      "target_trained": 85.475,
+      "fixed_routes": 40.849999999999994
+    },
+    {
+      "source": "freight",
+      "target": "airline",
+      "service": 56.733333333333334,
+      "seed_sd": 0.10103629710817999,
+      "target_trained": 56.825,
+      "fixed_routes": 44.775
+    }
+  ],
+  "operational_utility_gain_percent": 5.0714879012607295,
+  "operational_service_delta_pp": -0.021557559021001538,
+  "capacity_controls": {
+    "airline": {
+      "served_fraction_limited": 0.2859375,
+      "served_fraction_unbounded": 0.53125,
+      "service_difference_unbounded_minus_limited_pp": 24.53125
+    },
+    "freight": {
+      "served_fraction_limited": 0.77109375,
+      "served_fraction_unbounded": 0.896875,
+      "service_difference_unbounded_minus_limited_pp": 12.578125
+    },
+    "rail": {
+      "served_fraction_limited": 0.04453125,
+      "served_fraction_unbounded": 0.490625,
+      "service_difference_unbounded_minus_limited_pp": 44.609375
+    }
+  },
+  "source_sha256": {
+    "outputs\\final_study_v2\\transfer\\protocol.json": "c6df005bf02bf67001fde0c871d8257fa5944975c1a17dc5af2872a454754835",
+    "outputs\\freight_transfer_v1\\protocol.json": "d50a1d814c7da0f384b5e3c3658ee282f1bb255e343cd4b84815792ce24fa6b7",
+    "outputs\\unified_capacity_v1\\protocol.json": "4a79ddb1d9675592f56ee6a17b8bad50fd827ab1fb58cb26aede7731d1c93e96",
+    "outputs\\freight_transfer_v1\\policy_results.csv": "5261c780979f901efa0e71f301cc558f471efcff70932bc139e5166de8e26e81",
+    "outputs\\unified_capacity_v1\\policy_results.csv": "3c28a38c0dd05aa69a61df95e5c0e845bff596b909f225d9607e79bfb8a731c6",
+    "outputs\\final_study_v2\\transfer\\policy_results.csv": "0de56e0ab18ea79c980c06f15c717eaec1a3c99ee965b526c53a5ce4694032e3",
+    "scripts\\summarize_three_domain.py": "90ecbb74481b317527fe2305a2b4af634c1e12adca068e3db52089f720ca10ac",
+    "src\\transnet\\extension_delivery.py": "a28774b5450303b5f2a7f26c62467b43764c13700278d2ac18bd040524f97409",
+    "outputs\\final_study_v2\\cascade\\protocol.json": "977f72eb80393d72a06a022ce970cf6b4537d6b893cc572ce753991c04e57619",
+    "outputs\\final_study_v2\\cascade\\results.csv": "895e64990613e4053b18d158b053cd5ac5fba8a414e350247418ff067338ac82",
+    "outputs\\final_study_v2\\cascade\\summary.csv": "6b0b597c4df40ea6e4d5bf5762c673da26c981ff5e3e825d93fb01a7bc1f7647",
+    "outputs\\final_study_v2\\cascade\\cascade_robustness.png": "bdfd861cb7d13447bb7646905d083af11a3f5c73f21056ca80173495693eaf7f",
+    "outputs\\unified_capacity_v1\\storage_runtime_adapter.json": "179d6beead8e7f49849e5f7b46b46390bc13b1a0eebfe2ee80d93b73e05f2601",
+    "scripts\\run_unified_capacity_runtime.py": "f8d41cedd8ad416a814e70f9c2b69e41b6bbf1d70c202f076a127f59b6503091",
+    "src\\transnet\\atomic_storage.py": "91533c9503fddc13045f96690eb049d2a747c01d648614b9916407d13f138873",
+    "outputs\\final_study_v2\\transfer\\summary.csv": "52bbd5323d67bf91dba979a0bbb6af8ae7ceac4c1d7c56cb6ba66a32c34cbbc9",
+    "outputs\\final_study_v2\\transfer\\structural_results.csv": "f8eba4d0d98b70f0353755ed04d5b1875c063fb2dc289bf6b5aeabead4796877",
+    "configs\\conditional_recovery_v1.json": "ff06a82358f3194a642b4758a64d1197827efb3c643f971f3a451def702046be",
+    "data\\processed\\2025_q2\\operational_date_split.json": "4c8fdfecde01797faea6a3cb3e7384b524c80b9b9140b3f936b44135b1ca3c63",
+    "outputs\\conditional_recovery_memoryfix_v2\\study\\TEST_COMPLETE.json": "6534b1c2c0a816559fcdbd95eb9449ec63ce76ec962286c53dbcf5f58d0a9854",
+    "outputs\\conditional_recovery_memoryfix_v2\\study\\FROZEN_SELECTION.json": "d310a8852d1dcf2cd0077f55e89ba046b810c2f13c46595e366a9d328b64c182",
+    "outputs\\conditional_recovery_memoryfix_v2\\study\\test_by_seed.csv": "5f7de5d1a330dcece9eef9a33200d89c364a4f9c1b0b263b47eb5d5534ee37c1",
+    "deliverables\\three_domain_results\\structural_resilience.csv": "b09701b0f153402d52e808908931b9401337119410095dddbf2c44d60253c1a4",
+    "deliverables\\three_domain_results\\capacity_greedy_comparison.csv": "c6cd2b88cef045828bf1ffa5afb8587a3626ec22feb2987e0ee3fe2812f63a13",
+    "scripts/build_three_domain_evidence.py": "4c82c37d9ec3e636dd7407db3297212b92c5dce366a0083e8c000519187bfbd6",
+    "scripts/build_three_domain_presentation.mjs": "a133828b06cccad645f4e8c1128b856102b49c6fa81b4005af46bdfd6649a788",
+    "scripts/refresh_three_domain_presentation.py": "7b12821c59ad421de7b4f41186d724435e170e7da3b8078fd7fab841116535c2"
+  },
+  "corridor_source_sha256": {
+    "outputs\\freight_corridor_v1\\protocol.json": "3bd1627461eee9468c3f0eef660211fc9f0ce15a6faf6e69af9197cb1f839021",
+    "outputs\\freight_corridor_v1\\COMPLETE.json": "8fd2f1c721d9439b32e66560a22ca5f3909228b284bb3295273c7058d99bf5ce",
+    "outputs\\freight_corridor_v1\\policy_results.csv": "cb42b4bec35856812e5e549f6b2c6fd5079822fa5ea2ebcad0e34d6bd28810a7",
+    "outputs\\freight_corridor_v1\\summary.csv": "7090cf25fecea405a1584696411e6c0a208a2b5505ef7255ad7b8b3948dd9a47",
+    "outputs\\freight_corridor_v1\\paired_cape_comparison.csv": "45dfff7b775fd49178a824394a6f9d4b789f5755dc42027149c7ddae1fec7344",
+    "outputs\\freight_corridor_v1\\assumed_route_totals.csv": "fec0117102278ba8abf7c0845783a979eb2f803ee0f092cfe287eab9e4c6215f"
+  }
+}

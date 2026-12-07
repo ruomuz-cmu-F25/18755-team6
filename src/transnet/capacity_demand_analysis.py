@@ -1,3 +1,4 @@
+"""Diagnostic comparison of direct-route supply with DB1B OD demand (milestone analysis)."""
 from __future__ import annotations
 
 import argparse
@@ -61,6 +62,7 @@ def _save_alignment_plot(direct: pd.DataFrame, output_path: Path) -> None:
 
 
 def main() -> None:
+    """CLI: --supply, --demand (CSV paths from capacity_demand) and --output-dir."""
     parser = argparse.ArgumentParser(description="Create supply-demand alignment diagnostics.")
     parser.add_argument("--supply", default="data/processed/2025_q2/route_supply.csv")
     parser.add_argument("--demand", default="data/processed/2025_q2/od_demand.csv")

@@ -1,0 +1,56 @@
+{
+  "config": {
+    "policies": [
+      "static",
+      "shortest",
+      "capacity_only",
+      "multi_factor"
+    ],
+    "scopes": [
+      "node",
+      "edge",
+      "compound"
+    ],
+    "attacks": [
+      "random",
+      "targeted"
+    ],
+    "fractions": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "tolerances": [
+      0.2,
+      0.5,
+      1.0
+    ],
+    "random_repeats": 3,
+    "max_hops": 3,
+    "weights": {
+      "distance": 0.55,
+      "delay": 0.15,
+      "utilization": 0.25,
+      "connections": 0.05
+    }
+  },
+  "data_sha256": "d8f6b9b84e3a3d59e885a0d2b5a68c9a62f52f20f9bd17b6afbc7332a4870b4a",
+  "code_sha256": {
+    "src\\transnet\\cascading.py": "a2c95d710b57cea914871dacdca2954e565448106b31b2a76bd364e430565aca",
+    "src\\transnet\\topology_transfer.py": "df4d3bdfdc5ec33cbd71d8fc8dbaf444238520ecf976e0d76b369957ae8f0819",
+    "scripts\\run_cascade_study.py": "1512975a1e6854a27263eaba2002df2516d80214eea6b2be89a8d6ad2a0858d0"
+  },
+  "environment": {
+    "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 18:49:14) [MSC v.1929 64 bit (AMD64)]",
+    "networkx": "3.6.1",
+    "numpy": "2.4.4"
+  },
+  "flow": "Full fixed OD demand equal to each observed original route's monthly flight count.",
+  "capacity": "(1+tolerance) times baseline route flight flow; uncalibrated capacity proxy.",
+  "trip": "Overloaded routes become unavailable synchronously, followed by another redistribution round.",
+  "order": "Existing valid paths retained; pending unsplittable OD flows served in descending-volume order.",
+  "information": "All four heuristics access the current graph. This is not a local RL transfer result.",
+  "cost": "Distance proxy, observed positive mean arrival delay, projected utilization, connection count.",
+  "literature": "Motter and Lai, PRE 66, 065102 (2002); link-flow adaptation, not a reproduction of their node-betweenness model."
+}

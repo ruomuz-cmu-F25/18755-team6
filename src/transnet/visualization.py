@@ -1,3 +1,4 @@
+"""Matplotlib figures for the milestone airline analysis (network, disruption, recovery)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -13,17 +14,17 @@ def save_network_plot(graph: nx.DiGraph, output_path: str | Path, top_nodes: int
     component = max(nx.weakly_connected_components(graph), key=len) if graph else set()
     subgraph = graph.subgraph(component).copy()
     if subgraph.number_of_nodes() > top_nodes:
-        ranked = sorted(subgraph.nodes, key=lambda node: subgraph.degree(node, weight="capacity"), reverse=True)[:top_nodes]
+        ranked = sorted(subgraph.nodes, key=lambda node: subgraph.degree(node, weight="frequency"), reverse=True)[:top_nodes]
         subgraph = subgraph.subgraph(ranked).copy()
-    ranked_edges = sorted(subgraph.edges(data=True), key=lambda edge: edge[2].get("capacity", 0), reverse=True)[:top_edges]
+    ranked_edges = sorted(subgraph.edges(data=True), key=lambda edge: edge[2].get("frequency", 0), reverse=True)[:top_edges]
     backbone = nx.DiGraph()
     backbone.add_edges_from(ranked_edges)
     figure, axis = plt.subplots(figsize=(12, 9))
-    positions = nx.spring_layout(backbone.to_undirected(), seed=42, weight="capacity")
-    traffic = np.array([backbone.degree(node, weight="capacity") for node in backbone], dtype=float)
+    positions = nx.spring_layout(backbone.to_undirected(), seed=42, weight="frequency")
+    traffic = np.array([backbone.degree(node, weight="frequency") for node in backbone], dtype=float)
     node_sizes = 100 + 650 * np.log1p(traffic) / np.log1p(max(traffic.max(), 1))
-    edge_capacity = np.array([attributes.get("capacity", 0) for _, _, attributes in backbone.edges(data=True)], dtype=float)
-    edge_widths = 0.3 + 2.2 * np.log1p(edge_capacity) / np.log1p(max(edge_capacity.max(), 1))
+    edge_frequency = np.array([attributes.get("frequency", 0) for _, _, attributes in backbone.edges(data=True)], dtype=float)
+    edge_widths = 0.3 + 2.2 * np.log1p(edge_frequency) / np.log1p(max(edge_frequency.max(), 1))
     nx.draw_networkx_edges(backbone, positions, ax=axis, edge_color="#8aa3b8", alpha=0.38, width=edge_widths,
                            arrows=True, arrowsize=9, connectionstyle="arc3,rad=0.08")
     nx.draw_networkx_nodes(backbone, positions, ax=axis, node_size=node_sizes, node_color="#2a78c7",
@@ -38,6 +39,7 @@ def save_network_plot(graph: nx.DiGraph, output_path: str | Path, top_nodes: int
 
 
 def save_disruption_plot(results: pd.DataFrame, output_path: str | Path) -> None:
+    """Plot LWCC and OD reachability vs. removed airports (mean with 95% normal CI)."""
     figure, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True)
     subset = results[results["phase"] == "disruption"]
     metrics = (
@@ -61,6 +63,7 @@ def save_disruption_plot(results: pd.DataFrame, output_path: str | Path) -> None
 
 
 def save_recovery_plot(results: pd.DataFrame, output_path: str | Path) -> None:
+    """Plot reachability after repairing 50% of removed airports, per repair strategy."""
     figure, axis = plt.subplots(figsize=(8, 5))
     subset = results[results["phase"] == "recovery"]
     summary = _mean_and_ci(subset, ["strategy", "intensity"], "reachability_fraction")
@@ -76,6 +79,7 @@ def save_recovery_plot(results: pd.DataFrame, output_path: str | Path) -> None:
 
 
 def save_bottleneck_plot(importance: pd.DataFrame, output_path: str | Path, top_count: int = 10) -> None:
+    """Horizontal bar chart of the top airports by betweenness centrality."""
     top = importance.nlargest(top_count, "betweenness").sort_values("betweenness")
     figure, axis = plt.subplots(figsize=(7, 5))
     axis.barh(top["airport"], top["betweenness"], color="#2a78c7")

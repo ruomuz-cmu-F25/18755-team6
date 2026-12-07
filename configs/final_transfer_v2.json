@@ -1,0 +1,27 @@
+{
+  "episodes": 2000,
+  "adapt_episodes": 300,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_pairs": 200,
+  "random_repeats": 5,
+  "methods": [
+    "mlp_guided",
+    "gnn_bc",
+    "gnn_rl",
+    "gnn_guided",
+    "gnn_1hop",
+    "gnn_no_prior"
+  ],
+  "fractions": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "validation_pairs": 48
+}

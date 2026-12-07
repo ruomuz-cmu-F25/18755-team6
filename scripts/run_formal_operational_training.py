@@ -1,3 +1,7 @@
+"""Legacy milestone runner: train the linear local Q student on BTS daily timetables.
+
+Superseded by run_conditional_recovery.py for the final timetable results.
+"""
 import argparse
 from pathlib import Path
 from zipfile import ZipFile
@@ -9,6 +13,7 @@ from transnet.operational_resilience import Flight, LocalLinearQStudent, Passeng
 
 
 def _minutes(value):
+    """Convert an HHMM BTS time to minutes after midnight; None if missing or invalid."""
     if pd.isna(value): return None
     value = int(value); hour, minute = divmod(value, 100)
     return hour * 60 + minute if hour < 24 and minute < 60 else None
